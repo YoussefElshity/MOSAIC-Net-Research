@@ -1,0 +1,45 @@
+{
+  "acceptance_given_optional": 1.0,
+  "audio_acceptance": 1.0,
+  "benchmark": "development_previously_examined",
+  "both_directional_gains_positive": false,
+  "interior_rates_meeting_both_directionally": 0,
+  "nominal_statistical_goal_met": false,
+  "research_goals_confirmed": false,
+  "robust_stage_available": true,
+  "robust_statistical_goal_met": true,
+  "seed_count": 5,
+  "smoke": false,
+  "statistics": {
+    "nominal": {
+      "ci95": [
+        -0.002418319960274996,
+        0.0009386454423786458
+      ],
+      "mean": -0.000690981161905528,
+      "n": 5,
+      "positive": 3,
+      "signflip_p_two_sided": 0.5,
+      "std": 0.002177978583989297
+    },
+    "nominal_cluster_ci95": [
+      -0.0029271260078555313,
+      0.0012931244416339652
+    ],
+    "robust": {
+      "ci95": [
+        0.0007707057190312172,
+        0.001919968252486992
+      ],
+      "mean": 0.0013346241205050458,
+      "n": 5,
+      "positive": 5,
+      "signflip_p_two_sided": 0.0625,
+      "std": 0.0007506281683952187
+    }
+  },
+  "target": "v2_robust",
+  "utilization_goal_met": false,
+  "validation_nominal_gain": 0.0018371164798736573,
+  "video_acceptance": 1.0
+}

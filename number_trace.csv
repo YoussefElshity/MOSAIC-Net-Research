@@ -1,0 +1,331 @@
+paper_location,value,source_file,source_column
+run_config.final_seeds,5,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,config.final_seeds
+selection.train_protocol.settings.rates[0],50,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/selection.json,train_protocol.settings.rates[0]
+data_audit.fit,982,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/data_audit.json,fit
+data_audit.calibration,247,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/data_audit.json,calibration
+data_audit.evaluated_valid,201,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/data_audit.json,evaluated_valid
+data_audit.evaluated_test,656,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/data_audit.json,evaluated_test
+data_audit.train.videos,52,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/data_audit.json,train.videos
+data_audit.valid.videos,9,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/data_audit.json,valid.videos
+data_audit.test.videos,31,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/data_audit.json,test.videos
+mhealth data_audit.train.retained,1260,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/data_audit.json,train.retained
+mhealth data_audit.valid.retained,420,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/data_audit.json,valid.retained
+mhealth data_audit.test.retained,420,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/data_audit.json,test.retained
+mhealth data_audit.train.videos,6,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/data_audit.json,train.videos
+mhealth data_audit.valid.videos,2,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/data_audit.json,valid.videos
+mhealth data_audit.test.videos,2,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/data_audit.json,test.videos
+run_config.config.anchor_width,64,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,config.anchor_width
+run_config.config.width,32,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,config.width
+run_config.config.anchor_epochs,10,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,config.anchor_epochs
+run_config.config.benefit_epochs,8,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,config.benefit_epochs
+run_config.config.finetune_epochs,3,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,config.finetune_epochs
+run_config.config.train.epochs,3,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,config.train.epochs
+run_config.config.train.batch,64,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,config.train.batch
+run_config.config.train.learning_rate,0.0005,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,config.train.learning_rate
+run_config.config.train.decay,0.001,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,config.train.decay
+selection.train_protocol.settings.robust_weight,0.5,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/selection.json,train_protocol.settings.robust_weight
+run_config.config.eval_solver_limit,12,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,config.eval_solver_limit
+run_config.config.train.solver_limit,2,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,config.train.solver_limit
+audio_probe_summary.validation_clips,201,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,validation_clips
+audio_probe_summary.validation_source_videos,9,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,validation_source_videos
+summary:text_anchor:random_0.5_0.5:cross_entropy_mean,0.5429611787630138,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+summary:text_anchor:random_0.5_0.5:cross_entropy_std,0.01059688545695739,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+summary:text_anchor:worst_0.5_0.5:cross_entropy_mean,0.5429611787630138,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+summary:text_anchor:worst_0.5_0.5:cross_entropy_std,0.01059688545695739,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+summary:text_anchor:worst_0.5_0.5:worst_lower_mean,0.5429611787630138,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+summary:text_anchor:worst_0.5_0.5:worst_lower_std,0.01059688545695739,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+summary:modality_dropout:random_0.5_0.5:cross_entropy_mean,0.5888523870600364,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+summary:modality_dropout:random_0.5_0.5:cross_entropy_std,0.011990305837730426,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+summary:modality_dropout:worst_0.5_0.5:cross_entropy_mean,0.627155625600355,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+summary:modality_dropout:worst_0.5_0.5:cross_entropy_std,0.01843956207266973,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+summary:modality_dropout:worst_0.5_0.5:worst_lower_mean,0.627155625600355,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+summary:modality_dropout:worst_0.5_0.5:worst_lower_std,0.01843956207266973,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+summary:random_control:random_0.5_0.5:cross_entropy_mean,0.5436302898438783,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+summary:random_control:random_0.5_0.5:cross_entropy_std,0.009580374331360794,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+summary:random_control:worst_0.5_0.5:cross_entropy_mean,0.5585108128303824,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+summary:random_control:worst_0.5_0.5:cross_entropy_std,0.013403551823763666,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+summary:random_control:worst_0.5_0.5:worst_lower_mean,0.5585108128303824,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+summary:random_control:worst_0.5_0.5:worst_lower_std,0.013403551823763666,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+summary:v2_robust:random_0.5_0.5:cross_entropy_mean,0.5436521599249192,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+summary:v2_robust:random_0.5_0.5:cross_entropy_std,0.009516144997431402,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+summary:v2_robust:worst_0.5_0.5:cross_entropy_mean,0.5571761887098774,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+summary:v2_robust:worst_0.5_0.5:cross_entropy_std,0.012714022104162028,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+summary:v2_robust:worst_0.5_0.5:worst_lower_mean,0.5571761887098774,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+summary:v2_robust:worst_0.5_0.5:worst_lower_std,0.012714022104162028,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+Appendix D rate sweep requested_rate,0.1,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/rate_goal_checks.csv,requested_rate
+Appendix D rate sweep nominal_gain,-0.0003519743649393404,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/rate_goal_checks.csv,nominal_gain
+Appendix D rate sweep robust_gain,0.0008930720934054115,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/rate_goal_checks.csv,robust_gain
+Appendix D rate sweep requested_rate,0.25,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/rate_goal_checks.csv,requested_rate
+Appendix D rate sweep nominal_gain,-0.001723921759961083,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/rate_goal_checks.csv,nominal_gain
+Appendix D rate sweep robust_gain,0.0012174882473928283,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/rate_goal_checks.csv,robust_gain
+Appendix D rate sweep requested_rate,0.5,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/rate_goal_checks.csv,requested_rate
+Appendix D rate sweep nominal_gain,-0.000690981161905528,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/rate_goal_checks.csv,nominal_gain
+Appendix D rate sweep robust_gain,0.0013346241205050458,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/rate_goal_checks.csv,robust_gain
+Appendix D rate sweep requested_rate,0.75,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/rate_goal_checks.csv,requested_rate
+Appendix D rate sweep nominal_gain,-0.000996083439732327,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/rate_goal_checks.csv,nominal_gain
+Appendix D rate sweep robust_gain,0.0011912382329956506,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/rate_goal_checks.csv,robust_gain
+Appendix D rate sweep requested_rate,0.9,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/rate_goal_checks.csv,requested_rate
+Appendix D rate sweep nominal_gain,-0.0009938259220989521,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/rate_goal_checks.csv,nominal_gain
+Appendix D rate sweep robust_gain,0.0007301039048294821,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/rate_goal_checks.csv,robust_gain
+Appendix D rate sweep requested_rate,1.0,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/rate_goal_checks.csv,requested_rate
+Appendix D rate sweep nominal_gain,-0.0010210590976418958,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/rate_goal_checks.csv,nominal_gain
+Appendix D rate sweep robust_gain,-4.616342626404535e-05,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/rate_goal_checks.csv,robust_gain
+Table audio Full availability,1.0,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,availability_design
+Table audio About half availability,0.5,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,availability_design
+full_availability.mean_cross_entropy.text_only,0.47869068895888045,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,full_availability.mean_cross_entropy.text_only
+full_availability.mean_cross_entropy.matched_audio,0.4788886962097882,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,full_availability.mean_cross_entropy.matched_audio
+full_availability.mean_cross_entropy.shuffled_audio,0.47955351024322734,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,full_availability.mean_cross_entropy.shuffled_audio
+half_availability.mean_cross_entropy.text_only,0.47869068895888045,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,half_availability.mean_cross_entropy.text_only
+half_availability.mean_cross_entropy.matched_audio,0.4780941977278868,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,half_availability.mean_cross_entropy.matched_audio
+half_availability.mean_cross_entropy.shuffled_audio,0.47836872365505734,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,half_availability.mean_cross_entropy.shuffled_audio
+audio full gain_over_shuffled mean,0.0006648140334391271,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,full_availability.comparisons.gain_over_shuffled.mean
+audio full gain_over_shuffled ci95_source_video[0],6.977999206642185e-05,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,full_availability.comparisons.gain_over_shuffled.ci95_source_video[0]
+audio full gain_over_shuffled ci95_source_video[1],0.0012297883539881395,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,full_availability.comparisons.gain_over_shuffled.ci95_source_video[1]
+audio full gain_over_text mean,-0.00019800725090774664,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,full_availability.comparisons.gain_over_text.mean
+audio full gain_over_text ci95_source_video[0],-0.005045550875377715,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,full_availability.comparisons.gain_over_text.ci95_source_video[0]
+audio full gain_over_text ci95_source_video[1],0.004654806731497649,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,full_availability.comparisons.gain_over_text.ci95_source_video[1]
+audio half gain_over_shuffled mean,0.0002745259271706672,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,half_availability.comparisons.gain_over_shuffled.mean
+audio half gain_over_shuffled ci95_source_video[0],-2.9783612138924402e-06,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,half_availability.comparisons.gain_over_shuffled.ci95_source_video[0]
+audio half gain_over_shuffled ci95_source_video[1],0.0005641024109276107,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,half_availability.comparisons.gain_over_shuffled.ci95_source_video[1]
+audio half gain_over_text mean,0.0005964912309936539,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,half_availability.comparisons.gain_over_text.mean
+audio half gain_over_text ci95_source_video[0],-0.0017166941466642254,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,half_availability.comparisons.gain_over_text.ci95_source_video[0]
+audio half gain_over_text ci95_source_video[1],0.0029468558585443575,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/audio_probe_summary.json,half_availability.comparisons.gain_over_text.ci95_source_video[1]
+Results: WorstReductionMean,0.0013346241205050458,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/goal_check.json,statistics.robust.mean
+Results: WorstReductionSD,0.0007506281683952187,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/goal_check.json,statistics.robust.std
+Results: WorstReductionLow,0.0007707057190312172,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/goal_check.json,statistics.robust.ci95[0]
+Results: WorstReductionHigh,0.001919968252486992,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/goal_check.json,statistics.robust.ci95[1]
+Results: NominalGainMean,-0.000690981161905528,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/goal_check.json,statistics.nominal.mean
+Results: NominalGainLow,-0.002418319960274996,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/goal_check.json,statistics.nominal.ci95[0]
+Results: NominalGainHigh,0.0009386454423786458,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/goal_check.json,statistics.nominal.ci95[1]
+Results: main robust two-sided sign-flip p,0.0625,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/goal_check.json,statistics.robust.signflip_p_two_sided
+Results: NominalClusterLow,-0.0029271260078555313,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/goal_check.json,statistics.nominal_cluster_ci95[0]
+Results: NominalClusterHigh,0.0012931244416339652,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/goal_check.json,statistics.nominal_cluster_ci95[1]
+summary:text_anchor:random_0.5_0.5:cross_entropy_mean,0.5429611787630138,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+summary:text_anchor:random_0.5_0.5:cross_entropy_std,0.01059688545695739,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+Results: TextAnchorOrdCE,0.5429611787630138,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,text_anchor:random_0.5_0.5:cross_entropy_mean
+summary:random_control:random_0.5_0.5:cross_entropy_mean,0.5436302898438783,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+summary:random_control:random_0.5_0.5:cross_entropy_std,0.009580374331360794,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+Results: MatchedOrdCE,0.5436302898438783,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,random_control:random_0.5_0.5:cross_entropy_mean
+summary:v2_robust:random_0.5_0.5:cross_entropy_mean,0.5436521599249192,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+summary:v2_robust:random_0.5_0.5:cross_entropy_std,0.009516144997431402,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+Results: RobustOrdCE,0.5436521599249192,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,v2_robust:random_0.5_0.5:cross_entropy_mean
+summary:random_control:worst_0.5_0.5:cross_entropy_mean,0.5585108128303824,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+summary:random_control:worst_0.5_0.5:cross_entropy_std,0.013403551823763666,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+summary:random_control:worst_0.5_0.5:worst_lower_mean,0.5585108128303824,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+summary:random_control:worst_0.5_0.5:worst_lower_std,0.013403551823763666,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+Results: MatchedWorstCE,0.5585108128303824,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,random_control:worst_0.5_0.5:worst_lower_mean
+summary:v2_robust:worst_0.5_0.5:cross_entropy_mean,0.5571761887098774,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+summary:v2_robust:worst_0.5_0.5:cross_entropy_std,0.012714022104162028,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+summary:v2_robust:worst_0.5_0.5:worst_lower_mean,0.5571761887098774,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+summary:v2_robust:worst_0.5_0.5:worst_lower_std,0.012714022104162028,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+Results: RobustWorstCE,0.5571761887098774,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,v2_robust:worst_0.5_0.5:worst_lower_mean
+summary:confidence_gating:worst_0.5_0.5:cross_entropy_mean,0.5477539446343609,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+summary:confidence_gating:worst_0.5_0.5:cross_entropy_std,0.010305766924956255,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+summary:confidence_gating:worst_0.5_0.5:worst_lower_mean,0.5477539446343609,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+summary:confidence_gating:worst_0.5_0.5:worst_lower_std,0.010305766924956255,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+Results: lowest audited robust-variant worst-case CE,0.5477539446343609,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,confidence_gating:worst_0.5_0.5:worst_lower_mean
+Results: positive paired worst-loss contrasts,5,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/goal_check.json,statistics.robust.positive
+Reported percentile confidence interval,95,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/goal_check.json,statistics.robust.ci95 (percentile interval)
+summary:text_anchor:random_0.5_0.5:cross_entropy_mean,0.4497349219347927,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_mean
+summary:text_anchor:random_0.5_0.5:cross_entropy_std,0.010364616581474657,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_std
+summary:text_anchor:worst_0.5_0.5:cross_entropy_mean,0.4497349219347927,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_mean
+summary:text_anchor:worst_0.5_0.5:cross_entropy_std,0.010364616581474684,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_std
+summary:text_anchor:worst_0.5_0.5:worst_lower_mean,0.4497349219347927,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,worst_lower_mean
+summary:text_anchor:worst_0.5_0.5:worst_lower_std,0.010364616581474684,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,worst_lower_std
+summary:modality_dropout:random_0.5_0.5:cross_entropy_mean,0.4901477599167043,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_mean
+summary:modality_dropout:random_0.5_0.5:cross_entropy_std,0.01703753914659202,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_std
+summary:modality_dropout:worst_0.5_0.5:cross_entropy_mean,0.5359851091528045,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_mean
+summary:modality_dropout:worst_0.5_0.5:cross_entropy_std,0.02377286182443531,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_std
+summary:modality_dropout:worst_0.5_0.5:worst_lower_mean,0.5359851091528045,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,worst_lower_mean
+summary:modality_dropout:worst_0.5_0.5:worst_lower_std,0.02377286182443531,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,worst_lower_std
+summary:random_control:random_0.5_0.5:cross_entropy_mean,0.4269722102775316,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_mean
+summary:random_control:random_0.5_0.5:cross_entropy_std,0.008431354982524796,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_std
+summary:random_control:worst_0.5_0.5:cross_entropy_mean,0.4641008447880103,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_mean
+summary:random_control:worst_0.5_0.5:cross_entropy_std,0.009422446622590463,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_std
+summary:random_control:worst_0.5_0.5:worst_lower_mean,0.4641008447880103,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,worst_lower_mean
+summary:random_control:worst_0.5_0.5:worst_lower_std,0.009422446622590463,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,worst_lower_std
+summary:v2_robust:random_0.5_0.5:cross_entropy_mean,0.4275245438722971,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_mean
+summary:v2_robust:random_0.5_0.5:cross_entropy_std,0.00832971899291327,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_std
+summary:v2_robust:worst_0.5_0.5:cross_entropy_mean,0.46394406766808105,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_mean
+summary:v2_robust:worst_0.5_0.5:cross_entropy_std,0.00904769029867957,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_std
+summary:v2_robust:worst_0.5_0.5:worst_lower_mean,0.46394406766808105,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,worst_lower_mean
+summary:v2_robust:worst_0.5_0.5:worst_lower_std,0.00904769029867957,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,worst_lower_std
+summary:text_anchor:random_0.5_0.5:cross_entropy_mean,0.4497349219347927,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_mean
+summary:text_anchor:random_0.5_0.5:cross_entropy_std,0.010364616581474657,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_std
+Results: MHealthAnchorOrdCE,0.4497349219347927,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,text_anchor:random_0.5_0.5:cross_entropy_mean
+summary:v2_robust:random_0.5_0.5:cross_entropy_mean,0.4275245438722971,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_mean
+summary:v2_robust:random_0.5_0.5:cross_entropy_std,0.00832971899291327,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,cross_entropy_std
+Results: MHealthRobustOrdCE,0.4275245438722971,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/summary.csv,v2_robust:random_0.5_0.5:cross_entropy_mean
+Results: MHealthWorstReduction,0.00015677711992925225,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/goal_check.json,statistics.robust.mean
+Results: MHealthNominalMean,0.02221037806249556,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/goal_check.json,statistics.nominal.mean
+Results: MHealthWorstLow,-0.000466068856961388,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/goal_check.json,statistics.robust.ci95[0]
+Results: MHealthWorstHigh,0.0007574709733238705,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/goal_check.json,statistics.robust.ci95[1]
+Results: MHealthWorstP,0.8125,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/goal_check.json,statistics.robust.signflip_p_two_sided
+Results: MHealthNominalSeedLow,0.015113311606681062,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/goal_check.json,statistics.nominal.ci95[0]
+Results: MHealthNominalSeedHigh,0.029652281675199493,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/goal_check.json,statistics.nominal.ci95[1]
+Results: MHealthNominalP,0.0625,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/goal_check.json,statistics.nominal.signflip_p_two_sided
+Results: MHealthParticipantLow,-0.010448569159766307,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/goal_check.json,statistics.nominal_cluster_ci95[0]
+Results: MHealthParticipantHigh,0.05486932528475741,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/goal_check.json,statistics.nominal_cluster_ci95[1]
+Appendix B Optional encoder,mean,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,config.encoders / selection.selected_architecture.encoder
+Appendix B Cross-modal interaction,attention,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,config.interactions / selection.selected_architecture.interaction
+Appendix B Text adapter,disabled,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/selection.json,selected_architecture.adapter
+Appendix B Residual fusion,scalar,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/selection.json,selected_architecture.fusion
+Appendix B Benefit controller,none,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/selection.json,selected_controller.rule
+Appendix B Controller threshold,0.0,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/selection.json,selected_controller.threshold
+Appendix B Robust objective / schedule,joint / linear,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/selection.json,selected_robust.objective / schedule
+Appendix B Hidden widths,64; 32,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,config.anchor_width / config.width
+Appendix B Epochs,as listed,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,"config anchor_epochs, benefit_epochs, finetune_epochs, train.epochs"
+Appendix B Optimizer,fixed,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,config.train.learning_rate / decay
+Appendix B Batch / early stop,fixed,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,config.train.batch / patience
+Appendix B Availability,50% for selected robust training,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,config.rates / selection.train_protocol.settings.rates
+summary:full_benefit_aware_random:random_0.5_0.5:cross_entropy_mean,0.5434006167496827,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+summary:full_benefit_aware_random:random_0.5_0.5:cross_entropy_std,0.010865611478180808,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+summary:full_benefit_aware_random:worst_0.5_0.5:cross_entropy_mean,0.5540880400094732,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+summary:full_benefit_aware_random:worst_0.5_0.5:cross_entropy_std,0.01087718311454474,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+summary:full_benefit_aware_random:worst_0.5_0.5:worst_lower_mean,0.5540880400094732,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+summary:full_benefit_aware_random:worst_0.5_0.5:worst_lower_std,0.01087718311454474,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+summary:full_benefit_aware_robust:random_0.5_0.5:cross_entropy_mean,0.5435930799849672,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+summary:full_benefit_aware_robust:random_0.5_0.5:cross_entropy_std,0.010627993370993297,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+summary:full_benefit_aware_robust:worst_0.5_0.5:cross_entropy_mean,0.551369949747921,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+summary:full_benefit_aware_robust:worst_0.5_0.5:cross_entropy_std,0.009399802861088215,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+summary:full_benefit_aware_robust:worst_0.5_0.5:worst_lower_mean,0.551369949747921,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+summary:full_benefit_aware_robust:worst_0.5_0.5:worst_lower_std,0.009399802861088215,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+Results: BenefitAwareWorstMean,0.0027180902615521864,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/additional_paired_comparisons.json,robust.mean
+Results: BenefitAwareWorstLow,0.0003338131100640407,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/additional_paired_comparisons.json,robust.ci95[0]
+Results: BenefitAwareWorstHigh,0.005819397861287934,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/additional_paired_comparisons.json,robust.ci95[1]
+Results: BenefitAwareNominalMean,-0.0006319012219534847,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/additional_paired_comparisons.json,nominal.mean
+Results: BenefitAwareNominalLow,-0.0011983460620352316,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/additional_paired_comparisons.json,nominal.ci95[0]
+Results: BenefitAwareNominalHigh,-7.82655016598433e-05,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/additional_paired_comparisons.json,nominal.ci95[1]
+Appendix D hash:Processed CMU-MOSI MultiBench features,5b8a29b2a603ce37611117d088570369c35246f843dade8865ff59cc5ee6f338,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/run_config.json,context.dataset_sha256
+Appendix D hash:Prepared MHEALTH derivative,c9732113ec7f370a1debecbd2eaaae5126983af83d99a85fd9cbc96628c5faca,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/run_config.json,context.dataset_sha256
+Experimental Setup logged MOSI fitting time total seconds,128.16971010062844,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/training_runs.csv,training_seconds (sum)
+Experimental Setup logged MHEALTH fitting time total seconds,6.721055400324985,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/training_runs.csv,training_seconds (sum)
+Experimental Setup: logged MOSI fit time,128.16971010062844,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/training_runs.csv,training_seconds (sum)
+Experimental Setup: logged MHEALTH fit time,6.721055400324985,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/training_runs.csv,training_seconds (sum)
+Experimental Setup: logged MOSI fit CPU-hours,0.035602697250174564,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/training_runs.csv,training_seconds (sum) / 3600
+Experimental Setup: logged MHEALTH fit CPU-hours,0.001866959833423607,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/training_runs.csv,training_seconds (sum) / 3600
+Experimental Setup: MOSI fit rows,170,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/training_runs.csv,row count
+Experimental Setup: MHEALTH fit rows,20,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/training_runs.csv,row count
+Experimental Setup: MOSI mean seconds per logged fit,0.7539394711801672,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/training_runs.csv,training_seconds (mean)
+Experimental Setup: MHEALTH mean seconds per logged fit,0.3360527700162493,output/mosaic_v2/mhealth_cross_task_42d67bbe793b/training_runs.csv,training_seconds (mean)
+Results and Analysis: validation a0_mean_scalar,0.000830298662185669,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/validation_search.csv,nominal_gain (mean across seeds)
+Results and Analysis: validation a1_bigru,0.0008109033107757569,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/validation_search.csv,nominal_gain (mean across seeds)
+Results and Analysis: validation a1_transformer,2.976059913635254e-05,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/validation_search.csv,nominal_gain (mean across seeds)
+Results and Analysis: validation a3_attention,0.0018371164798736573,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/validation_search.csv,nominal_gain (mean across seeds)
+Results and Analysis: validation a2_adapter,-8.376836776733399e-05,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/validation_search.csv,nominal_gain (mean across seeds)
+Results and Analysis: validation a4_separate,-0.0008521854877471923,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/validation_search.csv,nominal_gain (mean across seeds)
+Results and Analysis: validation none/reject/0,0.0018371164798736573,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/validation_search.csv,nominal_gain (mean across seeds)
+Results and Analysis: validation confidence/reject/0,0.0005292236804962158,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/validation_search.csv,nominal_gain (mean across seeds)
+Results: validation mean-vs-BiGRU selection margin,1.9395351409912088e-05,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/validation_search.csv,mean(a0_mean_scalar nominal_gain) - mean(a1_bigru nominal_gain)
+Results: ordinary-to-worst-case gap closure,0.0013564942015459325,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,(matched worst CE - matched ordinary CE) - (robust worst CE - robust ordinary CE)
+Results: percent of matched ordinary-to-worst-case gap closed,9.115904076598685,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,gap closure / matched gap * 100
+paired seed contrasts,0.0016893269979653125,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/paired_differences.csv,conservative_worst_gain
+paired seed contrasts,-0.002819131466136136,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/paired_differences.csv,nominal_gain
+paired seed contrasts,0.0013231812375945617,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/paired_differences.csv,conservative_worst_gain
+paired seed contrasts,0.0009507843363569076,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/paired_differences.csv,nominal_gain
+paired seed contrasts,0.0023954386881845924,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/paired_differences.csv,conservative_worst_gain
+paired seed contrasts,0.0010705247823652162,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/paired_differences.csv,nominal_gain
+paired seed contrasts,0.0007241981999158709,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/paired_differences.csv,conservative_worst_gain
+paired seed contrasts,0.000650608974448981,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/paired_differences.csv,nominal_gain
+paired seed contrasts,0.0005409754788648913,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/paired_differences.csv,conservative_worst_gain
+paired seed contrasts,-0.0033076924365626086,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/paired_differences.csv,nominal_gain
+audio probe per-seed scores,0.4863587406131426,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/per_seed_results.csv,matched_audio
+audio probe per-seed scores,0.4853570799549933,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/per_seed_results.csv,matched_audio
+audio probe per-seed scores,0.4699755119654778,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/per_seed_results.csv,matched_audio
+audio probe per-seed scores,0.4685232621094576,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/per_seed_results.csv,matched_audio
+audio probe per-seed scores,0.47253457043483765,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/per_seed_results.csv,matched_audio
+audio probe per-seed scores,0.47205643051758794,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/per_seed_results.csv,matched_audio
+audio probe per-seed scores,0.4816206560123954,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/per_seed_results.csv,matched_audio
+audio probe per-seed scores,0.48039253125019,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/per_seed_results.csv,matched_audio
+audio probe per-seed scores,0.4839540020230874,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/per_seed_results.csv,matched_audio
+audio probe per-seed scores,0.48414168480720493,output/mosaic_v2/mosi_audio_probe_a1ef561ee793/per_seed_results.csv,matched_audio
+Figure 1 Text anchor nominal gain,0.0,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,text_anchor random CE - model random CE
+Figure 1 Text anchor worst CE,0.5429611787630138,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Figure 1 Early fusion nominal gain,-0.04429317750773598,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,text_anchor random CE - model random CE
+Figure 1 Early fusion worst CE,0.6309371039067628,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Figure 1 Late fusion nominal gain,-0.02109997975794342,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,text_anchor random CE - model random CE
+Figure 1 Late fusion worst CE,0.6856152215604481,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Figure 1 Modality dropout nominal gain,-0.045891208297022645,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,text_anchor random CE - model random CE
+Figure 1 Modality dropout worst CE,0.627155625600355,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Figure 1 V1-style robust nominal gain,-0.0002423556971898888,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,text_anchor random CE - model random CE
+Figure 1 V1-style robust worst CE,0.5498281520303737,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Figure 1 MissModal binary adaptation nominal gain,-0.054809413699890897,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,text_anchor random CE - model random CE
+Figure 1 MissModal binary adaptation worst CE,0.6340389338446208,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Figure 1 Matched random nominal gain,-0.0006691110808645373,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,text_anchor random CE - model random CE
+Figure 1 Matched random worst CE,0.5585108128303824,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Figure 1 Selected robust nominal gain,-0.0006909811619054684,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,text_anchor random CE - model random CE
+Figure 1 Selected robust worst CE,0.5571761887098774,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Figure 1 Confidence gating nominal gain,-0.00045745054457668743,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,text_anchor random CE - model random CE
+Figure 1 Confidence gating worst CE,0.5477539446343609,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Figure 1 Independent adversarial nominal gain,-0.0004209565560803208,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,text_anchor random CE - model random CE
+Figure 1 Independent adversarial worst CE,0.5481465711192222,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Figure 1 Marginal constrained nominal gain,-0.0004366132210106288,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,text_anchor random CE - model random CE
+Figure 1 Marginal constrained worst CE,0.5482650449323738,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Figure 1 Full ablate rejection nominal gain,-0.0005424976572894202,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,text_anchor random CE - model random CE
+Figure 1 Full ablate rejection worst CE,0.550652726761774,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Figure 1 CVaR fusion nominal gain,-0.001713723269521683,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,text_anchor random CE - model random CE
+Figure 1 CVaR fusion worst CE,0.5545849079024615,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Figure 1 Full benefit-aware random nominal gain,-0.0004394379866689002,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,text_anchor random CE - model random CE
+Figure 1 Full benefit-aware random worst CE,0.5540880400094732,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Figure 1 Full benefit-aware robust nominal gain,-0.0006319012219534459,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,text_anchor random CE - model random CE
+Figure 1 Full benefit-aware robust worst CE,0.551369949747921,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Results Table 3 exploratory variants:text_anchor:cross_entropy_mean,0.5429611787630138,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+Results Table 3 exploratory variants:text_anchor:cross_entropy_std,0.01059688545695739,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+Results Table 3 exploratory variants:text_anchor:worst_lower_mean,0.5429611787630138,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Results Table 3 exploratory variants:text_anchor:worst_lower_std,0.01059688545695739,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+Results Table 3 exploratory variants:early_fusion:cross_entropy_mean,0.5872543562707497,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+Results Table 3 exploratory variants:early_fusion:cross_entropy_std,0.010931516709333327,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+Results Table 3 exploratory variants:early_fusion:worst_lower_mean,0.6309371039067628,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Results Table 3 exploratory variants:early_fusion:worst_lower_std,0.01426629229786916,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+Results Table 3 exploratory variants:late_fusion:cross_entropy_mean,0.5640611585209572,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+Results Table 3 exploratory variants:late_fusion:cross_entropy_std,0.007422436811096333,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+Results Table 3 exploratory variants:late_fusion:worst_lower_mean,0.6856152215604481,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Results Table 3 exploratory variants:late_fusion:worst_lower_std,0.012546533272358338,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+Results Table 3 exploratory variants:modality_dropout:cross_entropy_mean,0.5888523870600364,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+Results Table 3 exploratory variants:modality_dropout:cross_entropy_std,0.011990305837730426,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+Results Table 3 exploratory variants:modality_dropout:worst_lower_mean,0.627155625600355,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Results Table 3 exploratory variants:modality_dropout:worst_lower_std,0.01843956207266973,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+Results Table 3 exploratory variants:v1_style_robust:cross_entropy_mean,0.5432035344602036,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+Results Table 3 exploratory variants:v1_style_robust:cross_entropy_std,0.010485785602853973,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+Results Table 3 exploratory variants:v1_style_robust:worst_lower_mean,0.5498281520303737,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Results Table 3 exploratory variants:v1_style_robust:worst_lower_std,0.010894868735427126,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+Results Table 3 exploratory variants:missmodal_binary_adaptation:cross_entropy_mean,0.5977705924629046,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+Results Table 3 exploratory variants:missmodal_binary_adaptation:cross_entropy_std,0.012519219600084352,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+Results Table 3 exploratory variants:missmodal_binary_adaptation:worst_lower_mean,0.6340389338446208,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Results Table 3 exploratory variants:missmodal_binary_adaptation:worst_lower_std,0.01585535308965524,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+Results Table 3 exploratory variants:random_control:cross_entropy_mean,0.5436302898438783,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+Results Table 3 exploratory variants:random_control:cross_entropy_std,0.009580374331360794,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+Results Table 3 exploratory variants:random_control:worst_lower_mean,0.5585108128303824,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Results Table 3 exploratory variants:random_control:worst_lower_std,0.013403551823763666,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+Results Table 3 exploratory variants:v2_robust:cross_entropy_mean,0.5436521599249192,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+Results Table 3 exploratory variants:v2_robust:cross_entropy_std,0.009516144997431402,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+Results Table 3 exploratory variants:v2_robust:worst_lower_mean,0.5571761887098774,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Results Table 3 exploratory variants:v2_robust:worst_lower_std,0.012714022104162028,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+Results Table 3 exploratory variants:confidence_gating:cross_entropy_mean,0.5434186293075904,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+Results Table 3 exploratory variants:confidence_gating:cross_entropy_std,0.01027201212611064,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+Results Table 3 exploratory variants:confidence_gating:worst_lower_mean,0.5477539446343609,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Results Table 3 exploratory variants:confidence_gating:worst_lower_std,0.010305766924956255,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+Results Table 3 exploratory variants:independent_adversarial:cross_entropy_mean,0.5433821353190941,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+Results Table 3 exploratory variants:independent_adversarial:cross_entropy_std,0.010321258834129668,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+Results Table 3 exploratory variants:independent_adversarial:worst_lower_mean,0.5481465711192222,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Results Table 3 exploratory variants:independent_adversarial:worst_lower_std,0.010073448892105352,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+Results Table 3 exploratory variants:marginal_constrained_fixed:cross_entropy_mean,0.5433977919840244,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+Results Table 3 exploratory variants:marginal_constrained_fixed:cross_entropy_std,0.010340342348271738,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+Results Table 3 exploratory variants:marginal_constrained_fixed:worst_lower_mean,0.5482650449323738,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Results Table 3 exploratory variants:marginal_constrained_fixed:worst_lower_std,0.010117859173528417,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+Results Table 3 exploratory variants:full_ablate_rejection:cross_entropy_mean,0.5435036764203032,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+Results Table 3 exploratory variants:full_ablate_rejection:cross_entropy_std,0.010766723304435864,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+Results Table 3 exploratory variants:full_ablate_rejection:worst_lower_mean,0.550652726761774,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Results Table 3 exploratory variants:full_ablate_rejection:worst_lower_std,0.01013632105405432,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+Results Table 3 exploratory variants:cvar_fusion:cross_entropy_mean,0.5446749020325354,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+Results Table 3 exploratory variants:cvar_fusion:cross_entropy_std,0.010094866640275986,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+Results Table 3 exploratory variants:cvar_fusion:worst_lower_mean,0.5545849079024615,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Results Table 3 exploratory variants:cvar_fusion:worst_lower_std,0.010516518236185704,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+Results Table 3 exploratory variants:full_benefit_aware_random:cross_entropy_mean,0.5434006167496827,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+Results Table 3 exploratory variants:full_benefit_aware_random:cross_entropy_std,0.010865611478180808,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+Results Table 3 exploratory variants:full_benefit_aware_random:worst_lower_mean,0.5540880400094732,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Results Table 3 exploratory variants:full_benefit_aware_random:worst_lower_std,0.01087718311454474,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std
+Results Table 3 exploratory variants:full_benefit_aware_robust:cross_entropy_mean,0.5435930799849672,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_mean
+Results Table 3 exploratory variants:full_benefit_aware_robust:cross_entropy_std,0.010627993370993297,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,cross_entropy_std
+Results Table 3 exploratory variants:full_benefit_aware_robust:worst_lower_mean,0.551369949747921,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_mean
+Results Table 3 exploratory variants:full_benefit_aware_robust:worst_lower_std,0.009399802861088215,output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/summary.csv,worst_lower_std

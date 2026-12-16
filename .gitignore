@@ -1,0 +1,29 @@
+# Local and generated files
+.DS_Store
+__MACOSX/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+reruns/
+
+# Dataset files are downloaded or prepared separately; keep derived files local.
+data/*.pkl
+data/*.pickle
+data/*.npz
+
+# Large checkpoint and handoff archives duplicate tracked source/results.
+MOSAIC-Net_Model_Checkpoints/
+MOSAIC-Net_Model_Checkpoints.zip
+MOSAIC-Net_Paper_Handoff/
+MOSAIC-Net_Paper_Handoff.zip
+
+# Course documents belong to the course workspace, not the source repository.
+course_material/
+Deep_Learning_Project_Student_Guide.pdf
+project_guidelines.pdf
+review_form.pdf
+main.pdf

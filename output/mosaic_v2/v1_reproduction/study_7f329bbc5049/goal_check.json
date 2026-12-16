@@ -1,0 +1,12 @@
+{
+  "both_goals_met": false,
+  "comparison_context": "Follow-up on the previously examined CMU-MOSI test split.",
+  "final_seed_count": 10,
+  "mean_conservative_worst_reduction_vs_matched_random": 0.04803534131494579,
+  "mean_nominal_gain_over_text_only": -0.014561558771067452,
+  "mode": "study",
+  "nominal_goal_met": false,
+  "seeds_with_nominal_gain": 2,
+  "seeds_with_worst_policy_reduction": 8,
+  "worst_policy_goal_met": true
+}

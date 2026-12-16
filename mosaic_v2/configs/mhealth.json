@@ -1,0 +1,17 @@
+{
+  "name": "mhealth_cross_task",
+  "development_seeds": [],
+  "final_seeds": [1101, 1202, 1303, 1404, 1505],
+  "anchor_width": 64,
+  "width": 32,
+  "anchor_epochs": 20,
+  "benefit_epochs": 12,
+  "finetune_epochs": 12,
+  "minimum_acceptance": 0.05,
+  "train": {"epochs": 12, "batch": 64, "learning_rate": 0.0005},
+  "rates": [0.1, 0.25, 0.5, 0.75, 0.9, 1.0],
+  "eval_solver_limit": 20,
+  "policy_draws": 5,
+  "structured_policies": true,
+  "run_ablation_results": false
+}

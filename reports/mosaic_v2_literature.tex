@@ -1,0 +1,27 @@
+\section{Prior work and the novelty boundary}
+
+The proposed contribution is an empirical coupling of benefit-aware subset selection and a constrained acquisition stress test. The closest work already contains several of the key ideas. The pilot supports evaluation of the constrained protocol and an observed robustness gain. It leaves the novelty of the combined method and its ability to improve ordinary prediction open.
+
+\begin{description}
+  \item[GUARD.] The preprint estimates correction utility for a frozen deployed model and calibrates intervention with conformal risk control. It also reports CMU-MOSEI results. This is the closest comparator for the benefit head and the reject-to-anchor mechanism. MOSAIC-Net studies a trainable fusion correction across optional sensor subsets and quota-constrained reassignment. A direct comparison must hold candidate predictions, calibration data and coverage targets comparable. \href{https://arxiv.org/html/2611.23886v1}{Primary method, Sections 3--5}.
+  \item[UCMR-Net.] The published sentiment paper anchors multimodal regression in text, applies adaptive audio and visual residual corrections, and tests random missing rates. The overlap covers the anchor, residual architecture and adaptive weighting. MOSAIC-Net uses binary cross-entropy and an exact assignment audit at fixed counts. \href{https://www.mdpi.com/2076-3417/16/14/7142}{Primary method and missingness experiments}.
+  \item[SAMA.] The Neurocomputing record describes sample-specific adversarial masking with knowledge distillation. Per-clip worst-mask training is the scoped local comparator. Whether SAMA also enforces exact split-wide marginal or joint counts requires inspection of its complete optimization formulation. The publisher abstract establishes overlap in adversarial assignment at the instance level. \href{https://www.sciencedirect.com/science/article/pii/S0925231226028882}{Publisher record and abstract}.
+  \item[ICYM\textsuperscript{2}I.] This work separates the informativeness of an input from selection effects induced by missingness. It uses inverse-probability weighting in estimation and studies partial information decomposition. MOSAIC-Net instead measures empirical sensitivity under explicitly reassigned masks with all candidate inputs available offline. \href{https://arxiv.org/html/2505.16953v3}{Primary method, Sections 3--5}.
+  \item[Missingness shifts.] Rockenschaub et al.\ characterize when the Bayes predictor remains invariant under ignorable shifts and study estimators under changed missingness mechanisms. A label-aware finite assignment exceeds the assumptions of a deployment-like ignorable policy and is treated here as a stress test. \href{https://arxiv.org/html/2406.16484}{Primary theory and experiments}.
+  \item[Conformal prediction.] Mask conditioning targets valid predictive uncertainty across missingness patterns. MOSAIC-Net reports sign-calibration of utility, selective acceptance and empirical loss. Conformal coverage and harm guarantees are outside the empirical evaluation. \href{https://arxiv.org/html/2512.14221v2}{Mask-conditional conformal prediction}.
+  \item[Robust policy learning.] REMIND uses group DRO to reweight underrepresented availability groups. Kallus and Zhou optimize policy regret under uncertainty in observational propensities. Here the sample-by-mask loss matrix stays fixed as the adversary reallocates its masks under exact quotas. These distinctions concern the uncertainty sets and observation assumptions. \href{https://arxiv.org/html/2603.00046v1}{REMIND method}, \href{https://papers.neurips.cc/paper_files/paper/2018/hash/3a09a524440d44d7f19870070a5ad42f-Abstract.html}{Kallus and Zhou, NeurIPS}.
+  \item[MissModal and CVaR.] MissModal aligns complete and incomplete representations using geometric, distributional and semantic losses. The study includes a local binary-task alignment adaptation with an RBF distribution term and the same aligned features. The CVaR baseline selects the upper loss tail under nominal assignments. \href{https://aclanthology.org/2023.tacl-1.94/}{MissModal, TACL}, \href{https://sites.math.washington.edu/~rtr/papers/rtr179-CVaR1.pdf}{Rockafellar and Uryasev}.
+\end{description}
+
+\paragraph{Mathematical checks.}
+Every feasible assignment selects one mask for every clip. Writing its loss as
+\(\ell_{i,m_i}-a_i\), where \(a_i\) is the frozen anchor loss, subtracts the
+constant \(\sum_i a_i\) from every feasible assignment. The maximizing assignment
+is unchanged. With one optional input and quota \(q\), the solution gives that
+input to the \(q\) greatest increases \(d_i=\ell_{i,1}-\ell_{i,0}\).
+The worst average equals the all-absent average plus \(q/n\) times the
+mean of that upper tail. These identities rule out claiming a new optimization
+principle from the anchor subtraction or the single-budget case. A joint
+histogram restricts the overlap of optional inputs beyond the marginal budgets.
+The proposed claim would require both improved ordinary utility and an advantage
+over matched marginal, joint, and utility-gating controls.

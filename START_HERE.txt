@@ -1,0 +1,153 @@
+MOSAIC-Net paper handoff
+========================
+
+START HERE
+
+Writing the paper requires the saved evidence in this ZIP. Download CMU-MOSI
+only if you plan to rerun the MOSI experiments. Extract the entire package so
+the LaTeX figures and the reproduction commands can use the folder paths.
+
+1. Read output/pdf/MOSAIC-Net_Team_Explainer.pdf for the project overview.
+2. Read output/pdf/mosaic_v2_report.pdf for methods and earlier results.
+   reports/mosaic_v2_report.tex is the editable starting point. It includes
+   reports/mosaic_v2_results.tex and reports/mosaic_v2_literature.tex.
+3. Read output/pdf/mosaic_v2_literature_review.pdf for related work, source
+   links and the boundary of the novelty claim.
+4. Add the audio-only experiment using the evidence below. It was completed
+   after the experimental report.
+5. Use course_material/ for the student guide, grading rubric, example paper
+   layout and mock review form. Confirm the current deadline and template
+   with the course team and agree on author order, affiliations and
+   individual contributions.
+
+PAPER SCOPE
+
+Suggested title
+MOSAIC-Net Under Fixed Modality Availability
+
+Research question
+When the overall availability of audio and video is held fixed, can robust
+training reduce the harm from assigning those modalities to different clips?
+
+Write the Methods and Results first. Explain the frozen reference model,
+optional residual fusion, random availability masks and the fixed-quota
+worst-loss stress test. In the main table compare text alone, modality
+dropout, matched random training and robust training. Add the audio
+diagnostic and cross-task MHEALTH check. Finish with related work, limitations,
+the abstract and the required disclosure of assistance and contributions.
+
+Describe the worst-loss assignment as a label-aware offline stress test.
+Keep observations on CMU-MOSI exploratory because its test fold was examined
+during development. Distinguish the architecture selected by validation
+from the separately reported full benefit-aware variant. The selected model
+used mean optional features, cross-modal attention and shared residual
+gating. Validation selected no learned benefit controller.
+
+RESULTS INDEX
+
+CMU-MOSI V2 development pilot
+output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/
+  summary.csv and per_seed_results.csv for the main results
+  paired_differences.csv and goal_check.json for uncertainty and the goals
+  validation_search.csv and selection.json for component selection
+  rate_goal_checks.csv and mask_results.csv for availability sweeps
+  fusion_tradeoff.png for the main figure
+  run_config.json and data_audit.json for settings and data processing
+
+At 50% audio and video availability, selected matched random training and
+selected robust training had mean worst-case CE of about 0.5585 and 0.5572.
+The paired conservative worst-loss reduction was 0.00133 (seed bootstrap
+95% interval about [0.00077, 0.00192]). Ordinary CE was about 0.5430 for the
+text anchor and 0.5437 for the selected robust model. The combined goal of
+improving ordinary utility and worst-case robustness remained unconfirmed.
+Use the uncertainty and comparison definitions in the corresponding exports.
+
+CMU-MOSI audio probe, five seeds and 201 validation clips from nine videos
+output/mosaic_v2/mosi_audio_probe_a1ef561ee793/
+  audio_probe_summary.json for both availability levels and paired intervals
+  per_seed_results.csv for the source table
+  validation_design.npz for the fixed audio permutations and availability masks
+  run_config.json and data_audit.json for the experiment protocol
+
+At full availability, mean CE was 0.478691 with text alone, 0.478889 with
+matched audio and 0.479554 with shuffled audio. Matched audio beat shuffled
+audio by 0.000665 (source-video bootstrap 95% interval [0.000070, 0.001230]).
+Against text, its gain was -0.000198 (interval [-0.005046, 0.004655]).
+At about 50% availability, mean CE was 0.478691, 0.478094 and 0.478369,
+respectively. Both paired intervals included zero. The audio probe scored
+the validation fold only. The criterion for starting the locked CMU-MOSEI
+experiment was unmet.
+
+MHEALTH, independent cross-task activity recognition
+output/mosaic_v2/mhealth_cross_task_42d67bbe793b/
+  summary.csv, per_seed_results.csv, goal_check.json and sensor_tradeoff.png
+
+The chest-only and selected robust models had ordinary CE of 0.4497 and
+0.4275. The participant-level interval included zero, with two held-out
+participants. The worst-case gain over matched random training was
+inconclusive. Use this as an activity recognition check.
+
+V1 reproduction and development diagnostics
+output/mosaic_v2/v1_reproduction/study_7f329bbc5049/
+  summary.csv, per_seed_results.csv and paired_differences.csv for the CPU replay
+  The original Kaggle result is in output/mosaic_v2/v1_reproduction/kaggle_reference.ipynb.
+output/mosaic_v2/mosi_validation_diagnostic_00e0c57a4090/
+  Validation search evidence from the V2 diagnostic.
+
+DATA AND CITATIONS
+
+CMU-MOSI is the main sentiment benchmark. We used the processed MultiBench
+file mosi_raw.pkl, 357,186,706 bytes. The package gives the source download
+and exact hash so that writers can use the results immediately and anyone
+reproducing the runs can obtain the same release. Place it at data/mosi_raw.pkl.
+
+Processed release instructions
+https://github.com/pliang279/MultiBench#affective-computing
+Download folder linked by the MultiBench repository
+https://drive.google.com/drive/folders/1uEK737LXB9jAlf9kyqRs6B9N6cDncodq
+Original CMU-MOSI paper, Zadeh, Zellers, Pincus and Morency (2016)
+https://arxiv.org/abs/1606.06259
+MultiBench paper, Liang et al. (2021)
+https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/37693cfc748049e45d87b8c7d8b9aacd-Abstract-round1.html
+Official source-video assignments used by V2
+https://github.com/CMU-MultiComp-Lab/CMU-MultimodalSDK/blob/main/mmsdk/mmdatasdk/dataset/standard_datasets/CMU_MOSI/cmu_mosi_std_folds.py
+
+Prepared MHEALTH data is included as data/mhealth_v2.pkl and its construction
+manifest as data/mhealth_v2.json. This is a processed derivative of
+MHEALTH by Oresti Banos, Rafael Garcia and Alejandro Saez (2014), UCI Machine
+Learning Repository, DOI 10.24432/C5TW22, licensed CC BY 4.0.
+Changes include selecting the activity classes and motion channels, omitting
+ECG, grouping nonoverlapping 2-second windows and assigning participant
+folds. The exact preparation code is in scripts/prepare_mhealth_v2.py.
+Source https://archive.ics.uci.edu/dataset/319/mhealth%2Bdataset
+License https://creativecommons.org/licenses/by/4.0/
+
+SHA-256 of the exact inputs
+5b8a29b2a603ce37611117d088570369c35246f843dade8865ff59cc5ee6f338  mosi_raw.pkl
+c9732113ec7f370a1debecbd2eaaae5126983af83d99a85fd9cbc96628c5faca  mhealth_v2.pkl
+
+REPRODUCING THE EVIDENCE
+
+Code, notebooks, configurations, tests and saved result tables are included.
+Model checkpoints are optional for writing and are regenerated when the
+experiments are run. The saved outputs from the local runs are already
+in output/mosaic_v2/. Use a separate output directory for reproduction.
+
+Kaggle
+Open mosaic_net_v2_kaggle.ipynb and attach the corresponding trusted pickle.
+Use MODE = "pilot" for the main MOSI study or MODE = "audio_probe" for the
+isolated audio test. Choose Run All. The README documents the MHEALTH mode.
+
+Local
+Read mosaic_v2/README.md for setup. Use requirements-mosaic-v2.txt and the
+versions in the saved run_config.json files. Run from the extracted root.
+
+  python -m mosaic_v2 --data data/mosi_raw.pkl --config mosaic_v2/configs/pilot.json --device cpu --output reruns/mosaic_v2
+  python -m scripts.run_mosaic_audio_probe --data data/mosi_raw.pkl --device cpu --output reruns/mosaic_v2
+  python -m mosaic_v2 --data data/mhealth_v2.pkl --config mosaic_v2/configs/mhealth.json --lock output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/selection.json --device cpu --output reruns/mosaic_v2
+  python -m mosaic_v2.reproduce_v1 --data data/mosi_raw.pkl --cpu --output reruns/v1
+  python -m pytest -q tests/test_mosaic_v2.py tests/test_mosaic_audio_probe.py
+
+Use the saved V1, V2 and MHEALTH results if generating the original LaTeX
+tables with scripts/build_mosaic_v2_results.py. See its --help for arguments.
+Compile the report from reports/ so the relative figure paths resolve.

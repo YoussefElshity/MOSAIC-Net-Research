@@ -1,0 +1,18 @@
+% Generated from saved output/mosaic_v2 exports; do not edit.
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+Method & Ordinary CE & Worst-case CE \\
+\midrule
+Chest anchor & 0.4497 $\pm$ 0.0104 & 0.4497 $\pm$ 0.0104 \\
+Modality dropout & 0.4901 $\pm$ 0.0170 & 0.5360 $\pm$ 0.0238 \\
+Matched random & 0.4270 $\pm$ 0.0084 & 0.4641 $\pm$ 0.0094 \\
+Selected robust & 0.4275 $\pm$ 0.0083 & 0.4639 $\pm$ 0.0090 \\
+\bottomrule
+\end{tabular}
+\caption{MHEALTH cross-task check at matched \RobustRatePct\% audio and video availability. Ordinary CE averages random quota-preserving assignments; worst-case CE is the certified maximum-loss assignment. Cells show mean $\pm$ sample standard deviation across \NumSeeds\ paired seeds.}
+\label{tab:mhealth}
+\end{table}

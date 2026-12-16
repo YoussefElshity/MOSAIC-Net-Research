@@ -1,0 +1,25 @@
+% Generated from saved output/mosaic_v2 exports; do not edit.
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{.24\linewidth}p{.42\linewidth}p{.25\linewidth}}
+\toprule
+Item & Validation candidates / training setting & Selected/final setting \\
+\midrule
+Optional encoder & mean, bigru, attention, transformer & mean \\
+Cross-modal interaction & concat, product, attention & attention \\
+Text adapter & enabled / disabled in architecture screen & disabled \\
+Residual fusion & scalar shared gate / separate audio-video-joint heads & scalar \\
+Benefit controller & regression, classification; confidence, entropy, margin, none & none \\
+Controller threshold & 0.0, 0.01, 0.03 & 0.0 \\
+Robust objective / schedule & fixed, linear, adaptive; marginal or joint quotas & joint / linear \\
+Hidden widths & anchor 64; optional 32 & 64; 32 \\
+Epochs & anchor 10; benefit 8; fine-tune 3; per fit 3 & as listed \\
+Optimizer & AdamW, LR 0.0005, decay 0.001 & fixed \\
+Batch / early stop & 64 / patience 3 & fixed \\
+Availability & 0.1, 0.25, 0.5, 0.75, 0.9, 1.0 & 50\% for selected robust training \\
+\bottomrule
+\end{tabular}
+\caption{Search choices and fixed settings read from the run configuration and validation selection. Baselines did not all receive the same search sweep; see Section~\ref{sec:setup}.}
+\label{tab:hyperparameters}
+\end{table}

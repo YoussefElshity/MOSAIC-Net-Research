@@ -1,0 +1,129 @@
+\section{Measured outcomes}
+
+\subsection{V1 reproduction}
+
+The preserved Kaggle notebook contains the original Tesla T4 results. The CPU replay completed 132 search fits and 40 final fits. Mean ordinary and worst cross-entropy agree with the Kaggle report to four decimals.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & Ordinary CE & Worst CE & Ordinary acc. & Worst acc. \\
+\midrule
+Text anchor & 0.5355 & 0.5355 & 71.46\% & 71.46\% \\
+Modality dropout & 0.7364 & 1.1050 & 71.26\% & 65.09\% \\
+V1 random & 0.5681 & 0.6282 & 71.31\% & 70.24\% \\
+V1 robust & 0.5500 & 0.5802 & 71.40\% & 70.66\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The mean paired worst-loss reduction was 0.04804 with a seed bootstrap interval $[0.0047, 0.0950]$ and paired two-sided sign-flip $p=0.0977$. The pilot's V1-style rows share the V2 data roles and training budget.
+
+\subsection{MOSI five-seed V2 development pilot}
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & Ordinary CE & Worst CE & Ordinary acc. & Worst acc. \\
+\midrule
+Text anchor & 0.5430 & 0.5430 & 72.07\% & 72.07\% \\
+Early fusion & 0.5873 & 0.6309 & 69.98\% & 63.14\% \\
+Late fusion & 0.5641 & 0.6856 & 71.78\% & 67.50\% \\
+Modality dropout & 0.5889 & 0.6272 & 69.43\% & 63.51\% \\
+V1-style random & 0.5441 & 0.5564 & 71.84\% & 70.95\% \\
+V1-style robust & 0.5432 & 0.5498 & 72.20\% & 71.83\% \\
+Confidence gating & 0.5434 & 0.5478 & 72.07\% & 71.77\% \\
+CVaR & 0.5447 & 0.5546 & 71.86\% & 71.25\% \\
+Independent adversarial & 0.5434 & 0.5481 & 72.02\% & 71.83\% \\
+Marginal constrained & 0.5434 & 0.5483 & 71.99\% & 71.80\% \\
+MissModal binary adaptation & 0.5978 & 0.6340 & 69.56\% & 62.84\% \\
+Selected matched random & 0.5436 & 0.5585 & 71.99\% & 71.16\% \\
+Selected robust & 0.5437 & 0.5572 & 71.93\% & 71.25\% \\
+Full benefit-aware random & 0.5434 & 0.5541 & 72.00\% & 71.25\% \\
+Full benefit-aware robust & 0.5436 & 0.5514 & 71.96\% & 71.37\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Validation selected mean features with text-conditioned cross-modal attention, shared residual gating and the ordinary uncontrolled interface. Its validation loss gain over text was 0.00184. The robust selection used a linear curriculum with fixed joint mask counts.
+
+At 50\% availability, the selected model's mean nominal gain was $ -0.00069 $ with paired seed interval $[-0.0024, 0.0009]$ and video-cluster interval $[-0.0029, 0.0013]$. The conservative worst-loss reduction averaged 0.00133 with a seed interval $[0.0008, 0.0019]$, with 5 of 5 positive seed contrasts and two-sided $p=0.0625$. Nominal gain was negative throughout the tested availability sweep.
+
+
+\begin{center}
+\begin{minipage}{0.83\linewidth}\centering
+\includegraphics[width=\linewidth]{../output/mosaic_v2/mosi_five_seed_pilot_5fcf494532d0/fusion_tradeoff.png}
+\par\medskip\refstepcounter{figure}\small Figure \thefigure. MOSI pilot. Lower worst loss and larger nominal benefit are preferable.
+\end{minipage}
+\end{center}
+
+
+\subsection{Hypotheses and ablations}
+
+
+\begin{description}
+\item[A0--A1.] \textbf{Temporal encoders.}
+The mean baseline gained 0.00083 CE on validation. BiGRU gained 0.00081, temporal attention lost
+0.00112, and the Transformer gained 0.00003. The Transformer gained 0.00028 on the inspected
+test split while increasing worst loss to 0.56547. The screen selected the mean encoder.
+Temporal audio and visual encoders are also used in UCMR-Net.
+\item[A2.] \textbf{Text adapter.}
+The validation gain fell to -0.00008. The adapter preserves the frozen predictor.
+The adapter variant ranked below the mean baseline on validation.
+\item[A3.] \textbf{Cross-modal interaction.}
+Cross-modal attention raised validation gain from 0.00083 to 0.00184.
+On the same test benchmark the selected robust model with attention had worst CE 0.55718 and
+the removal control had 0.55643. The test comparison favored the removal control.
+\item[A4.] \textbf{Separate residual gates.}
+The validation gain for the separate audio, video and joint residual variant was -0.00085.
+The measured result favored the simpler shared gate. Architectural overlap with UCMR-Net is material.
+\item[A5--A6.] \textbf{Benefit estimation and selective fusion.}
+Validation AUROC was 0.499 for benefit regression and 0.626 for sign classification. Entropy alone
+ranked signs at 0.739. The full held-out robust variant's benefit-head AUROC was approximately 0.515,
+with nominal optional acceptance 96.8\%. Its confidence comparator reached benefit AUROC 0.666.
+\item[A7--A8.] \textbf{Curriculum and joint constraints.}
+The joint-linear variant passed both directional validation comparisons with its joint-random control.
+In the pilot its worst CE was 0.55718, compared with 0.55298 under the marginal fixed schedule and
+0.55490 under marginal linear. Marginal and joint training use their own nominal mask families.
+Holding the trained model fixed and comparing high and low joint-histogram stress tests isolates
+an evaluation-time constraint change.
+\item[A9.] \textbf{Full model.}
+The all-component model retains substantial optional-input acceptance, while ordinary loss
+remains slightly above the anchor. Removing hard rejection reduced worst CE from 0.55137 to
+0.55065 in this pilot. GUARD is the relevant utility-based selective-correction comparator.
+\end{description}
+
+
+The full benefit-aware model gained $ -0.00063 $ in ordinary CE versus the text anchor and reduced worst CE by $ 0.00272 $ versus its exact matched random control. The worst-loss interval is $[0.0003, 0.0058]$.
+
+The simple validation probes yielded AUROC 0.838 for text, 0.601 for acoustic features and 0.493 for visual features. Permuting optional sequences increased all-optional validation CE by about 0.0016 on average. A label-aware oracle applied to the same predictions exposed about 0.0164 CE of possible benefit on validation. This measures headroom of the fitted candidates.
+
+\subsection{Independent benchmark}
+
+We froze the MOSI validation selection and refit it on UCI MHEALTH for binary activity recognition. The chest accelerometer is the reference and the left ankle and right lower arm are optional. Nonoverlapping two-second windows are taken within activity intervals. Participants 1--6 supply training, 7--8 validation and 9--10 testing. This cross-task check has two held-out subject clusters.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & Ordinary CE & Worst CE & Ordinary acc. & Worst acc. \\
+\midrule
+Chest anchor & 0.4497 & 0.4497 & 81.67\% & 81.67\% \\
+Modality dropout & 0.4901 & 0.5360 & 78.02\% & 75.76\% \\
+Matched random & 0.4270 & 0.4641 & 83.06\% & 83.81\% \\
+Selected robust & 0.4275 & 0.4639 & 83.11\% & 83.86\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Mean nominal gain was $ 0.02221 $ with a paired seed interval $[0.0151, 0.0297]$. The participant-cluster interval was $[-0.0104, 0.0549]$. The conservative worst-loss reduction was $ 0.00016 $ with interval $[-0.0005, 0.0008]$ and two-sided $p=0.8125$. Both directions were positive at 3 interior rates. \href{https://doi.org/10.24432/C5TW22}{UCI MHEALTH source and license}.
+
+
+\begin{center}
+\begin{minipage}{0.83\linewidth}\centering
+\includegraphics[width=\linewidth]{../output/mosaic_v2/mhealth_cross_task_42d67bbe793b/sensor_tradeoff.png}
+\par\medskip\refstepcounter{figure}\small Figure \thefigure. Independent sensor task after freezing the MOSI architecture selection.
+\end{minipage}
+\end{center}
+
+
+The MultiBench CMU-MOSEI archive is about 9.94 GB. The standard download client reported a quota error. The locked MOSEI configuration is included for a future same-task result.

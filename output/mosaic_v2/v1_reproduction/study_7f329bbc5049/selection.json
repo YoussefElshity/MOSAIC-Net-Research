@@ -1,0 +1,44 @@
+{
+  "robust_candidates_meeting_both_goals": 0,
+  "selected_robust_validation": {
+    "certified_validation_seeds": 3,
+    "learning_rate": 0.0003,
+    "mean_conservative_worst_reduction_vs_matched": 0.0039917558359510346,
+    "mean_val_benefit": -0.0004993270453426124,
+    "mean_val_lower": 0.48247698857891935,
+    "mean_val_nominal": 0.47564710969049573,
+    "mean_val_score": 0.4773545794126017,
+    "mean_val_upper": 0.48247698857891935,
+    "model": "mosaic_robust",
+    "nominal_weight": 0.5,
+    "passes_both": false,
+    "weight_decay": 0.001,
+    "width": 64
+  },
+  "settings": {
+    "modality_dropout": {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.0001,
+      "width": 64
+    },
+    "mosaic_random": {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.001,
+      "width": 64
+    },
+    "mosaic_robust": {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.001,
+      "width": 64
+    },
+    "text_only": {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.0001,
+      "width": 64
+    }
+  }
+}

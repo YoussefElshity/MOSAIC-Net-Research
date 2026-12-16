@@ -1,0 +1,283 @@
+{
+  "anchor_grid": [
+    {
+      "learning_rate": 0.001,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.0001,
+      "width": 64
+    },
+    {
+      "learning_rate": 0.001,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.001,
+      "width": 64
+    },
+    {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.0001,
+      "width": 64
+    },
+    {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.001,
+      "width": 64
+    }
+  ],
+  "final_schedule": {
+    "maximum_epochs": 64,
+    "minimum_epochs": 32,
+    "patience": 14
+  },
+  "fusion_grid": [
+    {
+      "learning_rate": 0.001,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.0001,
+      "width": 64
+    },
+    {
+      "learning_rate": 0.001,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.001,
+      "width": 64
+    },
+    {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.0001,
+      "width": 64
+    },
+    {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.001,
+      "width": 64
+    },
+    {
+      "learning_rate": 0.001,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.0001,
+      "width": 128
+    },
+    {
+      "learning_rate": 0.001,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.001,
+      "width": 128
+    },
+    {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.0001,
+      "width": 128
+    },
+    {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.001,
+      "width": 128
+    }
+  ],
+  "harm_tolerance": 1e-06,
+  "mode": "study",
+  "robust_grid": [
+    {
+      "learning_rate": 0.001,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.0001,
+      "width": 64
+    },
+    {
+      "learning_rate": 0.001,
+      "nominal_weight": 0.75,
+      "weight_decay": 0.0001,
+      "width": 64
+    },
+    {
+      "learning_rate": 0.001,
+      "nominal_weight": 0.9,
+      "weight_decay": 0.0001,
+      "width": 64
+    },
+    {
+      "learning_rate": 0.001,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.001,
+      "width": 64
+    },
+    {
+      "learning_rate": 0.001,
+      "nominal_weight": 0.75,
+      "weight_decay": 0.001,
+      "width": 64
+    },
+    {
+      "learning_rate": 0.001,
+      "nominal_weight": 0.9,
+      "weight_decay": 0.001,
+      "width": 64
+    },
+    {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.0001,
+      "width": 64
+    },
+    {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.75,
+      "weight_decay": 0.0001,
+      "width": 64
+    },
+    {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.9,
+      "weight_decay": 0.0001,
+      "width": 64
+    },
+    {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.001,
+      "width": 64
+    },
+    {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.75,
+      "weight_decay": 0.001,
+      "width": 64
+    },
+    {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.9,
+      "weight_decay": 0.001,
+      "width": 64
+    },
+    {
+      "learning_rate": 0.001,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.0001,
+      "width": 128
+    },
+    {
+      "learning_rate": 0.001,
+      "nominal_weight": 0.75,
+      "weight_decay": 0.0001,
+      "width": 128
+    },
+    {
+      "learning_rate": 0.001,
+      "nominal_weight": 0.9,
+      "weight_decay": 0.0001,
+      "width": 128
+    },
+    {
+      "learning_rate": 0.001,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.001,
+      "width": 128
+    },
+    {
+      "learning_rate": 0.001,
+      "nominal_weight": 0.75,
+      "weight_decay": 0.001,
+      "width": 128
+    },
+    {
+      "learning_rate": 0.001,
+      "nominal_weight": 0.9,
+      "weight_decay": 0.001,
+      "width": 128
+    },
+    {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.0001,
+      "width": 128
+    },
+    {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.75,
+      "weight_decay": 0.0001,
+      "width": 128
+    },
+    {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.9,
+      "weight_decay": 0.0001,
+      "width": 128
+    },
+    {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.5,
+      "weight_decay": 0.001,
+      "width": 128
+    },
+    {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.75,
+      "weight_decay": 0.001,
+      "width": 128
+    },
+    {
+      "learning_rate": 0.0003,
+      "nominal_weight": 0.9,
+      "weight_decay": 0.001,
+      "width": 128
+    }
+  ],
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    606,
+    707,
+    808,
+    909,
+    1010
+  ],
+  "test_mask_count": 10,
+  "test_mask_seed": 77101,
+  "test_solver_limit": 60.0,
+  "training": {
+    "batch_size": 64,
+    "data_sha256": "5b8a29b2a603ce37611117d088570369c35246f843dade8865ff59cc5ee6f338",
+    "feature_sizes": [
+      300,
+      74,
+      35
+    ],
+    "protocol": "mosaic-mosi-search-v1",
+    "runtime": {
+      "cuda": null,
+      "device": "cpu",
+      "hardware": "AMD64",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "python": "3.12.14",
+      "scipy": "1.16.3",
+      "sklearn": "1.7.2",
+      "torch": "2.15.0+cpu"
+    },
+    "train_solver_limit": 2.0,
+    "valid_mask_count": 5,
+    "valid_mask_seed": 34001,
+    "valid_solver_limit": 3.0,
+    "valid_worst_weight": 0.25
+  },
+  "tune_schedule": {
+    "maximum_epochs": 36,
+    "minimum_epochs": 22,
+    "patience": 10
+  },
+  "tune_seeds": [
+    11,
+    22,
+    33
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "source": "Banos, Garcia and Saez (2014), UCI MHEALTH, https://doi.org/10.24432/C5TW22, CC BY 4.0",
+  "task": "static activities vs locomotion",
+  "positive_activity_ids": [
+    4,
+    5,
+    10,
+    11
+  ],
+  "negative_activity_ids": [
+    1,
+    2,
+    3
+  ],
+  "source_sample_rate_hz": 50,
+  "nonoverlap_window_source_samples": 100,
+  "model_steps": 50,
+  "roles": {
+    "text": "chest accelerometer (anchor)",
+    "audio": "left ankle",
+    "vision": "right lower arm"
+  },
+  "participant_folds": {
+    "train": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "valid": [
+      7,
+      8
+    ],
+    "test": [
+      9,
+      10
+    ]
+  },
+  "windows_by_participant": {
+    "1": 210,
+    "2": 210,
+    "3": 210,
+    "4": 210,
+    "5": 210,
+    "6": 210,
+    "7": 210,
+    "8": 210,
+    "9": 210,
+    "10": 210
+  },
+  "counts": {
+    "train": 1260,
+    "valid": 420,
+    "test": 420
+  }
+}

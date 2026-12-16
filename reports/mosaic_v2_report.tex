@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{MOSAIC-Net V2\\Benefit-Aware Fusion Under Constrained Modality Availability}
+\author{Project experimental report}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study how the assignment of optional inputs affects binary sentiment prediction when the number of available audio and video inputs is fixed. MOSAIC-Net V2 introduces temporal encoders, independent residual corrections, explicit benefit estimation, and staged robust training as separately testable components. A validation-only screen selects the configuration for an exploratory CMU-MOSI evaluation. We report ordinary utility and worst-policy cross-entropy alongside a frozen text anchor, matched controls, and an as-proposed benefit-aware architecture. Results and their scope are given below.
+\end{abstract}
+
+\section{Experimental design}
+
+\paragraph{Data and reference.}
+CMU-MOSI uses aligned MultiBench features and official source-video folds. Neutral clips and one clip without usable video are excluded. The retained public folds contain 1,229 training clips, 201 validation clips and 656 test clips. From the training partition, 982 clips are used for classifier fitting and 247 clips from distinct source videos for benefit estimation and calibration. Each modality is standardized using the classifier-fit partition. The benchmark release lacks explicit MOSI speaker identifiers, so the audit verifies video membership and disjoint source videos. CMU-MOSI was previously examined and remains a development benchmark.
+
+\paragraph{Model and utility supervision.}
+The text classifier is trained separately and frozen. The optional text adapter transforms the frozen text representation for fusion. The architecture can use mean, BiGRU, temporal attention or Transformer encoders for the optional streams. Fusion can use concatenation, elementwise interaction, or text-to-stream attention. A separate residual design adds audio, video and their interaction as gated corrections to the reference. Its two-input interaction is active only when both inputs are available, and the reference is returned exactly when both are absent.
+
+For each nonempty optional subset \(s\), a candidate model trained on classifier-fit data supplies detached predictions for calibration clips. The benefit label is
+\[
+g_{i,s}=\mathrm{CE}(y_i,z_i^{\mathrm{anchor}})
+       -\mathrm{CE}(y_i,z_{i,s}^{\mathrm{candidate}}).
+\]
+The controller predicts this gain or its sign using candidate features and logits. It can choose an available subset, shrink its correction or fall back to the reference. A second group split supplies probability calibration. The classification label enters the offline target construction. Confidence, entropy and margin act as observable score baselines.
+
+\paragraph{Acquisition constraints.}
+Mask IDs 0, 1, 2 and 3 denote text alone, audio, video and both optional streams, respectively. The integer optimizer chooses one mask per clip, respecting exact counts for audio and video, and optional exact counts for all four masks. We evaluate ordinary random assignments, equal-rate reassignments, unequal rates, structured and anchor-confidence policies, joint overlap, and split-level worst-loss policies at multiple rates. Training solves on minibatches. A partitioned evaluation measures the effect of retaining batch constraints at evaluation. Label-aware assignment is an offline stress test. Accuracy and F1 under a worst-loss assignment describe the selected masks and have separate optimization objectives.
+
+\paragraph{Fair comparisons and uncertainty.}
+The V2 pilot uses five development seeds and five separate evaluation seeds. The staged random control shares its robust counterpart's architecture, warm start, calibration family, nominal mask family, training budget and checkpoint score. Validation selects encoder and fusion components. Robust selection uses the lower bound of the random control minus the upper bound of the robust candidate. Seed-level intervals are paired bootstrap intervals. Nominal analyses also resample source videos. We report the two-sided paired sign-flip result separately. It assumes symmetry under the null and does not provide independent benchmark replications.
+
+\input{mosaic_v2_results.tex}
+\input{mosaic_v2_literature.tex}
+
+\section{Decision}
+
+The MOSI pilot supports a small directional worst-policy gain over the matched random control, alongside a negative mean ordinary benefit. The full benefit-aware model displays limited ability to rank helpful corrections. Independent MHEALTH testing supports an ordinary gain at the seed level, while the participant interval and the worst-loss interval include zero. The combined research target remains unconfirmed. Same-task independent validation and direct comparisons with the closest correction methods are still needed.
+
+\paragraph{AI assistance.} An AI coding assistant helped implement the pipeline, verify the exported evidence, and draft this report from the recorded experiments.
+\end{document}

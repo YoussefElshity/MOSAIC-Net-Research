@@ -1,0 +1,18 @@
+% Generated from saved output/mosaic_v2 exports; do not edit.
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+Method & Ordinary CE & Worst-case CE \\
+\midrule
+Text anchor & 0.5430 $\pm$ 0.0106 & 0.5430 $\pm$ 0.0106 \\
+Modality dropout & 0.5889 $\pm$ 0.0120 & 0.6272 $\pm$ 0.0184 \\
+Matched random & 0.5436 $\pm$ 0.0096 & 0.5585 $\pm$ 0.0134 \\
+Selected robust & 0.5437 $\pm$ 0.0095 & 0.5572 $\pm$ 0.0127 \\
+\bottomrule
+\end{tabular}
+\caption{Main CMU-MOSI comparison at matched \RobustRatePct\% audio and video availability. Ordinary CE averages random quota-preserving assignments; worst-case CE is the certified maximum-loss assignment. Cells show mean $\pm$ sample standard deviation across \NumSeeds\ paired seeds.}
+\label{tab:main}
+\end{table}

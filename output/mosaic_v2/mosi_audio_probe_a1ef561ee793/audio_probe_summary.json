@@ -1,0 +1,69 @@
+{
+  "audio_correction_epochs": 3,
+  "dataset": "CMU-MOSI",
+  "decision": "do_not_advance",
+  "development_seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "fit_clips": 982,
+  "full_availability": {
+    "comparisons": {
+      "gain_over_shuffled": {
+        "ci95_source_video": [
+          6.977999206642185e-05,
+          0.0012297883539881395
+        ],
+        "mean": 0.0006648140334391271
+      },
+      "gain_over_text": {
+        "ci95_source_video": [
+          -0.005045550875377715,
+          0.004654806731497649
+        ],
+        "mean": -0.00019800725090774664
+      }
+    },
+    "mean_cross_entropy": {
+      "matched_audio": 0.4788886962097882,
+      "shuffled_audio": 0.47955351024322734,
+      "text_only": 0.47869068895888045
+    }
+  },
+  "half_availability": {
+    "comparisons": {
+      "gain_over_shuffled": {
+        "ci95_source_video": [
+          -2.9783612138924402e-06,
+          0.0005641024109276107
+        ],
+        "mean": 0.0002745259271706672
+      },
+      "gain_over_text": {
+        "ci95_source_video": [
+          -0.0017166941466642254,
+          0.0029468558585443575
+        ],
+        "mean": 0.0005964912309936539
+      }
+    },
+    "mean_cross_entropy": {
+      "matched_audio": 0.4780941977278868,
+      "shuffled_audio": 0.47836872365505734,
+      "text_only": 0.47869068895888045
+    }
+  },
+  "half_availability_clips_per_draw": 100,
+  "half_availability_draws": 10,
+  "half_availability_seed": 5401,
+  "interval_method": "Average seed and fixed-shuffle losses, then bootstrap recipient source videos.",
+  "scored_split": "validation",
+  "scored_test_clips": 0,
+  "shuffle_draws": 10,
+  "shuffle_seed": 4101,
+  "validation_clips": 201,
+  "validation_source_videos": 9
+}

@@ -1,0 +1,43 @@
+{
+  "file": "mosi_raw.pkl",
+  "sha256": "5b8a29b2a603ce37611117d088570369c35246f843dade8865ff59cc5ee6f338",
+  "splits": {
+    "test": {
+      "excluded": {
+        "neutral": 30
+      },
+      "negative": 379,
+      "nonfinite_values_replaced_in_retained_rows": 22,
+      "positive": 277,
+      "retained": 656,
+      "source_videos": 31,
+      "speaker_metadata": null,
+      "supplied": 686
+    },
+    "train": {
+      "excluded": {
+        "missing_vision": 1,
+        "neutral": 53
+      },
+      "negative": 551,
+      "nonfinite_values_replaced_in_retained_rows": 0,
+      "positive": 678,
+      "retained": 1229,
+      "source_videos": 52,
+      "speaker_metadata": null,
+      "supplied": 1283
+    },
+    "valid": {
+      "excluded": {
+        "neutral": 13
+      },
+      "negative": 78,
+      "nonfinite_values_replaced_in_retained_rows": 0,
+      "positive": 123,
+      "retained": 201,
+      "source_videos": 9,
+      "speaker_metadata": null,
+      "supplied": 214
+    }
+  }
+}

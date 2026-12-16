@@ -1,0 +1,108 @@
+{
+  "passed_nominal_screen": true,
+  "selected_architecture": {
+    "adapter": false,
+    "encoder": "mean",
+    "fusion": "scalar",
+    "interaction": "attention",
+    "width": 32
+  },
+  "selected_controller": {
+    "reject": true,
+    "rule": "none",
+    "threshold": 0.0
+  },
+  "selected_robust": null,
+  "sequential": [
+    {
+      "architecture": {
+        "adapter": false,
+        "encoder": "mean",
+        "fusion": "scalar",
+        "interaction": "concat",
+        "width": 32
+      },
+      "record": "a0_mean_scalar",
+      "stage": "A0"
+    },
+    {
+      "architecture": {
+        "adapter": false,
+        "encoder": "mean",
+        "fusion": "scalar",
+        "interaction": "concat",
+        "width": 32
+      },
+      "record": "a0_mean_scalar",
+      "stage": "A1"
+    },
+    {
+      "architecture": {
+        "adapter": false,
+        "encoder": "mean",
+        "fusion": "scalar",
+        "interaction": "concat",
+        "width": 32
+      },
+      "record": "a0_mean_scalar",
+      "stage": "A2"
+    },
+    {
+      "architecture": {
+        "adapter": false,
+        "encoder": "mean",
+        "fusion": "scalar",
+        "interaction": "attention",
+        "width": 32
+      },
+      "record": "a3_attention",
+      "stage": "A3"
+    },
+    {
+      "architecture": {
+        "adapter": false,
+        "encoder": "mean",
+        "fusion": "scalar",
+        "interaction": "attention",
+        "width": 32
+      },
+      "record": "a3_attention",
+      "stage": "A4"
+    }
+  ],
+  "smoke": false,
+  "source_dataset_sha256": "5b8a29b2a603ce37611117d088570369c35246f843dade8865ff59cc5ee6f338",
+  "source_identity": {
+    "__init__.py": "d2a88ff7859b4ccac8a32fc5c94c96d5ead181dfefcc6f9145ec16c4a71931ea",
+    "__main__.py": "fe7e56597d5e91b5acd7326095197bea6630fe30a9012d28f8a3ed3f3e47cd9a",
+    "data.py": "17693f730da0f16aa029a47d00c96b2e705dc6f5543f7447d50a7ffb21cf7bd2",
+    "evaluation.py": "70285ba2c5a8adf9c38ad23886afa69b5ac4557c0ce96c6e7259a3d3abda1a44",
+    "models.py": "135fe7f76cab35781c75af5541e072c3dc5dc2fea7dc92d4bd089430ea021c81",
+    "policy.py": "e7819fcfb58981f456c83446ac0ea9e8073a9b788d60169eea75a56bb6bf5c5c",
+    "reproduce_v1.py": "e4fcadc64231829c90d0a2604f2259f7b8855789f9d5366c7efa299b6b624c6d",
+    "study.py": "1ef26b79c0d17103496d62ea08ae7781764694b8fd3a4fe1ccf80489bf7a6ef1",
+    "training.py": "3d87f2ae5af28c8ae91d9fbdff30efce9973cf5b4ccdde703caa39b8cb513275"
+  },
+  "train_protocol": {
+    "anchor_epochs": 10,
+    "anchor_width": 64,
+    "benefit_epochs": 8,
+    "finetune_epochs": 3,
+    "minimum_acceptance": 0.05,
+    "settings": {
+      "batch": 64,
+      "decay": 0.001,
+      "epochs": 3,
+      "learning_rate": 0.0005,
+      "patience": 3,
+      "rates": [
+        0.5,
+        0.5
+      ],
+      "robust_weight": 0.5,
+      "solver_limit": 2,
+      "tail_fraction": 0.2
+    }
+  },
+  "validation_nominal_gain": 0.0018371164798736573
+}

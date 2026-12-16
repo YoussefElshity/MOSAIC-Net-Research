@@ -1,0 +1,30 @@
+% Generated from saved output/mosaic_v2 exports; do not edit.
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{lrr}
+\toprule
+Variant & Ordinary CE & Worst-case CE \\
+\midrule
+Text anchor & 0.5430 $\pm$ 0.0106 & 0.5430 $\pm$ 0.0106 \\
+Early fusion & 0.5873 $\pm$ 0.0109 & 0.6309 $\pm$ 0.0143 \\
+Late fusion & 0.5641 $\pm$ 0.0074 & 0.6856 $\pm$ 0.0125 \\
+Modality dropout & 0.5889 $\pm$ 0.0120 & 0.6272 $\pm$ 0.0184 \\
+V1-style robust & 0.5432 $\pm$ 0.0105 & 0.5498 $\pm$ 0.0109 \\
+MissModal binary adaptation & 0.5978 $\pm$ 0.0125 & 0.6340 $\pm$ 0.0159 \\
+Matched random & 0.5436 $\pm$ 0.0096 & 0.5585 $\pm$ 0.0134 \\
+Selected robust & 0.5437 $\pm$ 0.0095 & 0.5572 $\pm$ 0.0127 \\
+Confidence gating & 0.5434 $\pm$ 0.0103 & 0.5478 $\pm$ 0.0103 \\
+Independent adversarial & 0.5434 $\pm$ 0.0103 & 0.5481 $\pm$ 0.0101 \\
+Marginal constrained & 0.5434 $\pm$ 0.0103 & 0.5483 $\pm$ 0.0101 \\
+Full ablate rejection & 0.5435 $\pm$ 0.0108 & 0.5507 $\pm$ 0.0101 \\
+CVaR fusion & 0.5447 $\pm$ 0.0101 & 0.5546 $\pm$ 0.0105 \\
+Full benefit-aware random & 0.5434 $\pm$ 0.0109 & 0.5541 $\pm$ 0.0109 \\
+Full benefit-aware robust & 0.5436 $\pm$ 0.0106 & 0.5514 $\pm$ 0.0094 \\
+\bottomrule
+\end{tabular}
+\caption{Exploratory CMU-MOSI test results at \RobustRatePct\% audio/video availability (mean $\pm$ sample standard deviation across \NumSeeds{} seeds).}
+\label{tab:exploratory-variants}
+\end{table}
