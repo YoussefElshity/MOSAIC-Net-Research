@@ -1,25 +1,35 @@
 # MOSAIC-Net team handoff
 
-**Project:** MOSAIC-Net Under Fixed Modality Availability: A Small Worst-Case Gain with Unconfirmed Utility  
-**Public repository:** <https://github.com/YoussefElshity/MOSAIC-Net-Research>  
-**Editable manuscript:** `paper/main.tex`  
-**Overleaf source bundle:** `paper/MOSAIC-Net-Overleaf.zip`
+## Message to send to the team
 
-## What is ready
+The updated MOSAIC-Net paper and project files are ready for review.
 
-- Named and anonymous LaTeX manuscript sources and bibliography.
-- Saved experiment outputs, figures, configurations, notebooks, and source code.
-- Public GitHub repository with a clean initial import commit.
-- Reference-to-claim mappings in the Introduction and Related Work; in-text citations link to bibliography entries.
-- Previous successful named and anonymous Overleaf builds. This latest repository-link edit must be compiled and visually reviewed before sending the final PDF.
+- Public GitHub repository: https://github.com/YoussefElshity/MOSAIC-Net-Research
+- Named paper PDF: `paper/MOSAIC-Net_paper_named.pdf`
+- Editable LaTeX source: `paper/main.tex`
+- Overleaf import bundle: `paper/MOSAIC-Net-Overleaf.zip`
+- Remaining decisions and checks: `HUMAN_INPUT_NEEDED.md`
 
-## What the team needs to finish
+Please review the manuscript and results, confirm your own contribution, and resolve the instructor questions in the remaining-inputs file. Please do not treat the current exploratory results or this self-review as a guarantee of a course grade.
 
-1. Read [HUMAN_INPUT_NEEDED.md](HUMAN_INPUT_NEEDED.md) and resolve the team-size and template decisions with the instructor.
-2. Confirm each student's contribution and have all student authors verify the claims, results, citations, and LLM-use statement.
-3. Confirm feature licensing before redistributing any derived data. The raw processed MOSI input and prepared MHEALTH pickle are not in the public repository.
-4. Run the project tests in the documented environment and record the result. The previous attempt did not run because `pytest` was unavailable.
-5. Complete peer evaluations and get team/instructor sign-off.
-6. After approval, tag the final Git commit and record the tag here.
+## Current status
 
-The results remain exploratory: the MOSI test fold was examined during development, the headline effect is small, and the reported evidence does not confirm improved ordinary utility or generalization. This handoff and the internal self-review do not guarantee a course grade.
+- The named and anonymous LaTeX sources both compiled locally into 11-page PDFs. The last appendix page now ends with the benefit-aware result table; the nearly empty overflow page is gone.
+- The six supplied student names and IDs, AIE, Alamein International University (AIU), and Dr. Essam Abdellatef as supervisor only are present in the named version. The anonymous build suppresses identities, contributions, and acknowledgments.
+- The public repository contains the source, saved aggregate results, configurations, notebooks, and reproduction instructions. The processed MOSI input and prepared MHEALTH pickle remain excluded.
+- References remain individually cited and linked. Input SHA-256 digests are in `START_HERE.txt`.
+- The local LaTeX build reports warnings about a TeX package encoding and several underfull table lines; the rendered PDFs were reviewed and remain readable.
+
+## Still needed from the team/course staff
+
+1. Confirm whether six named authors are permitted under the course guide's stated 3–4-member team rule.
+2. Provide or approve the exact editable course template; `report_template.zip` was not in the workspace.
+3. Have each student confirm actual contributions; the bundled initial Git import cannot establish author-by-author roles.
+4. Have every author verify the claims, numbers, citations, title page, and LLM-use statement.
+5. Complete peer evaluations and obtain instructor sign-off.
+6. Confirm redistribution terms for the processed feature derivative. Do not add excluded data without that confirmation.
+7. Run tests in the documented Python 3.12 environment. The available host Python 3.9 cannot collect tests that use Python 3.10+ union type syntax.
+8. Record an authentic audio-probe runtime if one exists; the saved export does not include it.
+9. After review and approval, tag the final Git commit and record the tag.
+
+The MOSI test fold was examined during development, the headline effect is small, ordinary utility did not improve, and cross-task evidence is inconclusive. These findings remain exploratory; neither this handoff nor the internal self-review guarantees a grade.

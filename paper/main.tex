@@ -11,6 +11,7 @@
 \usepackage{float}
 \hypersetup{pdftitle={MOSAIC-Net Under Fixed Modality Availability: A Small Worst-Case Gain with Unconfirmed Utility},pdfborder={0 0 0}}
 \setlength{\emergencystretch}{2em}
+\setlength{\intextsep}{5pt}
 \raggedbottom
 
 \newif\ifanonymous
@@ -213,6 +214,11 @@ OpenAI Codex assisted with drafting and editing manuscript text, generating LaTe
 The authors thank Dr. Essam Abdellatef for course supervision.
 \fi
 
+\small
+\setlength{\bibsep}{0pt}
+\bibliographystyle{apalike}
+\bibliography{references}
+
 \appendix
 \section{Reproducibility Checklist}
 \begin{enumerate}
@@ -235,17 +241,9 @@ The authors thank Dr. Essam Abdellatef for course supervision.
 Table~\ref{tab:hyperparameters} lists the searched candidates and the final validation choice. Fixed baseline settings are distinguished from the searched selection protocol.
 \input{generated_hyperparameters.tex}
 
-\section{Additional results}
-The saved availability sweep is in Table~\ref{tab:rates}. The separately reported benefit-aware variant is in Table~\ref{tab:benefitaware}. Table~\ref{tab:hashes} gives the input digests recorded with the runs.
+\section{Additional results and exploratory audit}
+\label{app:exploratory}
+The saved availability sweep and separate benefit-aware variant appear in Tables~\ref{tab:rates} and~\ref{tab:benefitaware}; the exploratory CMU-MOSI test-fold audit remains descriptive. Input SHA-256 digests are preserved in the repository's \texttt{START\_HERE.txt}.
 \input{generated_rates.tex}
 \input{generated_benefitaware.tex}
-\input{generated_hashes.tex}
-\section{Exploratory variant audit}
-\label{app:exploratory}
-The exploratory CMU-MOSI test-fold comparison is presented in Table~\ref{tab:exploratory-variants} in the main Results and Analysis section to keep the full table together with its interpretation. It remains descriptive and does not change the primary model comparison.
-
-\small
-\setlength{\bibsep}{0pt}
-\bibliographystyle{apalike}
-\bibliography{references}
 \end{document}

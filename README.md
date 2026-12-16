@@ -23,10 +23,10 @@ sh paper/build_paper.sh
 | Table 5, hyperparameters | `python3 -B -m scripts.build_paper_evidence --only hyperparameters` |
 | Table 6, availability sweep | `python3 -B -m scripts.build_paper_evidence --only rates` |
 | Table 7, benefit-aware ablation | `python3 -B -m scripts.build_paper_evidence --only benefitaware` |
-| Table 8, input hashes | `python3 -B -m scripts.build_paper_evidence --only hashes` |
+| Input-hash asset (repository trace; not printed in manuscript) | `python3 -B -m scripts.build_paper_evidence --only hashes` |
 | Figure 1, trade-off plot | `python3 -B -m scripts.build_paper_evidence --only figure1` |
 
-The full evidence rebuild is `python3 -B -m scripts.build_paper_evidence --only all`. Generated assets should not be edited by hand; edit the manuscript or generator, then rebuild.
+The full evidence rebuild is `python3 -B -m scripts.build_paper_evidence --only all`. Generated assets should not be edited by hand; edit the manuscript or generator, then rebuild. Input SHA-256 digests are recorded in `START_HERE.txt`; the duplicate table is omitted from the manuscript to keep the appendix compact.
 
 ## Environment and saved seeds
 
@@ -57,6 +57,6 @@ python -m pytest -q tests/test_mosaic_v2.py tests/test_mosaic_audio_probe.py
 
 ## Submission handoff
 
-See [HUMAN_INPUT_NEEDED.md](HUMAN_INPUT_NEEDED.md) for the remaining template, author contribution, license, runtime, human verification, Git tag, peer evaluation, and instructor sign-off items. The named title page contains the six supplied student names and IDs, AIE, Alamein International University (AIU), and Dr. Essam Abdellatef as supervisor only. The named-only contribution section is explicitly a draft. The anonymous build suppresses identities, contributions, and acknowledgments.
+See [HUMAN_INPUT_NEEDED.md](HUMAN_INPUT_NEEDED.md) for the remaining template, author contribution, license, runtime, human verification, Git tag, peer evaluation, and instructor sign-off items. The named title page contains the six supplied student names and IDs, AIE, Alamein International University (AIU), and Dr. Essam Abdellatef as supervisor only. The named-only contribution section is explicitly a draft. The anonymous build suppresses identities, contributions, and acknowledgments. Fresh local named and anonymous PDFs are available at `paper/MOSAIC-Net_paper_named.pdf` and `paper/MOSAIC-Net_paper_anonymous.pdf`; both compile to 11 pages.
 
 The Overleaf bundle is [paper/MOSAIC-Net-Overleaf.zip](paper/MOSAIC-Net-Overleaf.zip). Reference metadata checks are recorded in [reference_check.md](reference_check.md); the rubric self-review is in [self_review.md](self_review.md).

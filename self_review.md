@@ -12,7 +12,7 @@ The paper tests whether robust training reduces loss under reassignment of fixed
 ## Strengths
 
 - **T2:** The revised Methodology begins with a plain-language overview, defines the frozen anchor, masks and quotas, separates training and evaluation assignment sets, explains the robust objective and schedule, and gives the procedure in an algorithm.
-- **I1:** Tables, Figure 1, result macros, and `number_trace.csv` are generated from saved exports. The README now maps exactly one command to each of Tables 1–8 and Figure 1, documents saved seeds and configs, and provides an environment file.
+- **I1:** Tables, Figure 1, result macros, and `number_trace.csv` are generated from saved exports. The README maps commands to the seven manuscript tables, Figure 1, and the separate input-hash asset; it documents saved seeds, configs, and the environment file.
 - **I3:** The main result includes paired uncertainty, the exact sign-flip result, and a clear limitation that seed intervals omit test-set sampling variance. Ordinary utility is explicitly unconfirmed.
 - **R2:** The abstract and introduction now connect claims to specific tables/figures; the exploratory test-fold status and variant audit are disclosed without retuning the headline model.
 - **P1:** The figure now uses 15 marker/color combinations with a key and no direct labels in the crowded zoom panel. The anonymous switch suppresses identities, student IDs, affiliation, supervisor, contributions, and acknowledgments.
@@ -20,11 +20,11 @@ The paper tests whether robust training reduces loss under reassignment of fixed
 
 ## Weaknesses (most serious first)
 
-- **I1, P1:** The local TeX build remains blocked before manuscript parsing because `natbib.sty` is unavailable and the local TeX engine cannot reach its package server. Overleaf successfully compiled both named and anonymous builds at 12 pages; after moving the exploratory variant audit into Results, the main text spans six pages (Introduction through Conclusion), within the eight-page cap. The Overleaf logs showed zero errors and zero warnings, and the PDF accessibility tree exposed clickable citation and cross-reference targets. The anonymous title page and front-matter audit passed. A final page-layout concern remains: references continue onto page 12; page 11 contains the tail of the appendices and the opening references. The 15-row exploratory variant table is now in Results as Table 3, keeping it with its interpretation; the References are still required as the final section.
+- **I1, P1:** Current named and anonymous PDFs compile locally with Tectonic to 11 pages. Visual inspection confirms the appendix ends without a nearly empty overflow page. Tectonic reports non-fatal warnings for an invalid byte in `algorithm.sty` and underfull table lines; the rendered pages remain readable. The latest source bundle has not been recompiled in Overleaf. The 15-row exploratory variant table is in Results as Table 3 with its interpretation; references now precede the appendices.
 - **T1, T3, I2:** The central MOSI test fold was previously examined, only five paired seeds support the headline comparison, and saved test variants rank ahead of the validation-selected configuration. The result is exploratory and does not establish generalization. A new untouched evaluation would be needed for confirmatory evidence; test results must not be used to choose a replacement model.
 - **I1:** A public repository now exists at `https://github.com/YoussefElshity/MOSAIC-Net-Research`, with one initial bundled-import commit. That commit provides a repository URL but cannot support an author-by-author contribution audit; the final Git tag still depends on team approval.
 - **I1, R1:** `report_template.zip` or its LaTeX source is absent. The current source keeps the existing layout and now prominently says the course template was not applied; exact template compliance is unresolved.
-- **I1:** `python -m pytest -q tests/test_mosaic_v2.py tests/test_mosaic_audio_probe.py` was attempted and failed immediately because `pytest` is not installed in the active system Python (`No module named pytest`). Install the project dependencies, then rerun the command before claiming a pass.
+- **I1:** The two test files were attempted with `pytest` in the available Python 3.9 runtime and failed during collection because the project uses Python 3.10+ union-type syntax. The documented environment pins Python 3.12; run the tests there.
 - **I1, T3:** Processed MultiBench feature licensing and the audio-probe runtime remain unconfirmed or unlogged. The README and manuscript do not claim otherwise.
 - **R1, P2:** The supplied course guide says teams have 3–4 members but the author block has six names. Instructor approval is needed. The rubric's P2 form has four member slots and does not fit the supplied author count.
 
@@ -63,14 +63,14 @@ The stress test uses labels to maximize held-out loss and is not a deployable as
 
 - Renamed Method to Methodology, added an overview and equation lead-ins, and separated rate-pair, availability-mask, and seed notation.
 - Expanded the introduction in the requested order and added the exploratory-variant-audit contribution.
-- Moved the bibliography to the end, set clickable colored citation/reference links, and prevented checklist items 9–10 from splitting.
+- Set clickable colored citation/reference links, prevented checklist items 9–10 from splitting, and moved references before the appendices to tighten the ending.
 - Reworked Figure 1 with distinct marker/color combinations and a shared key, without labels on the right-panel points.
 - Explained the difference between the 0.001356 aggregate-mean gap closure and 0.001335 conservative paired reduction.
 - Added a factual code-availability note, a named-only explanation that student roles cannot be attributed from the supplied project history, a transparent LLM-use verification statement, honest checklist responses, environment file, README command map, reference checks, and submission flags.
 
 ## Remaining verification
 
-- The References still extend to page 12. The exploratory variant table has been moved into Results as Table 3, with the appendix now pointing to it. Page 11 holds the appendix tail and opening references; the remaining references continue on page 12. Compressing them further would make the reference layout cramped.
-- Local TeX compilation is still blocked by unavailable `natbib.sty`; the named and anonymous Overleaf builds succeeded at 12 pages, with 12 pages total and six pages from Introduction through Conclusion in the named build; zero errors/warnings, resolved clickable citation/cross-reference targets, and the anonymous identity audit passed in the Overleaf builds.
-- Update the manuscript and bundle with the new public repository URL, compile and inspect the revised PDFs, and confirm each student contribution, course template/team-size decision, license, runtime, peer evaluations, Git tag, and human verification.
-- Run `python -m pytest -q tests/test_mosaic_v2.py tests/test_mosaic_audio_probe.py` in the documented project environment and report its actual result. The previous attempt failed because `pytest` was unavailable in the active system Python.
+- Import the latest `paper/MOSAIC-Net-Overleaf.zip` into Overleaf and confirm its build if Overleaf is the delivery route. The current PDFs were built locally, not by the current Overleaf project.
+- Run `python -m pytest -q tests/test_mosaic_v2.py tests/test_mosaic_audio_probe.py` in the documented Python 3.12 environment. The host only provided Python 3.9, which cannot collect the tests.
+- Resolve the six-author/team-size and exact-template decisions, confirm individual contributions and author review, obtain peer evaluations and instructor sign-off, confirm the processed-feature license, and record any authentic audio runtime.
+- Tag the final Git commit only after the team approves the submission.
