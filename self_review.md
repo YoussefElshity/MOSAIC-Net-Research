@@ -20,7 +20,7 @@ The paper tests whether robust training reduces loss under reassignment of fixed
 
 ## Weaknesses (most serious first)
 
-- **I1, P1:** Current named and anonymous PDFs compile locally with Tectonic to 11 pages. Visual inspection confirms the appendix ends without a nearly empty overflow page. Tectonic reports non-fatal warnings for an invalid byte in `algorithm.sty` and underfull table lines; the rendered pages remain readable. The latest source bundle has not been recompiled in Overleaf. The 15-row exploratory variant table is in Results as Table 3 with its interpretation; references now precede the appendices.
+- **I1, P1:** Current named and anonymous PDFs compile locally with Tectonic; the named PDF is 12 pages and the anonymous PDF 11. References are last, after appendices, and continue onto page 12 in the named version. Tectonic reports non-fatal warnings for an invalid byte in `algorithm.sty` and underfull table lines; the rendered pages remain readable. The latest source bundle has not been recompiled in Overleaf. The 15-row exploratory variant table is in Results as Table 3 with its interpretation.
 - **T1, T3, I2:** The central MOSI test fold was previously examined, only five paired seeds support the headline comparison, and saved test variants rank ahead of the validation-selected configuration. The result is exploratory and does not establish generalization. A new untouched evaluation would be needed for confirmatory evidence; test results must not be used to choose a replacement model.
 - **I1:** A public repository now exists at `https://github.com/YoussefElshity/MOSAIC-Net-Research`, with one initial bundled-import commit. That commit provides a repository URL but cannot support an author-by-author contribution audit; the final Git tag still depends on team approval.
 - **I1, R1:** `report_template.zip` or its LaTeX source is absent. The current source keeps the existing layout and now prominently says the course template was not applied; exact template compliance is unresolved.
@@ -53,7 +53,7 @@ The stress test uses labels to maximize held-out loss and is not a deployable as
 | I1 | Implementation and reproducibility | 1 | 2 | 2 | 2 | Saved results/configs and generator exist; tests, local TeX build, page count, URL, license, runtime, and commit evidence remain unresolved. |
 | I2 | Experimental rigor | 2 | 2 | 2 | 2 | The matched pair is paired and selected on validation, but the benchmark is exploratory and variant budgets differ. |
 | I3 | Results analysis | 1 | 3 | 3 | 3 | Uncertainty, utility non-improvement, audio/MHEALTH outcomes, and unfavorable test-fold variants are reported candidly. |
-| P1 | Presentation (team) | 1 | 2 | 2 | 2 | Both rendered PDFs were inspected; the main-text limit passes, but the last page has avoidable whitespace and six-author course approval is pending. |
+| P1 | Presentation (team) | 1 | 2 | 2 | 2 | Both rendered PDFs were inspected; the main-text limit passes, but the named references continue onto the final page and six-author course approval is pending. |
 
 **Team subtotal:** 26 / 44 weighted marks. This is a conservative engineering self-review, not an instructor grade. Reviewer A confidence: 3/5 for source/evidence review, 3/5 for compiled presentation. Reviewer B confidence: 3/5 for manuscript content, 3/5 for PDF/rendering status.
 
@@ -63,7 +63,7 @@ The stress test uses labels to maximize held-out loss and is not a deployable as
 
 - Renamed Method to Methodology, added an overview and equation lead-ins, and separated rate-pair, availability-mask, and seed notation.
 - Expanded the introduction in the requested order and added the exploratory-variant-audit contribution.
-- Set clickable colored citation/reference links, prevented checklist items 9–10 from splitting, and moved references before the appendices to tighten the ending.
+- Set clickable colored citation/reference links, prevented checklist items 9–10 from splitting, and kept the bibliography as the final section after the appendices.
 - Reworked Figure 1 with distinct marker/color combinations and a shared key, without labels on the right-panel points.
 - Explained the difference between the 0.001356 aggregate-mean gap closure and 0.001335 conservative paired reduction.
 - Added a factual code-availability note, a named-only explanation that student roles cannot be attributed from the supplied project history, a transparent LLM-use verification statement, honest checklist responses, environment file, README command map, reference checks, and submission flags.

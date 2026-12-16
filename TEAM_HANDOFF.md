@@ -14,10 +14,11 @@ Please review the manuscript and results, confirm your own contribution, and res
 
 ## Current status
 
-- The named and anonymous LaTeX sources both compiled locally into 11-page PDFs. The last appendix page now ends with the benefit-aware result table; the nearly empty overflow page is gone.
+- The named and anonymous LaTeX sources both compile locally. The named PDF is 12 pages and the anonymous PDF is 11 pages; references are the final section after the appendices. The named bibliography continues on the final page.
 - The six supplied student names and IDs, AIE, Alamein International University (AIU), and Dr. Essam Abdellatef as supervisor only are present in the named version. The anonymous build suppresses identities, contributions, and acknowledgments.
 - The public repository contains the source, saved aggregate results, configurations, notebooks, and reproduction instructions. The processed MOSI input and prepared MHEALTH pickle remain excluded.
 - References remain individually cited and linked. Input SHA-256 digests are in `START_HERE.txt`.
+- The reference list is the final section, after the appendices.
 - The local LaTeX build reports warnings about a TeX package encoding and several underfull table lines; the rendered PDFs were reviewed and remain readable.
 
 ## Still needed from the team/course staff

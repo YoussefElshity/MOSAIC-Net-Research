@@ -22,4 +22,4 @@ The public source repository is available at <https://github.com/YoussefElshity/
 
 ## Submission status
 
-The current named and anonymous manuscripts compiled locally with Tectonic into 11-page PDFs, and the final page was visually checked. Overleaf has not yet been updated with this latest bundle; import `paper/MOSAIC-Net-Overleaf.zip` and confirm its own build if Overleaf is the submission route. The self-review is an internal check, not an instructor grade, and it does not establish eligibility for full marks.
+The current named manuscript compiled locally with Tectonic to 12 pages and the anonymous manuscript to 11 pages. References are the final section after the appendices; in the named PDF the list continues onto page 12. Overleaf has not yet been updated with this latest bundle; import `paper/MOSAIC-Net-Overleaf.zip` and confirm its own build if Overleaf is the submission route. The self-review is an internal check, not an instructor grade, and it does not establish eligibility for full marks.
