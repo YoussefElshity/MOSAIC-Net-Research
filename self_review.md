@@ -22,7 +22,7 @@ The paper tests whether robust training reduces loss under reassignment of fixed
 
 - **I1, P1:** The local TeX build remains blocked before manuscript parsing because `natbib.sty` is unavailable and the local TeX engine cannot reach its package server. Overleaf successfully compiled both named and anonymous builds at 12 pages; after moving the exploratory variant audit into Results, the main text spans six pages (Introduction through Conclusion), within the eight-page cap. The Overleaf logs showed zero errors and zero warnings, and the PDF accessibility tree exposed clickable citation and cross-reference targets. The anonymous title page and front-matter audit passed. A final page-layout concern remains: references continue onto page 12; page 11 contains the tail of the appendices and the opening references. The 15-row exploratory variant table is now in Results as Table 3, keeping it with its interpretation; the References are still required as the final section.
 - **T1, T3, I2:** The central MOSI test fold was previously examined, only five paired seeds support the headline comparison, and saved test variants rank ahead of the validation-selected configuration. The result is exploratory and does not establish generalization. A new untouched evaluation would be needed for confirmatory evidence; test results must not be used to choose a replacement model.
-- **I1:** There is no Git metadata or remote in this checkout. Consequently, the requested commit-based contribution audit, final repository URL, and Git tag cannot be verified here. The student roles are not attributed because author-by-author evidence is unavailable.
+- **I1:** A public repository now exists at `https://github.com/YoussefElshity/MOSAIC-Net-Research`, with one initial bundled-import commit. That commit provides a repository URL but cannot support an author-by-author contribution audit; the final Git tag still depends on team approval.
 - **I1, R1:** `report_template.zip` or its LaTeX source is absent. The current source keeps the existing layout and now prominently says the course template was not applied; exact template compliance is unresolved.
 - **I1:** `python -m pytest -q tests/test_mosaic_v2.py tests/test_mosaic_audio_probe.py` was attempted and failed immediately because `pytest` is not installed in the active system Python (`No module named pytest`). Install the project dependencies, then rerun the command before claiming a pass.
 - **I1, T3:** Processed MultiBench feature licensing and the audio-probe runtime remain unconfirmed or unlogged. The README and manuscript do not claim otherwise.
@@ -32,7 +32,7 @@ The paper tests whether robust training reduces loss under reassignment of fixed
 
 1. Has the instructor approved a six-author team under the course's 3–4-member rule?
 2. Can the instructor provide the editable course template, if exact source-template use is required?
-3. What repository URL should replace the visible placeholder, and what final Git tag should be submitted?
+3. What final Git tag should be submitted after team approval?
 4. What did each student actually contribute, and does each author approve their own draft CRediT line?
 5. Is there an authoritative license statement for the processed MultiBench feature file and an authentic audio-probe runtime log?
 6. Have all authors reviewed the final manuscript and confirmed the LLM-use statement?
@@ -72,5 +72,5 @@ The stress test uses labels to maximize held-out loss and is not a deployable as
 
 - The References still extend to page 12. The exploratory variant table has been moved into Results as Table 3, with the appendix now pointing to it. Page 11 holds the appendix tail and opening references; the remaining references continue on page 12. Compressing them further would make the reference layout cramped.
 - Local TeX compilation is still blocked by unavailable `natbib.sty`; the named and anonymous Overleaf builds succeeded at 12 pages, with 12 pages total and six pages from Introduction through Conclusion in the named build; zero errors/warnings, resolved clickable citation/cross-reference targets, and the anonymous identity audit passed in the Overleaf builds.
-- Run `python -m pytest -q tests/test_mosaic_v2.py tests/test_mosaic_audio_probe.py` in the documented project environment and report its actual result.
-- Confirm each student contribution, final repository URL, course template/team-size decision, license, runtime, peer evaluations, Git tag, and human verification.
+- Update the manuscript and bundle with the new public repository URL, compile and inspect the revised PDFs, and confirm each student contribution, course template/team-size decision, license, runtime, peer evaluations, Git tag, and human verification.
+- Run `python -m pytest -q tests/test_mosaic_v2.py tests/test_mosaic_audio_probe.py` in the documented project environment and report its actual result. The previous attempt failed because `pytest` was unavailable in the active system Python.

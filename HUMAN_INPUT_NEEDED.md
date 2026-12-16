@@ -1,25 +1,25 @@
-# HUMAN INPUT NEEDED BEFORE SUBMISSION
+# Remaining human inputs before course submission
 
-## Flags for the team and instructor
+The public source repository is available at <https://github.com/YoussefElshity/MOSAIC-Net-Research>. The items below still require an author, team, or instructor decision; do not mark them complete without confirmation.
 
-- **Course template not applied.** The editable `report_template.zip` or its LaTeX source was not present in this workspace. The current manuscript retains its existing course-layout reconstruction and does not claim exact template compliance.
-- **Team size:** the course guide says teams have 3–4 members; the supplied title page lists six authors. Ask the instructor whether this is permitted.
-- **Repository URL:** no Git metadata or remote is available in the supplied workspace. The manuscript says that no repository URL was available in the supplied project materials; provide the public URL if one exists and update the note.
-- **Git tag:** create/tag the final submission commit after the team has approved it. Git history is unavailable here, so author commits could not be audited.
-- **Peer evaluations:** complete the course's required peer evaluations.
-- **Processed MultiBench feature license:** confirm the license that applies to the processed CMU-MOSI features before redistribution or making a clearance claim.
-- **Audio-probe runtime:** the saved export has no per-fit timing log; record it only if an authentic runtime is available.
-- **Human verification:** all authors must review the final claims, numbers, citations, and LLM-use disclosure. Change the manuscript verification placeholder only after that review is completed and confirmed.
-- **Course submission sign-off:** obtain the required team and instructor sign-off.
+## Team and course decisions
 
-## Named author contributions
+- **Team size:** the course guide says teams have 3–4 members, while this paper lists six student authors. Obtain the instructor's approval or follow the instructor's direction on authorship.
+- **Course template:** the editable `report_template.zip` or its LaTeX source was not present in the workspace. Confirm whether the existing layout is acceptable or obtain and apply the required template.
+- **Peer evaluations and sign-off:** complete the required peer evaluations and obtain team/instructor submission sign-off.
 
-The named build has an Author Contributions section. This checkout has no `.git` history, so student roles cannot be supported by commit evidence; the manuscript states this limitation instead of assigning unsupported roles. The six authors should provide and confirm individual contributions from their team records. Dr. Essam Abdellatef is listed as supervisor only, with the requested roles Supervision and Writing - review & editing.
+## Author confirmation
 
-## Remaining author inputs
+- **Individual contributions:** each student must confirm their contribution from team records. The initial Git commit imports the package as one bundle and cannot establish individual roles. Dr. Essam Abdellatef is listed as supervisor only.
+- **Final manuscript verification:** all six student authors should review the final claims, numbers, citations, and LLM-use statement. The current statement does not claim that this review has happened.
 
-- Provide the repository URL if one exists; the manuscript currently reports that none was available in the supplied materials.
-- Confirm each of the six student contribution lines from team records.
-- All authors must verify the LLM-use disclosure; the manuscript states that their verification is not represented in this draft.
-- Confirm the processed MultiBench feature license and audio-probe runtime if authoritative records become available.
-- Resolve team-size/template questions, apply the actual editable template if provided or required, complete the Git tag and peer evaluations, and obtain course sign-off.
+## Reproducibility and sharing
+
+- **Processed-feature license:** confirm the license for the processed MultiBench CMU-MOSI feature derivative before redistributing it or claiming full data clearance. The processed MOSI input and prepared MHEALTH pickle are excluded from the public repository.
+- **Tests:** the prior test attempt failed because `pytest` was not installed in the active system Python. Install the documented project environment and record the actual result before claiming a pass.
+- **Audio-probe runtime:** the saved export has no per-fit timing log. Add a runtime only if an authentic record is available; otherwise retain the limitation.
+- **Final Git tag:** after the team approves the exact final submission, tag that commit and record the tag name in the handoff.
+
+## Submission status
+
+The paper has previously compiled on Overleaf in named and anonymous modes. This repository-URL revision still needs a fresh compile and visual review. The local TeX build was previously blocked by unavailable `natbib.sty`. The self-review is an internal check, not an instructor grade, and it does not establish eligibility for full marks.

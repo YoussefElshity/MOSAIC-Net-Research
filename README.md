@@ -1,5 +1,7 @@
 # MOSAIC-Net paper package
 
+Public GitHub repository: <https://github.com/YoussefElshity/MOSAIC-Net-Research>.
+
 ## Paper source and builds
 
 The editable LaTeX manuscript is [paper/main.tex](paper/main.tex). It has a named build and an anonymous build controlled by `\\ifanonymous`; `paper/anonymous.tex` enables the anonymous mode. The package uses the supplied course layout reconstruction because no editable `report_template.zip` is present. See [HUMAN_INPUT_NEEDED.md](HUMAN_INPUT_NEEDED.md) before submission.
@@ -45,7 +47,7 @@ The saved MOSI configuration is `mosaic_v2/configs/pilot.json`; its final paired
 
 ## Saved experiments and data
 
-This package reports the existing saved runs and does not require rerunning them. The processed MOSI input `data/mosi_raw.pkl` is a separate 357 MB download needed only to rerun MOSI experiments; its checksum is in `START_HERE.txt`. Prepared MHEALTH data, source code, configs, saved results, and notebooks are included. Reruns should write under `reruns/` and must not overwrite `output/`.
+This package reports the existing saved runs and does not require rerunning them. The processed MOSI input `data/mosi_raw.pkl` is a separate 357 MB download needed only to rerun MOSI experiments; its checksum is in `START_HERE.txt`. The processed MOSI input and prepared MHEALTH pickle are excluded from the public repository; source code, configuration, saved aggregate results, and notebooks are included. Confirm dataset and derived-feature redistribution terms before adding data files. Reruns should write under `reruns/` and must not overwrite `output/`.
 
 Example full reruns are documented in [mosaic_v2/README.md](mosaic_v2/README.md). The requested test command is:
 
@@ -55,6 +57,6 @@ python -m pytest -q tests/test_mosaic_v2.py tests/test_mosaic_audio_probe.py
 
 ## Submission handoff
 
-See [HUMAN_INPUT_NEEDED.md](HUMAN_INPUT_NEEDED.md) for template, repository, author contribution, license, runtime, human verification, Git tag, peer evaluation, and instructor sign-off items. The named title page contains the six supplied student names and IDs, AIE, Alamein International University (AIU), and Dr. Essam Abdellatef as supervisor only. The named-only contribution section is explicitly a draft. The anonymous build suppresses identities, contributions, and acknowledgments.
+See [HUMAN_INPUT_NEEDED.md](HUMAN_INPUT_NEEDED.md) for the remaining template, author contribution, license, runtime, human verification, Git tag, peer evaluation, and instructor sign-off items. The named title page contains the six supplied student names and IDs, AIE, Alamein International University (AIU), and Dr. Essam Abdellatef as supervisor only. The named-only contribution section is explicitly a draft. The anonymous build suppresses identities, contributions, and acknowledgments.
 
 The Overleaf bundle is [paper/MOSAIC-Net-Overleaf.zip](paper/MOSAIC-Net-Overleaf.zip). Reference metadata checks are recorded in [reference_check.md](reference_check.md); the rubric self-review is in [self_review.md](self_review.md).
