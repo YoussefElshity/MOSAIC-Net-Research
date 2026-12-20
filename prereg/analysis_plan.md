@@ -126,3 +126,10 @@ endpoints and the correction family above.
   (b) The S3 cluster bootstrap uses 300 resamples and a 10 s solver limit per assignment, instead of
   1000 resamples and 60 s, and does not bootstrap A1. Bootstrap p-values are floored at 2/300, and
   the share of certified bootstrap solves is reported.
+- 2026-12-20, later the same day: deviation (a) is withdrawn. The S4 run was resumed from its
+  deterministic checkpoints and all ten test seeds completed, so S4 is analysed as planned.
+  Deviation (b) is narrowed: both MOSEI bootstraps use the planned 1000 resamples; only the
+  per-resample solver limit (10 s) and the omission of A1 from the bootstrap remain.
+- 2026-12-20, exploratory additions (not confirmatory, run after all preregistered analyses):
+  a pre-allocation adversary A3 that never sees optional inputs (scripts/allocation_extensions.py),
+  a synthetic proxy-strength sweep, and accuracy / macro-F1 under each allocation.

@@ -1,0 +1,27 @@
+{
+  "analysis_plan_sha256": "119d5d55d9a561d0307b872a990a0fad7c06799344f67dd59a5c78db96102205",
+  "eval_solver_limit": 60,
+  "models": [
+    "groupdro_tuned",
+    "impute_tuned",
+    "missmodal_tuned",
+    "modality_dropout",
+    "random_control",
+    "text_anchor",
+    "v2_robust"
+  ],
+  "proxy": "zero-shot RoBERTa sentiment (mosei_roberta.npz)",
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    606,
+    707,
+    808,
+    909,
+    1010
+  ],
+  "test_clips": 3527
+}
