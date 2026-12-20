@@ -1,0 +1,62 @@
+import numpy as np
+import pytest
+import torch
+
+from mosaic_v2.data import Batch, Split
+from mosaic_v2.models import Anchor, Architecture
+from mosaic_v2.policy import budgets, random_mask
+from mosaic_v2.training import Training
+from scripts import benchlib as B
+from scripts.analyze_benchmark import ce_table, expected_table, random_expectation
+
+torch.set_num_threads(1)
+
+
+def toy_batch(n=6, steps=5):
+    torch.manual_seed(3)
+    x = tuple(torch.randn(n, steps, w) for w in (8, 4, 6))
+    keep = tuple(torch.ones(n, steps, dtype=torch.bool) for _ in x)
+    return Batch(x, keep, torch.randn(n, 8), torch.tensor([0, 1, 1, 0, 1, 0]))
+
+
+@pytest.mark.parametrize("fusion", ["scalar", "early"])
+def test_imputation_shapes_and_anchor_fallback(fusion):
+    model = B.ImputeFusion((8, 4, 6), Anchor(8, 8), Architecture(interaction="attention", fusion=fusion, width=8)).eval()
+    candidates = model.candidates(toy_batch())
+    assert candidates.logits.shape == (6, 4, 2)
+    assert torch.isfinite(model.reconstruction)
+    if fusion == "scalar":
+        anchor = model.anchor.head(model.anchor.encoder(toy_batch().reference))
+        assert torch.allclose(candidates.logits[:, 0], anchor)
+
+
+@pytest.mark.parametrize("objective", ["groupdro", "impute"])
+def test_extra_objectives_train(objective):
+    rng = np.random.default_rng(0)
+    n = 40
+    features = tuple(rng.normal(size=(n, 5, w)).astype(np.float32) for w in (8, 4, 6))
+    steps = tuple(np.ones((n, 5), dtype=bool) for _ in features)
+    split = Split(features, steps, rng.integers(0, 2, n), np.arange(n).astype(str), np.arange(n).astype(str),
+                  rng.normal(size=(n, 8)).astype(np.float32))
+    cls = B.ImputeFusion if objective == "impute" else B.FusionModel
+    model = cls((8, 4, 6), Anchor(8, 8), Architecture(interaction="attention", width=8))
+    cfg = Training(epochs=2, batch=16, learning_rate=1e-3, patience=2)
+    out = B.fit_extra(model, split, split, torch.device("cpu"), cfg, 1, objective, 0.1)
+    assert out["selected_epoch"] in (1, 2) and len(out["history"]) == 2
+
+
+def test_random_expectation_matches_sampling():
+    rng = np.random.default_rng(1)
+    table = rng.uniform(size=(30, 4))
+    quota = budgets(30, (0.5, 0.5))
+    rows = np.arange(30)
+    sampled = np.mean([table[rows, random_mask(30, quota, rng)].mean() for _ in range(20000)])
+    assert random_expectation(table, quota) == pytest.approx(sampled, abs=2e-3)
+
+
+def test_expected_loss_with_certain_belief_is_true_loss():
+    rng = np.random.default_rng(2)
+    logits = rng.normal(size=(10, 4, 2))
+    labels = rng.integers(0, 2, 10)
+    belief = np.eye(2)[labels]
+    assert np.allclose(expected_table(logits, belief), ce_table(logits, labels))

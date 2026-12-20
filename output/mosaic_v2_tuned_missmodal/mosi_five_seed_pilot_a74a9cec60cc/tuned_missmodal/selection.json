@@ -1,0 +1,21 @@
+{
+  "alignment_weight": 0.3,
+  "architecture": {
+    "adapter": false,
+    "encoder": "mean",
+    "fusion": "scalar",
+    "interaction": "attention",
+    "width": 32
+  },
+  "backbone": "anchored",
+  "configurations": 27,
+  "development_seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "learning_rate": 0.0005,
+  "validation_score": 0.4806272780825271
+}

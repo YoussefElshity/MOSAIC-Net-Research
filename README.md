@@ -2,6 +2,55 @@
 
 Public GitHub repository: <https://github.com/YoussefElshity/MOSAIC-Net-Research>.
 
+## Allocation stress-test benchmark (paper v3)
+
+The current paper (`paper/main.tex`) is an evaluation study: at fixed audio/video quotas it compares
+random allocation, model-free heuristics, label-free adversaries and a label-aware oracle across
+seven training methods in four settings (MOSI–GloVe, MOSI–RoBERTa, MOSEI–BERT, MHEALTH). Everything below writes to `output/benchmark_v3/`.
+
+**Analysis plan.** `prereg/analysis_plan.md` fixed settings, seeds, methods, grids, adversaries,
+endpoints and tests before the MOSEI and new MHEALTH runs; `prereg/analysis_plan.sha256` logs its
+hash at locking and after each dated deviation, and every run folder stores the hash in
+`prereg.json`.
+
+**Extra inputs (not redistributed).**
+
+| File | Source | Used for |
+| --- | --- | --- |
+| `data/mosi_raw.pkl` | MultiBench CMU-MOSI (see `START_HERE.txt`) | MOSI settings |
+| `data/external/transcripts/mosi_label.csv` | Hugging Face `tamb2203579/CMU-MOSI` | MOSI transcripts |
+| `data/external/mosei_hf/aligned_50.pkl` | Hugging Face `tamb2203579/CMU-MOSEI` (M-SENA release, Apache-2.0) | MOSEI settings |
+| `data/external/roberta_sentiment/` | `cardiffnlp/twitter-roberta-base-sentiment-latest` (CC BY 4.0) | RoBERTa anchor and A2 proxy |
+
+**Commands** (from the repository root, Python 3.12, `pip install -r requirements-mosaic-v2.txt transformers`):
+
+```sh
+# Derived inputs
+python -m scripts.embed_text --features data/mosi_raw.pkl --transcripts data/external/transcripts/mosi_label.csv --out data/derived/mosi_roberta.npz
+python -m scripts.prepare_mosei --source data/external/mosei_hf/aligned_50.pkl --out data/derived
+python -m scripts.embed_text --features data/derived/mosei_aligned.pkl --transcripts data/derived/mosei_transcripts.csv --out data/derived/mosei_roberta.npz
+python -m scripts.prepare_mhealth_folds --data data/mhealth_v2.pkl --out data/derived
+
+# One run per setting (selection, 27-configuration tuning of three baselines, test logits)
+python -m scripts.run_benchmark --config mosaic_v2/configs/bench_mosi_glove.json --data data/mosi_raw.pkl --folds mosaic_v2/configs/mosi_folds.json --proxy data/derived/mosi_roberta.npz --lock output/mosaic_v2/mosi_ten_seed_pilot_de71c22dee64/selection.json
+python -m scripts.run_benchmark --config mosaic_v2/configs/bench_mosi_roberta.json --data data/mosi_raw.pkl --folds mosaic_v2/configs/mosi_folds.json --reference data/derived/mosi_roberta.npz --proxy data/derived/mosi_roberta.npz
+python -m scripts.run_benchmark --config mosaic_v2/configs/bench_mosei_bert.json --data data/derived/mosei_aligned.pkl --reference data/derived/mosei_bert.npz --proxy data/derived/mosei_roberta.npz
+# MOSEI–RoBERTa (planned; stopped after 6 of 10 test seeds and not analysed, see prereg deviations)
+python -m scripts.run_benchmark --config mosaic_v2/configs/bench_mosei_roberta.json --data data/derived/mosei_aligned.pkl --reference data/derived/mosei_roberta.npz --proxy data/derived/mosei_roberta.npz
+python -m scripts.run_benchmark --config mosaic_v2/configs/bench_mhealth_foldK.json --data data/derived/mhealth_foldK.pkl --proxy logistic --lock output/mosaic_v2/mosi_ten_seed_pilot_de71c22dee64/selection.json   # K = 1..5
+
+# Optional speed-up: pre-fit slices of a setting's tuning grid in parallel (identical results)
+python -m scripts.prefit_benchmark --config <config> --data <data> [--reference <npz>] --part k --parts N
+
+# Adversaries, exploitability and cluster bootstraps; then the paper tables
+python -m scripts.analyze_benchmark --run output/benchmark_v3/<run>
+python -m scripts.analyze_benchmark --run output/benchmark_v3/bench_mosei_bert_ae003fa06a28 --resamples 300 --solver-limit 10 --skip-a1-bootstrap --reuse-per-seed
+python -m scripts.analyze_benchmark --run <fold1> ... --run <fold5> --out output/benchmark_v3/mhealth_pooled
+python -m scripts.build_benchmark_tex --setting MosiG=<run> --setting MosiR=<run> --setting MoseiB=<run> --setting Mhealth=output/benchmark_v3/mhealth_pooled --overleaf paper
+```
+
+`python -m pytest -q tests` runs the original tests and `tests/test_benchmark.py`.
+
 ## Paper source and builds
 
 The editable LaTeX manuscript is [paper/main.tex](paper/main.tex). It has a named build and an anonymous build controlled by `\\ifanonymous`; `paper/anonymous.tex` enables the anonymous mode. The package uses the supplied course layout reconstruction because no editable `report_template.zip` is present. See [HUMAN_INPUT_NEEDED.md](HUMAN_INPUT_NEEDED.md) before submission.
@@ -12,7 +61,7 @@ Build commands (requires Tectonic):
 sh paper/build_paper.sh
 ```
 
-`number_trace.csv` maps generated numerical claims to the saved source files and columns. To regenerate one paper asset, use exactly the corresponding command:
+The table below lists the generators for the earlier MOSI development study, whose tables now sit in the appendix; the benchmark tables (`generated_benchmark_*.tex`, `generated_exploit_table.tex`, `generated_confirm_table.tex`) come from `scripts.build_benchmark_tex` above. `number_trace.csv` maps generated numerical claims to the saved source files and columns. To regenerate one paper asset, use exactly the corresponding command:
 
 | Paper item | Generator command |
 | --- | --- |

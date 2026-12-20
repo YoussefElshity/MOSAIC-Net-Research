@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrcrr}
+\toprule
+Setting & Endpoint & Estimate & 95\% CI & $p$ & Holm $p$\\
+\midrule
+MOSEI--BERT & E1: A2 $>$ random, matched & 0.0111 & [0.0081, 0.0144] & $<$0.007 & 0.040\\
+MOSEI--BERT & E1: A2 $>$ random, robust & 0.0020 & [0.0014, 0.0025] & $<$0.007 & 0.040\\
+MOSEI--BERT & E2: robust $<$ matched, oracle & 0.0360 & [0.0313, 0.0422] & $<$0.007 & 0.040\\
+\bottomrule
+\end{tabular}
+\caption{Preregistered confirmatory endpoints on the never-examined CMU-MOSEI test fold. Estimates are CE differences on seed-averaged losses; intervals and $p$-values come from a source-video cluster bootstrap (300 resamples) that re-solves every assignment. Holm correction over the six preregistered tests. MOSEI--RoBERTa was stopped before all test seeds finished and is not analysed; its three tests still count in the Holm family.}
+\label{tab:confirm}
+\end{table}

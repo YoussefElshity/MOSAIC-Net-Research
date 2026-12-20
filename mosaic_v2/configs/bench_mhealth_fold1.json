@@ -1,0 +1,54 @@
+{
+  "anchor_epochs": 10,
+  "anchor_width": 64,
+  "benefit_epochs": 8,
+  "development_seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "eval_solver_limit": 12,
+  "final_seeds": [
+    1101,
+    1202,
+    1303,
+    1404,
+    1505,
+    1606,
+    1707,
+    1808,
+    1909,
+    2010
+  ],
+  "finetune_epochs": 3,
+  "minimum_acceptance": 0.05,
+  "name": "bench_mhealth_fold1",
+  "policy_draws": 5,
+  "rates": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    1.0
+  ],
+  "run_ablation_results": false,
+  "structured_policies": true,
+  "train": {
+    "batch": 64,
+    "decay": 0.001,
+    "epochs": 3,
+    "learning_rate": 0.0005,
+    "patience": 3,
+    "rates": [
+      0.5,
+      0.5
+    ],
+    "robust_weight": 0.5,
+    "solver_limit": 2,
+    "tail_fraction": 0.2
+  },
+  "width": 32
+}

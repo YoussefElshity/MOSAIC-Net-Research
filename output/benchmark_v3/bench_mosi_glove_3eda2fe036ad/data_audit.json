@@ -1,0 +1,32 @@
+{
+  "calibration": 247,
+  "calibration_seed": 2027,
+  "evaluated_test": 656,
+  "evaluated_valid": 201,
+  "fit": 982,
+  "official_video_lists_checked": true,
+  "test": {
+    "missing_features_non_neutral": 0,
+    "neutral": 30,
+    "retained": 656,
+    "speaker_metadata": null,
+    "supplied": 686,
+    "videos": 31
+  },
+  "train": {
+    "missing_features_non_neutral": 1,
+    "neutral": 53,
+    "retained": 1229,
+    "speaker_metadata": null,
+    "supplied": 1283,
+    "videos": 52
+  },
+  "valid": {
+    "missing_features_non_neutral": 0,
+    "neutral": 13,
+    "retained": 201,
+    "speaker_metadata": null,
+    "supplied": 214,
+    "videos": 9
+  }
+}
