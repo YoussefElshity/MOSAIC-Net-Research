@@ -6,7 +6,7 @@ Public GitHub repository: <https://github.com/YoussefElshity/MOSAIC-Net-Research
 
 The current paper (`paper/main.tex`) is an evaluation study: at fixed audio/video quotas it compares
 random allocation, model-free heuristics, label-free adversaries and a label-aware oracle across
-seven training methods in four settings (MOSI–GloVe, MOSI–RoBERTa, MOSEI–BERT, MHEALTH). Everything below writes to `output/benchmark_v3/`.
+seven training methods in five settings (MOSI–GloVe, MOSI–RoBERTa, MOSEI–BERT, MOSEI–RoBERTa, MHEALTH). Exploratory extensions add a realistic pre-allocation adversary (A3), a synthetic proxy-strength sweep and accuracy / macro-F1 under each allocation. Everything below writes to `output/benchmark_v3/`.
 
 **Analysis plan.** `prereg/analysis_plan.md` fixed settings, seeds, methods, grids, adversaries,
 endpoints and tests before the MOSEI and new MHEALTH runs; `prereg/analysis_plan.sha256` logs its
@@ -35,7 +35,6 @@ python -m scripts.prepare_mhealth_folds --data data/mhealth_v2.pkl --out data/de
 python -m scripts.run_benchmark --config mosaic_v2/configs/bench_mosi_glove.json --data data/mosi_raw.pkl --folds mosaic_v2/configs/mosi_folds.json --proxy data/derived/mosi_roberta.npz --lock output/mosaic_v2/mosi_ten_seed_pilot_de71c22dee64/selection.json
 python -m scripts.run_benchmark --config mosaic_v2/configs/bench_mosi_roberta.json --data data/mosi_raw.pkl --folds mosaic_v2/configs/mosi_folds.json --reference data/derived/mosi_roberta.npz --proxy data/derived/mosi_roberta.npz
 python -m scripts.run_benchmark --config mosaic_v2/configs/bench_mosei_bert.json --data data/derived/mosei_aligned.pkl --reference data/derived/mosei_bert.npz --proxy data/derived/mosei_roberta.npz
-# MOSEI–RoBERTa (planned; stopped after 6 of 10 test seeds and not analysed, see prereg deviations)
 python -m scripts.run_benchmark --config mosaic_v2/configs/bench_mosei_roberta.json --data data/derived/mosei_aligned.pkl --reference data/derived/mosei_roberta.npz --proxy data/derived/mosei_roberta.npz
 python -m scripts.run_benchmark --config mosaic_v2/configs/bench_mhealth_foldK.json --data data/derived/mhealth_foldK.pkl --proxy logistic --lock output/mosaic_v2/mosi_ten_seed_pilot_de71c22dee64/selection.json   # K = 1..5
 
@@ -44,9 +43,14 @@ python -m scripts.prefit_benchmark --config <config> --data <data> [--reference 
 
 # Adversaries, exploitability and cluster bootstraps; then the paper tables
 python -m scripts.analyze_benchmark --run output/benchmark_v3/<run>
-python -m scripts.analyze_benchmark --run output/benchmark_v3/bench_mosei_bert_ae003fa06a28 --resamples 300 --solver-limit 10 --skip-a1-bootstrap --reuse-per-seed
+python -m scripts.analyze_benchmark --run output/benchmark_v3/<mosei run> --bootstrap-limit 10 --skip-a1-bootstrap   # MOSEI
+
+# Exploratory extensions (A3, proxy sweep, accuracy) and their paper assets
+python -m scripts.allocation_extensions --run output/benchmark_v3/<mosi or mosei run> --embedding data/derived/<mosi|mosei>_roberta.npz --text-proxy
+python -m scripts.allocation_extensions --run <fold1> ... --run <fold5> --out output/benchmark_v3/mhealth_pooled
+python -m scripts.build_extensions_tex --setting MosiG=<run> --setting MosiR=<run> --setting MoseiB=<run> --setting MoseiR=<run> --setting Mhealth=output/benchmark_v3/mhealth_pooled --overleaf paper
 python -m scripts.analyze_benchmark --run <fold1> ... --run <fold5> --out output/benchmark_v3/mhealth_pooled
-python -m scripts.build_benchmark_tex --setting MosiG=<run> --setting MosiR=<run> --setting MoseiB=<run> --setting Mhealth=output/benchmark_v3/mhealth_pooled --overleaf paper
+python -m scripts.build_benchmark_tex --setting MosiG=<run> --setting MosiR=<run> --setting MoseiB=<run> --setting MoseiR=<run> --setting Mhealth=output/benchmark_v3/mhealth_pooled --overleaf paper
 ```
 
 `python -m pytest -q tests` runs the original tests and `tests/test_benchmark.py`.

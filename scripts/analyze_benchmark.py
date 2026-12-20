@@ -125,6 +125,8 @@ def main():
     parser.add_argument("--resamples", type=int, default=1000)
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--solver-limit", type=float)
+    parser.add_argument("--bootstrap-limit", type=float,
+                        help="Solver limit for bootstrap resamples (default: the per-seed limit)")
     parser.add_argument("--skip-a1-bootstrap", action="store_true",
                         help="Bootstrap only A2 and the oracle (A1 keeps its seed-level statistics)")
     parser.add_argument("--reuse-per-seed", action="store_true",
@@ -143,6 +145,7 @@ def main():
         raise ValueError("Give --out when pooling runs.")
     run.mkdir(parents=True, exist_ok=True)
     limit = args.solver_limit or manifest["eval_solver_limit"]
+    boot_limit = args.bootstrap_limit or limit
     loaded = [np.load(r / "test_logits.npz", allow_pickle=False) for r in runs]
     data = {key: np.concatenate([d[key] for d in loaded]) for key in loaded[0].files}
     labels, groups = data["labels"].astype(int), data["groups"].astype(str)
@@ -208,16 +211,16 @@ def main():
     rng = np.random.default_rng(5303)
     draws = [np.concatenate([members[g] for g in rng.integers(len(unique), size=len(unique))])
              for _ in range(args.resamples)]
-    point = resample_task((np.arange(len(labels)), tables, logits_mean, anchor_mean, proxy, limit, BOOTSTRAP_A1))
+    point = resample_task((np.arange(len(labels)), tables, logits_mean, anchor_mean, proxy, boot_limit, BOOTSTRAP_A1))
     cache = run / "cluster_bootstrap.json"
     if cache.exists() and json.loads(cache.read_text())["resamples"] == args.resamples \
-            and json.loads(cache.read_text()).get("solver_limit", limit) == limit:
+            and json.loads(cache.read_text()).get("solver_limit", boot_limit) == boot_limit:
         boot = json.loads(cache.read_text())["draws"]
     else:
-        tasks = [(index, tables, logits_mean, anchor_mean, proxy, limit, BOOTSTRAP_A1) for index in draws]
+        tasks = [(index, tables, logits_mean, anchor_mean, proxy, boot_limit, BOOTSTRAP_A1) for index in draws]
         with ProcessPoolExecutor(args.workers) as pool:
             boot = list(pool.map(resample_task, tasks, chunksize=8))
-        cache.write_text(json.dumps({"resamples": args.resamples, "solver_limit": limit, "draws": boot}) + "\n",
+        cache.write_text(json.dumps({"resamples": args.resamples, "solver_limit": boot_limit, "draws": boot}) + "\n",
                          encoding="utf-8")
     flags = [v for b in boot for row in b.values() for k, v in row.items() if k.startswith("certified_")]
 
@@ -241,7 +244,7 @@ def main():
     cluster["E2|A2"] = contrast(lambda b: b["random_control"]["A2"] - b["v2_robust"]["A2"])
     result = {"setting": manifest, "clusters": int(len(unique)), "seed": seed_stats, "cluster": cluster,
               "exploitable_fraction_A2": fraction, "point_seed_averaged": point,
-              "bootstrap": {"resamples": args.resamples, "solver_limit": limit,
+              "bootstrap": {"resamples": args.resamples, "solver_limit": boot_limit,
                             "certified_share": float(np.mean(flags)) if flags else None},
               "all_certified": {k: bool(pd.DataFrame(certified_rows)[k].all()) for k in ADVERSARIES}}
     (run / "analysis.json").write_text(json.dumps(clean(result), indent=1, allow_nan=False) + "\n", encoding="utf-8")

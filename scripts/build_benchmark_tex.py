@@ -138,7 +138,7 @@ def main():
     head = " & ".join(rf"\multicolumn{{3}}{{c}}{{{SHORT[c]}}}" for c in codes)
     rules = "".join(rf"\cmidrule(lr){{{2 + 3 * i}-{4 + 3 * i}}}" for i in range(len(codes)))
     lines = [r"\begin{table*}[t]", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{2.2pt}",
-             r"\begin{tabular}{l" + "rrr" * len(codes) + "}", r"\toprule",
+             r"\resizebox{\textwidth}{!}{%", r"\begin{tabular}{l" + "rrr" * len(codes) + "}", r"\toprule",
              rf" & {head}\\", rules,
              "Method & " + " & ".join(["Rand", "A2", "Orac"] * len(codes)) + r"\\", r"\midrule"]
     lines.append("Anchor CE & " + " & ".join(
@@ -154,7 +154,7 @@ def main():
                 mark = r"^{\ast}" if stat["p_two_sided"] < 0.05 else ""
                 cells.append(f"${value.replace('$', '')}{mark}$")
         lines.append(f"{label} & " + " & ".join(cells) + r"\\")
-    lines += [r"\bottomrule", r"\end{tabular}",
+    lines += [r"\bottomrule", r"\end{tabular}}",
               r"\caption{Change in test cross-entropy relative to each setting's anchor ($\times10^{-2}$; negative is "
               r"better) at 50\% audio and video availability, under random allocation (Rand), the label-free "
               r"independent-proxy adversary (A2) and the label-aware oracle (Orac). Means over 10 paired "
@@ -177,7 +177,7 @@ def main():
     rows += [r"\bottomrule", r"\end{tabular}",
              r"\caption{How much of the label-aware allocation gap a label-free adversary realises. Oracle gap: "
              r"oracle minus random CE (seed means). A2 gap: A2 minus random CE on seed-averaged losses, with its "
-             r"two-sided cluster-bootstrap $p$ (assignments re-solved; 1000 resamples; 300 for MOSEI). A2 share: A2 gap as a "
+             r"two-sided cluster-bootstrap $p$ (1000 resamples, assignments re-solved). A2 share: A2 gap as a "
              r"percentage of the oracle gap.}", r"\label{tab:exploit}", r"\end{table}"]
     exploit_table = "\n".join(rows)
 
