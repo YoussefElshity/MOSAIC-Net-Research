@@ -6,7 +6,7 @@ Public GitHub repository: <https://github.com/YoussefElshity/MOSAIC-Net-Research
 
 The current paper (`paper/main.tex`) is an evaluation study: at fixed audio/video quotas it compares
 random allocation, model-free heuristics, label-free adversaries and a label-aware oracle across
-seven training methods in five settings (MOSI–GloVe, MOSI–RoBERTa, MOSEI–BERT, MOSEI–RoBERTa, MHEALTH). Exploratory extensions add a realistic pre-allocation adversary (A3), a synthetic proxy-strength sweep and accuracy / macro-F1 under each allocation. Everything below writes to `output/benchmark_v3/`.
+seven training methods in five settings (MOSI–GloVe, MOSI–RoBERTa, MOSEI–BERT, MOSEI–RoBERTa, MHEALTH). Exploratory analyses add a pre-allocation adversary (PA) learned from held-out logs, error-maximising adversaries, a family of real proxies, a synthetic proxy-strength sweep, and accuracy / macro-F1 under each allocation. Everything below writes to `output/benchmark_v3/`.
 
 **Analysis plan.** `prereg/analysis_plan.md` fixed settings, seeds, methods, grids, adversaries,
 endpoints and tests before the MOSEI and new MHEALTH runs; `prereg/analysis_plan.sha256` logs its
@@ -45,12 +45,14 @@ python -m scripts.prefit_benchmark --config <config> --data <data> [--reference 
 python -m scripts.analyze_benchmark --run output/benchmark_v3/<run>
 python -m scripts.analyze_benchmark --run output/benchmark_v3/<mosei run> --bootstrap-limit 10 --skip-a1-bootstrap   # MOSEI
 
-# Exploratory extensions (A3, proxy sweep, accuracy) and their paper assets
-python -m scripts.allocation_extensions --run output/benchmark_v3/<mosi or mosei run> --embedding data/derived/<mosi|mosei>_roberta.npz --text-proxy
-python -m scripts.allocation_extensions --run <fold1> ... --run <fold5> --out output/benchmark_v3/mhealth_pooled
-python -m scripts.build_extensions_tex --setting MosiG=<run> --setting MosiR=<run> --setting MoseiB=<run> --setting MoseiR=<run> --setting Mhealth=output/benchmark_v3/mhealth_pooled --overleaf paper
 python -m scripts.analyze_benchmark --run <fold1> ... --run <fold5> --out output/benchmark_v3/mhealth_pooled
 python -m scripts.build_benchmark_tex --setting MosiG=<run> --setting MosiR=<run> --setting MoseiB=<run> --setting MoseiR=<run> --setting Mhealth=output/benchmark_v3/mhealth_pooled --overleaf paper
+
+# Exploratory analyses (held-out logs, PA, real proxies, sweep, accuracy) and their paper assets
+python -m scripts.export_heldout --config <same arguments as run_benchmark> [--roberta data/derived/<x>_roberta.npz] [--bert data/derived/mosei_bert.npz]
+python -m scripts.heldout_adversaries --run output/benchmark_v3/<run>      # MHEALTH: --run <fold1> ... --run <fold5> --out output/benchmark_v3/mhealth_pooled
+python -m scripts.heldout_sweep --run output/benchmark_v3/<run>            # same --run/--out pattern for MHEALTH
+python -m scripts.build_extensions_tex --setting MosiG=<run> --setting MosiR=<run> --setting MoseiB=<run> --setting MoseiR=<run> --setting Mhealth=output/benchmark_v3/mhealth_pooled --overleaf paper
 ```
 
 `python -m pytest -q tests` runs the original tests and `tests/test_benchmark.py`.
