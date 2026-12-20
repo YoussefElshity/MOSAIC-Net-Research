@@ -26,10 +26,10 @@
   \author{Anonymous submission}
 \else
   \author{\begin{tabular}{ccc}
-  Youssef Mohamed Moustafa & Rana Ehab Mahmoud & Walid Ahmed Abdelmeguid\\
-  ID: 22101287 & ID: 22100784 & ID: 22100252\\[0.35em]
-  Maryam Gomaa Ahmed & Salah Mohamed Salah & Mohamed Maged Medhat\\
-  ID: 22100578 & ID: 22100517 & ID: 22100193
+  Salah Mohamed Salah & Youssef Mohamed Moustafa & Rana Ehab Mahmoud\\
+  ID: 22100517 & ID: 22101287 & ID: 22100784\\[0.35em]
+  Walid Ahmed Abdelmeguid & Maryam Gomaa Ahmed & Mohamed Maged Medhat\\
+  ID: 22100252 & ID: 22100578 & ID: 22100193
   \end{tabular}\\[0.3em]\small AIE, Alamein International University (AIU)\\\small Course supervisor: Dr. Essam Abdellatef}
 \fi
 \date{}
@@ -124,7 +124,7 @@ Models are trained in PyTorch~\citep{paszke2019pytorch} with AdamW~\citep{loshch
 \input{generated_benchmark_table.tex}
 
 \subsection{Every fusion method has an allocation gap}
-Table~\ref{tab:bench} reports every method relative to its anchor. Under the oracle, every fusion method is worse than random allocation in every setting, and no fusion method beats its anchor. Under random allocation, fusion improves on the anchor by more than $0.3\times10^{-2}$ CE only on MHEALTH; with GloVe text on MOSI, visual features are at chance (validation AUROC \ProbeVisionAUROC; Appendix~\ref{app:mosi}). A fixed-quota deployment should therefore compare fusion with its anchor under an informed allocator, not only under random masking.
+Table~\ref{tab:bench} reports every method relative to its anchor. Under the oracle, every fusion method is worse than random allocation in every setting, and no fusion method beats its anchor. Under random allocation, fusion improves on the anchor by more than $0.3\times10^{-2}$ CE only on MHEALTH; with GloVe text on MOSI, visual features are at chance (validation AUROC \ProbeVisionAUROC; Appendix~\ref{app:mosi}).
 
 \begin{figure*}[t]
 \centering
@@ -139,13 +139,18 @@ Figure~\ref{fig:exploit} shows what decides how much of the gap a label-free all
 \subsection{A pre-allocation adversary learned from held-out logs}
 PA never sees optional inputs or test labels. With only the deployed model's own output and clip length, PA-self realises \paSelfAvgMosiG\%, \paSelfAvgMoseiB\% and \paSelfAvgMhealth\% of the gap on MOSI--GloVe, MOSEI--BERT and MHEALTH. With the allocator's own proxy, PA realises \paAvgMosiG\% on MOSI--GloVe (matched control: \paMosiGMatchedGap{} CE, cluster $p$ \paMosiGMatchedGapP, positive in \paMosiGMatchedSeeds{} of 10 seeds), \paAvgMoseiB\% on MOSEI--BERT (\paMoseiBMatchedGap, $p$ \paMoseiBMatchedGapP, \paMoseiBMatchedSeeds/10) and \paAvgMhealth\% on MHEALTH (\paMhealthMatchedGap, $p$ \paMhealthMatchedGapP, \paMhealthMatchedSeeds/10). With RoBERTa anchors, where the allocator's text models duplicate the anchor, it realises only \paAvgMosiR\% and \paAvgMoseiR\%. A realistic allocator can therefore exploit a model whenever it knows something the model does not use, and the information measure tells a deployer in advance whether it can.
 
-\input{generated_accuracy_table.tex}
-
 \subsection{What the gap costs in decisions}
-The adversaries above maximise cross-entropy, so Table~\ref{tab:accuracy} reports the accuracy and macro-F1 of the allocations they and their error-maximising variants choose. On the sentiment settings the gap is mostly a matter of confidence. Even the label-aware Worst allocation lowers the matched control's accuracy only from \accMosiGMatchedRand\% to \accMosiGMatchedWorst\% on MOSI--GloVe and from \accMoseiBMatchedRand\% to \accMoseiBMatchedWorst\% on MOSEI--BERT, and no label-free adversary costs more than 0.7 points. On MHEALTH the gap changes decisions: the matched control falls from \accMhealthMatchedRand\% to \accMhealthMatchedPaErr\% under PA$_\mathrm{err}$ and \accMhealthMatchedWorst\% under Worst, and Group DRO, the most accurate method under random allocation (\accMhealthGroupdroRand\%), falls to \accMhealthGroupdroWbErr\% under WB$_\mathrm{err}$ and \accMhealthGroupdroPaErr\% under PA$_\mathrm{err}$.
+The adversaries above maximise cross-entropy, so Table~\ref{tab:accuracy} (Appendix~\ref{app:hyperparameters}) reports the accuracy and macro-F1 of the allocations they and their error-maximising variants choose. On the sentiment settings the gap is mostly a matter of confidence. Even the label-aware Worst allocation lowers the matched control's accuracy only from \accMosiGMatchedRand\% to \accMosiGMatchedWorst\% on MOSI--GloVe and from \accMoseiBMatchedRand\% to \accMoseiBMatchedWorst\% on MOSEI--BERT, and no label-free adversary costs more than 0.7 points. On MHEALTH the gap changes decisions: the matched control falls from \accMhealthMatchedRand\% to \accMhealthMatchedPaErr\% under PA$_\mathrm{err}$ and \accMhealthMatchedWorst\% under Worst, and Group DRO, the most accurate method under random allocation (\accMhealthGroupdroRand\%), falls to \accMhealthGroupdroWbErr\% under WB$_\mathrm{err}$ and \accMhealthGroupdroPaErr\% under PA$_\mathrm{err}$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_benchmark_tradeoff.pdf}
+\caption{Average-case against worst-case CE change relative to the anchor ($\times10^{-2}$, seed means as in Table~\ref{tab:bench}): random allocation (x) and label-aware oracle (y). A point's height above the dashed line $y=x$ is its allocation gap.}
+\label{fig:tradeoff}
+\end{figure*}
 
 \subsection{Average loss does not predict the gap; robust training narrows it}
-On MHEALTH the methods that lower average CE most are the most exploitable: imputation, Group DRO and MissModal cut random-allocation CE by \dMhealthImputeRand, \dMhealthGroupdroRand{} and \dMhealthMissmodalRand{} ($\times10^{-2}$), about twice the matched control's reduction, yet have the highest oracle CE among anchored models. MOSEI--BERT shows a different ordering, in which robust training, MissModal and imputation match the anchor under random allocation and have the smallest oracle CE. The gap has to be measured; it cannot be read off average loss. Robust training lowers oracle CE relative to the matched control in every setting, by \etwoMosiGOrc{} on MOSI--GloVe (\closedMosiG\% of the gap), \etwoMosiROrc{} on MOSI--RoBERTa (\closedMosiR\%), \etwoMoseiBOrc{} and \etwoMoseiROrc{} on MOSEI with BERT and RoBERTa text (\closedMoseiB\% and \closedMoseiR\%), and \etwoMhealthOrc{} on MHEALTH (\closedMhealth\%). It does not make the remaining gap harder to find, however: PA realises a similar or larger share of the robust model's smaller gap (Table~\ref{tab:shares}, Appendix~\ref{app:hyperparameters}).
+Figure~\ref{fig:tradeoff} plots each method's average-case change against its worst-case change. On MHEALTH the methods that lower average CE most are the most exploitable: imputation, Group DRO and MissModal cut random-allocation CE by \dMhealthImputeRand, \dMhealthGroupdroRand{} and \dMhealthMissmodalRand{} ($\times10^{-2}$), about twice the matched control's reduction, yet have the highest oracle CE among anchored models. MOSEI--BERT shows a different ordering, in which robust training, MissModal and imputation match the anchor under random allocation and have the smallest oracle CE. The gap has to be measured; it cannot be read off average loss. Robust training lowers oracle CE relative to the matched control in every setting, by \etwoMosiGOrc{} on MOSI--GloVe (\closedMosiG\% of the gap), \etwoMosiROrc{} on MOSI--RoBERTa (\closedMosiR\%), \etwoMoseiBOrc{} and \etwoMoseiROrc{} on MOSEI with BERT and RoBERTa text (\closedMoseiB\% and \closedMoseiR\%), and \etwoMhealthOrc{} on MHEALTH (\closedMhealth\%). It does not make the remaining gap harder to find, however: PA realises a similar or larger share of the robust model's smaller gap (Table~\ref{tab:shares}, Appendix~\ref{app:hyperparameters}).
 
 \input{generated_confirm_table.tex}
 
@@ -153,24 +158,24 @@ On MHEALTH the methods that lower average CE most are the most exploitable: impu
 Table~\ref{tab:confirm} lists the six preregistered tests on the never-examined MOSEI test fold. Four reject after Holm correction. Robust training lowers oracle CE relative to the matched control with both text encoders (lower in all ten seeds in each). WB raises CE above random allocation with BERT text, for the matched control (\expMoseiBMatched, 95\% CI [\expMoseiBMatchedLow, \expMoseiBMatchedHigh]) and the robust model (\expMoseiBRobust), but not with RoBERTa text ($p=\expMoseiRMatchedP$ and $\expMoseiRRobustP$). We had predicted E1 in both settings. Its failure with RoBERTa text is what the information account predicts, since the RoBERTa proxy carries no information beyond a RoBERTa anchor, but this explanation came after the result.
 
 \section{Conclusion}
-Fixing how many examples receive each optional modality, and letting someone else choose which, exposes an allocation gap that random-masking evaluations miss. Across five settings and three text encoders, the share of that gap a label-free allocator can realise is predicted by a single quantity, its information beyond the model's anchor, and a pre-allocation adversary learned from held-out logs realises a substantial share whenever that quantity is positive. On sentiment the gap mostly costs calibration; on activity recognition it also costs accuracy. Exact minibatch robust training narrows the gap without closing it. We recommend that missing-modality evaluations report the allocation gap and the information beyond the anchor of plausible allocators alongside random-masking results.
+Fixing how many examples receive each optional modality, and letting someone else choose which, exposes an allocation gap that random-masking evaluations miss. Across five settings, the share of that gap a label-free allocator can realise is predicted by its information beyond the model's anchor, and a pre-allocation adversary learned from held-out logs realises a substantial share whenever that information is positive. On sentiment the gap mostly costs calibration; on activity recognition it also costs accuracy. Robust training narrows the gap without closing it. Missing-modality evaluations should report the allocation gap, and the information beyond the anchor of plausible allocators, alongside random-masking results.
 
 \section*{Limitations}
 \begin{itemize}\setlength{\itemsep}{0pt}
-  \item \textbf{Exploratory parts.} Both MOSI settings use a test fold examined during development. PA, the proxy family, the synthetic sweep and the error analyses were added after the preregistered analyses. PA's logs come from the same collection and time as the test split, so they are closer in distribution than logs from a real deployment.
-  \item \textbf{Adversaries.} The oracle and Worst allocations are offline, label-aware bounds. MOSEI bootstrap resamples use a 10\,s solver limit, so a few resampled assignments are best-found rather than certified.
-  \item \textbf{Scope.} All settings use processed features, frozen text encoders and binary labels; the tuned baselines are our re-implementations, and MHEALTH has ten participants. Stronger audio and video encoders could make fusion more useful and change the size of the gap.
+  \item \textbf{Exploratory parts.} Both MOSI settings use a test fold examined during development, and PA, the proxies, the sweep and the error analyses were added after the preregistered analyses. PA's logs come from the same collection as the test split, so they are closer in distribution than real deployment logs.
+  \item \textbf{Bounds.} Oracle and Worst are offline, label-aware bounds, and MOSEI bootstrap resamples use a 10\,s solver limit.
+  \item \textbf{Scope.} All settings use processed features, frozen text encoders and binary labels; the tuned baselines are our re-implementations, and MHEALTH has ten participants. Stronger audio and video encoders could make fusion more useful and change the gap.
 \end{itemize}
 
 \ifanonymous\else
 \section*{Author Contributions}
 \todo{Replace with each member's CRediT roles and one line on what they built or wrote; the course requires this and Q\&A questions are based on it.}
 \begin{itemize}\setlength{\itemsep}{0pt}
+  \item Salah Mohamed Salah: \todo{roles}
   \item Youssef Mohamed Moustafa: \todo{roles}
   \item Rana Ehab Mahmoud: \todo{roles}
   \item Walid Ahmed Abdelmeguid: \todo{roles}
   \item Maryam Gomaa Ahmed: \todo{roles}
-  \item Salah Mohamed Salah: \todo{roles}
   \item Mohamed Maged Medhat: \todo{roles}
   \item Dr.\ Essam Abdellatef: Supervision, Writing -- review \& editing.
 \end{itemize}
@@ -210,7 +215,7 @@ The authors thank Dr.\ Essam Abdellatef for course supervision.
 \label{app:prereg}
 The plan (\texttt{prereg/analysis\_plan.md}) was written and hashed before any MOSEI file was opened and before any new MHEALTH or RoBERTa run. Every run folder stores the hash of the plan it ran under. Three deviations were logged before the affected data were used. (i) The MultiBench Google Drive copy of MOSEI downloaded at tens of kB/s, so we used the M-SENA release of the same aligned features from a Hugging Face mirror; its SHA-256 matches the mirror's published hash. (ii) That release stores frozen BERT-base text features rather than GloVe, so the planned ``MOSEI--GloVe'' setting became MOSEI--BERT, with the BERT sentence mean as anchor input and a word-step indicator as the text sequence. (iii) Transcripts are lowercased before RoBERTa encoding, because MOSI transcripts are all upper case. (iv) On 2026-12-20, to fit the available time, MOSEI bootstrap resamples were given a 10\,s solver limit per assignment instead of 60\,s, and A1 is not bootstrapped on MOSEI; per-seed solves keep the 60\,s limit and are all certified. \bootCertMoseiB\% and \bootCertMoseiR\% of MOSEI bootstrap solves are certified optimal; an uncertified A2 solve is still a feasible label-free allocation, so it can only understate A2's effect. The MOSEI--RoBERTa run was interrupted once and resumed from its deterministic checkpoints; all ten test seeds are complete. (v) The exploratory analyses (PA, the proxy family, the synthetic sweep and the error-maximising adversaries) were added afterwards and are recorded as a dated amendment. They reload the saved models without refitting; the reloaded models reproduce every saved test logit exactly. An earlier draft emulated PA's logs by cross-fitting within the test split; the held-out logs replace that design.
 
-\section{Hyperparameters, training algorithm and per-method shares}
+\section{Hyperparameters, training algorithm, per-method shares and accuracy}
 \label{app:hyperparameters}
 Table~\ref{tab:hyperparameters} lists the MOSAIC-Net search space. Each setting's selections, the 27-configuration grids of the tuned baselines and their validation scores are saved as \texttt{selection.json}, \texttt{baseline\_selection.json} and \texttt{*\_tuning.csv} in its run folder.
 \input{generated_hyperparameters.tex}
@@ -228,10 +233,17 @@ Table~\ref{tab:hyperparameters} lists the MOSAIC-Net search space. Each setting'
 \end{algorithmic}
 \end{algorithm}
 \input{generated_shares_table.tex}
+\input{generated_accuracy_table.tex}
 
 \section{CMU-MOSI--GloVe: development study}
 \label{app:mosi}
-This appendix summarises the original development study, whose test fold was examined during development. On validation, logistic probes on pooled features reach AUROC \ProbeTextAUROC{} for text, \ProbeAudioAUROC{} for audio and \ProbeVisionAUROC{} for video. In an isolated audio probe (Table~\ref{tab:audio}), matched audio beats shuffled audio by \AudioFullGainOverShuffledMean{} CE at full availability, but its gain over text alone is \AudioFullGainOverTextMean{} (CI [\AudioFullGainOverTextLow{}, \AudioFullGainOverTextHigh{}]). Under random allocation about a third of examples that receive an optional input are harmed relative to the anchor (\MatchedOrdHarm\% for the matched control), rising to \MatchedWorstHarm\% under the oracle. A label-aware oracle that picks each example's best code would lower validation CE by \OracleHeadroom{}, but validation rejected every learned benefit controller. The conservative robust reduction is largest at intermediate availability (Table~\ref{tab:rates}). An audit of every saved development variant and the full benefit-aware ablation are in the repository.
+This appendix summarises the original development study, whose test fold was examined during development. On validation, logistic probes on pooled features reach AUROC \ProbeTextAUROC{} for text, \ProbeAudioAUROC{} for audio and \ProbeVisionAUROC{} for video. In an isolated audio probe (Table~\ref{tab:audio}), matched audio beats shuffled audio by \AudioFullGainOverShuffledMean{} CE at full availability, but its gain over text alone is \AudioFullGainOverTextMean{} (CI [\AudioFullGainOverTextLow{}, \AudioFullGainOverTextHigh{}]). Under random allocation about a third of examples that receive an optional input are harmed relative to the anchor (\MatchedOrdHarm\% for the matched control), rising to \MatchedWorstHarm\% under the oracle. A label-aware oracle that picks each example's best code would lower validation CE by \OracleHeadroom{}, but validation rejected every learned benefit controller. The conservative robust reduction is largest at intermediate availability (Table~\ref{tab:rates}). Figure~\ref{fig:devtradeoff} compares every development variant we audited; their definitions, the variant audit and the full benefit-aware ablation are in the repository.
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fusion_tradeoff.png}
+\caption{Development study on the exploratory CMU-MOSI--GloVe test fold at 50\% audio and video availability: ordinary CE reduction relative to the text anchor against worst-case (oracle) CE for every audited development variant. The right panel enlarges the clustered models.}
+\label{fig:devtradeoff}
+\end{figure}
 \input{generated_audio.tex}
 \input{generated_rates.tex}
 \end{document}
