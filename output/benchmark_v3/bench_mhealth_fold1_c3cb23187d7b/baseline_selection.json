@@ -1,0 +1,65 @@
+{
+  "groupdro": {
+    "architecture": {
+      "adapter": false,
+      "encoder": "mean",
+      "fusion": "scalar",
+      "interaction": "attention",
+      "width": 32
+    },
+    "backbone": "anchored",
+    "configurations": 27,
+    "development_seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "learning_rate": 0.001,
+    "validation_score": 0.4469009600056008,
+    "weight": 0.01
+  },
+  "impute": {
+    "architecture": {
+      "adapter": false,
+      "encoder": "mean",
+      "fusion": "early",
+      "interaction": "concat",
+      "width": 64
+    },
+    "backbone": "early_w64",
+    "configurations": 27,
+    "development_seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "learning_rate": 0.001,
+    "validation_score": 0.4385985762655591,
+    "weight": 0.1
+  },
+  "missmodal": {
+    "architecture": {
+      "adapter": false,
+      "encoder": "mean",
+      "fusion": "scalar",
+      "interaction": "attention",
+      "width": 32
+    },
+    "backbone": "anchored",
+    "configurations": 27,
+    "development_seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "learning_rate": 0.001,
+    "validation_score": 0.45745550045654887,
+    "weight": 0.03
+  }
+}

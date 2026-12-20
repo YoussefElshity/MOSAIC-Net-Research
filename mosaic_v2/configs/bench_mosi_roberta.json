@@ -1,0 +1,73 @@
+{
+  "name": "bench_mosi_roberta",
+  "development_seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "final_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    606,
+    707,
+    808,
+    909,
+    1010
+  ],
+  "anchor_width": 64,
+  "width": 32,
+  "anchor_epochs": 10,
+  "benefit_epochs": 8,
+  "finetune_epochs": 3,
+  "encoders": [
+    "mean",
+    "bigru",
+    "attention",
+    "transformer"
+  ],
+  "interactions": [
+    "concat",
+    "product",
+    "attention"
+  ],
+  "benefit_heads": [
+    "regression",
+    "classification"
+  ],
+  "thresholds": [
+    0.0,
+    0.01,
+    0.03
+  ],
+  "minimum_acceptance": 0.05,
+  "schedules": [
+    "fixed",
+    "linear",
+    "adaptive"
+  ],
+  "train": {
+    "epochs": 3,
+    "batch": 64,
+    "learning_rate": 0.0005,
+    "decay": 0.001,
+    "patience": 3,
+    "solver_limit": 2
+  },
+  "rates": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    1.0
+  ],
+  "eval_solver_limit": 12,
+  "policy_draws": 5,
+  "structured_policies": true,
+  "run_ablation_results": true
+}

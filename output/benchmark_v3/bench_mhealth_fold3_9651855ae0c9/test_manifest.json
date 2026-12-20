@@ -1,0 +1,27 @@
+{
+  "analysis_plan_sha256": "eced30f4ad2bd80fe720dae4885e1623a4e8419b0f0ad147baa5da28d1350b8c",
+  "eval_solver_limit": 12,
+  "models": [
+    "groupdro_tuned",
+    "impute_tuned",
+    "missmodal_tuned",
+    "modality_dropout",
+    "random_control",
+    "text_anchor",
+    "v2_robust"
+  ],
+  "proxy": "logistic regression on all sensors (fit split)",
+  "seeds": [
+    1101,
+    1202,
+    1303,
+    1404,
+    1505,
+    1606,
+    1707,
+    1808,
+    1909,
+    2010
+  ],
+  "test_clips": 420
+}

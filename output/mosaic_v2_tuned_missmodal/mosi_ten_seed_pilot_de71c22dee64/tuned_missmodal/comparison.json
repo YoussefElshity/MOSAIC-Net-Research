@@ -1,0 +1,62 @@
+{
+  "all_worst_certified": true,
+  "nominal_gain_tuned_cluster_ci95": [
+    -0.000942674333208949,
+    0.00021505164605581284
+  ],
+  "nominal_gain_tuned_over_anchor": {
+    "ci95": [
+      -0.001792539851049772,
+      0.0012064268360043927
+    ],
+    "mean": -0.0003206368493464229,
+    "n": 10,
+    "positive": 4,
+    "signflip_p_two_sided": 0.716796875,
+    "std": 0.002544027649696884
+  },
+  "ordinary_tuned_minus_robust": {
+    "ci95": [
+      -0.000774997131564696,
+      0.0006491427287269718
+    ],
+    "mean": -3.1559387070445586e-06,
+    "n": 10,
+    "positive": 7,
+    "signflip_p_two_sided": 0.99609375,
+    "std": 0.001223776772568553
+  },
+  "tuning_gain_worst_untuned_minus_tuned": {
+    "ci95": [
+      0.07517113267811171,
+      0.09130566492345486
+    ],
+    "mean": 0.08323386040273696,
+    "n": 10,
+    "positive": 10,
+    "signflip_p_two_sided": 0.001953125,
+    "std": 0.013791681477215493
+  },
+  "worst_tuned_minus_anchor": {
+    "ci95": [
+      0.007558307938813902,
+      0.01251876237883224
+    ],
+    "mean": 0.009881694892147885,
+    "n": 10,
+    "positive": 10,
+    "signflip_p_two_sided": 0.001953125,
+    "std": 0.004209406044115588
+  },
+  "worst_tuned_minus_robust_conservative": {
+    "ci95": [
+      -0.010346473668778588,
+      -0.00033858944831963693
+    ],
+    "mean": -0.004928037880270297,
+    "n": 10,
+    "positive": 3,
+    "signflip_p_two_sided": 0.103515625,
+    "std": 0.008730352969131319
+  }
+}

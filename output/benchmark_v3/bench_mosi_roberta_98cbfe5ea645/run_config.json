@@ -1,0 +1,104 @@
+{
+  "config": {
+    "anchor_epochs": 10,
+    "anchor_width": 64,
+    "benefit_epochs": 8,
+    "benefit_heads": [
+      "regression",
+      "classification"
+    ],
+    "development_seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "encoders": [
+      "mean",
+      "bigru",
+      "attention",
+      "transformer"
+    ],
+    "eval_solver_limit": 12,
+    "final_seeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "finetune_epochs": 3,
+    "interactions": [
+      "concat",
+      "product",
+      "attention"
+    ],
+    "minimum_acceptance": 0.05,
+    "name": "bench_mosi_roberta",
+    "policy_draws": 5,
+    "rates": [
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      1.0
+    ],
+    "run_ablation_results": true,
+    "schedules": [
+      "fixed",
+      "linear",
+      "adaptive"
+    ],
+    "structured_policies": true,
+    "text_reference_sha256": "94b37ae7718d0e2cadb2dd52a6fcf5167a146e7226eb11775c3f855e307486b8",
+    "thresholds": [
+      0.0,
+      0.01,
+      0.03
+    ],
+    "train": {
+      "batch": 64,
+      "decay": 0.001,
+      "epochs": 3,
+      "learning_rate": 0.0005,
+      "patience": 3,
+      "solver_limit": 2
+    },
+    "width": 32
+  },
+  "context": {
+    "dataset_sha256": "5b8a29b2a603ce37611117d088570369c35246f843dade8865ff59cc5ee6f338",
+    "limits": null,
+    "official_folds_sha256": "39638d1de4ce934d0ecd03079704796688932b86ac1feced9de67ed0b9e13b8b",
+    "runtime": {
+      "cpu_threads": 1,
+      "device": "cpu",
+      "gpu": null,
+      "numpy": "2.5.5",
+      "python": "3.12.10",
+      "scipy": "1.16.3",
+      "sklearn": "1.7.2",
+      "torch": "2.15.0+cpu"
+    },
+    "source": {
+      "__init__.py": "d2a88ff7859b4ccac8a32fc5c94c96d5ead181dfefcc6f9145ec16c4a71931ea",
+      "__main__.py": "fe7e56597d5e91b5acd7326095197bea6630fe30a9012d28f8a3ed3f3e47cd9a",
+      "data.py": "17693f730da0f16aa029a47d00c96b2e705dc6f5543f7447d50a7ffb21cf7bd2",
+      "evaluation.py": "1ffbcba1ba71306edd57bf714e09ad93b0337d530926bd82188425f23d50c82a",
+      "models.py": "c4a7d6a814dc9e8f82fc4ae5bd40da98c84f318fe4db827d46a749999abce825",
+      "policy.py": "e7819fcfb58981f456c83446ac0ea9e8073a9b788d60169eea75a56bb6bf5c5c",
+      "reproduce_v1.py": "e4fcadc64231829c90d0a2604f2259f7b8855789f9d5366c7efa299b6b624c6d",
+      "study.py": "3a0806d5efe126a792e81900ccb96bcc234bda30ff1ec434af0ae3844dc76133",
+      "training.py": "9dc7480673a36bc11f9c61c8224d2cf425f202ed966ca537fcf88e73f3f2f4bb"
+    },
+    "text_reference_sha256": "94b37ae7718d0e2cadb2dd52a6fcf5167a146e7226eb11775c3f855e307486b8",
+    "version": "mosaic-v2-1"
+  }
+}

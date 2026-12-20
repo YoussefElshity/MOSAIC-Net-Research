@@ -5,11 +5,11 @@
 \usepackage{graphicx}
 \usepackage{natbib}
 \usepackage{xcolor}
+\usepackage{float}
 \usepackage[colorlinks=true,citecolor=green!50!black,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
-\usepackage{float}
-\hypersetup{pdftitle={MOSAIC-Net Under Fixed Modality Availability: A Small Worst-Case Gain with Unconfirmed Utility},pdfborder={0 0 0}}
+\hypersetup{pdftitle={Who Gets the Optional Modalities? A Fixed-Quota Allocation Stress Test for Multimodal Models},pdfborder={0 0 0}}
 \setlength{\emergencystretch}{2em}
 \setlength{\intextsep}{5pt}
 \raggedbottom
@@ -18,7 +18,10 @@
 \anonymousfalse
 \ifdefined\ANONYMOUSBUILD\anonymoustrue\fi
 
-\title{MOSAIC-Net Under Fixed Modality Availability:\\A Small Worst-Case Gain with Unconfirmed Utility}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\CodeURL}{\ifanonymous\url{https://anonymous.4open.science}~\todo{anonymised link}\else\url{https://github.com/YoussefElshity/MOSAIC-Net-Research}\fi}
+
+\title{Who Gets the Optional Modalities?\\A Fixed-Quota Allocation Stress Test for Multimodal Models}
 \ifanonymous
   \author{Anonymous submission}
 \else
@@ -34,216 +37,188 @@
 \begin{document}
 \maketitle
 \input{generated_evidence.tex}
+\input{generated_analysis.tex}
+\input{generated_missmodal.tex}
+\input{generated_benchmark_macros.tex}
 
 \begin{abstract}
-We study whether robust training helps when audio and video budgets are fixed but their recipients can change. On the previously examined CMU-MOSI test fold, the validation-selected model reduced certified worst-case cross-entropy by only \WorstReductionMean{} versus matched random training (95\% seed-bootstrap CI [\WorstReductionLow{}, \WorstReductionHigh{}], two-sided sign-flip $p=\WorstSignFlipP{}$). Several additional configurations had lower exploratory worst-case loss, but were not chosen using test results. Ordinary utility did not improve, so the joint goal remains unconfirmed. A validation-only audio probe found no usable gain over text; shuffled audio was worse than text-only. These results support only a narrow, exploratory comparison.
+Missing-modality robustness is usually measured by dropping inputs at random. In many deployments, however, the \emph{number} of examples that receive an optional modality is fixed by a budget, and something else decides \emph{which} examples receive it. We turn this into a stress test. At a fixed audio and video quota we compare random allocation, model-free heuristics, label-free adversaries that know the model and use an off-the-shelf predictor in place of labels, and a label-aware oracle solved exactly as an integer program. We benchmark seven methods, including MissModal-style alignment, Group DRO and MMIN-style imputation, each tuned with the same validation budget. The four settings span three text encoders: CMU-MOSI with GloVe and RoBERTa text, CMU-MOSEI with BERT text, and MHEALTH activity recognition over five participant folds. The MOSEI and MHEALTH analyses follow a plan fixed before they were run. Three findings hold. First, every fusion method has an allocation gap, and the share a label-free adversary realises grows with how much its predictor knows beyond the model's own anchor: on average \fracAvgMosiR\% when both use the same RoBERTa encoder, \fracAvgMoseiB\% on MOSEI with BERT text, \fracAvgMosiG\% with GloVe text and \fracAvgMhealth\% on MHEALTH. Second, average loss does not predict the gap: on MHEALTH the methods with the best average loss have the largest gaps. Third, minibatch-exact robust training narrows the oracle gap in every setting, by \closedMosiG\% to \closedMoseiB\% of the matched control's gap, and all three preregistered MOSEI endpoints that were run hold after Holm correction. Still, no fusion method beats its own text- or chest-only anchor under the oracle allocation.
 \end{abstract}
 
 \section{Introduction}
-Multimodal models often receive text, audio, and video together, but deployment can preserve each modality's overall availability while changing which examples receive it. This fixed-availability setting matters when a service or device has a limited sensing budget: the total number of audio or video streams may stay constant even as the recipients change. If optional modalities add little beyond text or sometimes increase loss, an average over random assignments may hide a vulnerable allocation. We therefore study the allocation of fixed audio and video quotas, rather than a change in the total amount of available data.
+Multimodal models are often deployed where optional inputs are rationed. A service may transcribe audio for only part of its traffic, and a wearable may switch on secondary sensors under a power budget. The overall availability of each modality is then fixed, while \emph{which} examples receive it is decided by a scheduler, a policy or another party. Standard robustness evaluations, such as random modality dropout~\citep{neverova2016moddrop} or noisy and missing-input benchmarks~\citep{liang2021multibench}, average over random assignments. If an optional modality helps some examples and hurts others, that average can hide a bad allocation: one that gives the modality to exactly the examples it harms.
 
-Prior work addresses different parts of this problem: ModDrop trains with changing sets of available modalities~\citep{neverova2016moddrop}; a unified representation network studies missing modalities in segmentation~\citep{lau2019missing}; MultiBench benchmarks robustness to noisy and missing inputs~\citep{liang2021multibench}; the Multimodal Transformer models cross-modal attention for unaligned sequences~\citep{tsai2019multimodal}; and MissModal studies robustness to missing modalities in sentiment analysis~\citep{lin2023missmodal}. These works motivate masking and robust comparisons, but do not answer our narrow question: how does a model behave when marginal availability counts are fixed and the recipient assignment is chosen to maximize held-out loss? Our finite quota assignment is an offline, label-aware stress test, not a new training principle or serving policy.
-
-We freeze a text classifier, train optional audio/video residual fusion, and compare validation-selected robust training with a matched random-training control using official CMU-MOSI source-video folds. The test fold was examined during development, so every MOSI test result is exploratory. We use validation data for model selection and hold the headline configuration at v2\_robust.
-
-The saved five-seed comparison shows only a small conservative worst-case cross-entropy reduction (Table~\ref{tab:main}; 95\% seed-bootstrap interval [\WorstReductionLow{}, \WorstReductionHigh{}], two-sided $p=\WorstSignFlipP{}$). Ordinary utility does not improve, so the joint goal remains unconfirmed (Table~\ref{tab:main}). A validation-only audio probe finds no usable gain over text and shuffled audio is worse than text (Table~\ref{tab:audio}). A retrospective audit shows that the validation-selected configuration is not the best saved variant on the previously examined test fold (Appendix~\ref{app:exploratory}, Table~\ref{tab:exploratory-variants}); it is descriptive and did not change selection. The independent MHEALTH check is inconclusive (Table~\ref{tab:mhealth}).
-
-Our contributions are:
+We call the difference between a model's loss under random quota-preserving allocation and under the worst allocation with the same counts its \emph{allocation gap}. A label-aware oracle that sees the test labels will find such a gap in almost any model whose per-example effects vary, so the oracle alone says little about real risk. The questions that matter are how much of the gap an allocator can realise \emph{without labels}, and which training methods shrink it without giving up average accuracy. We answer them with a stress test and a benchmark:
 \begin{itemize}
-  \item We formalize a fixed-marginal-quota, label-aware worst-loss stress test for audio/video allocation (Section~\ref{sec:methodology}).
-  \item We compare text-only, modality-dropout, matched-random, and robust training with validation-only selection and paired uncertainty (Sections~\ref{sec:setup}--\ref{sec:results}).
-  \item We report a shuffled-audio diagnostic and an independent MHEALTH activity check; neither confirms a broader utility or robustness claim (Section~\ref{sec:results}).
-  \item We provide a retrospective, explicitly exploratory audit of saved variants, showing that the validation-selected configuration is not the best variant on the previously examined test fold (Appendix~\ref{app:exploratory}, Table~\ref{tab:exploratory-variants}).
+  \item \textbf{A graded allocation stress test.} At fixed audio and video quotas we compare random allocation, model-free heuristics, two label-free adversaries that maximise the model's \emph{expected} loss under a proxy predictor, and the label-aware oracle. Every assignment is solved exactly. We report the share of the oracle gap that a label-free adversary realises, with source-video or participant cluster bootstraps that re-solve the assignment on every resample (Section~\ref{sec:stress}).
+  \item \textbf{A matched-budget benchmark.} We compare a frozen-anchor gated fusion model trained with matched random masking or a minibatch-exact worst case against modality dropout and three tuned baselines from the missing-modality and distributional-robustness literature: MissModal-style alignment~\citep{lin2023missmodal}, Group DRO~\citep{sagawa2020dro} and MMIN-style imputation~\citep{zhao2021mmin}. Each tuned method gets the same 27-configuration validation budget (Section~\ref{sec:methods}).
+  \item \textbf{Four settings and a locked analysis plan.} CMU-MOSI~\citep{zadeh2016mosi} with GloVe and with frozen RoBERTa text~\citep{liu2019roberta,loureiro2022timelms}, CMU-MOSEI~\citep{zadeh2018mosei} with frozen BERT text, and MHEALTH~\citep{banos2014mhealth} over five participant folds. The MOSEI and MHEALTH endpoints, methods, grids and tests were fixed in a plan written before those runs (Section~\ref{sec:setup}).
 \end{itemize}
+The results are consistent across settings. The gap is exploitable without labels exactly when the adversary's predictor carries information the model's anchor branch lacks, which is what happens when the text encoder is weak or the optional sensors are discriminative. Methods that gain most on average are among the most exploitable, and robust training narrows the gap but never closes it.
 
 \section{Related Work}
-\paragraph{Missing modalities and training-time masking.}
-ModDrop trains models with changing sets of available modalities~\citep{neverova2016moddrop}. A unified representation network studies missing modalities in segmentation~\citep{lau2019missing}; MultiBench includes robustness to noisy and missing inputs as an evaluation dimension~\citep{liang2021multibench}. Our comparison uses random per-example masks as a baseline; its distinction is the held-out, split-wide assignment under fixed audio/video counts.
+\paragraph{Missing modalities.}
+ModDrop trains under changing sets of available modalities~\citep{neverova2016moddrop}, unified representations handle missing modalities in segmentation~\citep{lau2019missing}, and MultiBench evaluates robustness to noisy and missing inputs~\citep{liang2021multibench}. MissModal aligns complete and incomplete representations~\citep{lin2023missmodal}, and MMIN imagines missing modalities from available ones~\citep{zhao2021mmin}. These works sample missingness independently per example. We hold the marginal counts fixed and ask how the \emph{joint} assignment across a test set affects loss, and we use their methods as baselines.
 
-\paragraph{Multimodal sentiment and fusion.}
-CMU-MOSI provides opinion-level sentiment annotations with aligned language, acoustic, and visual features~\citep{zadeh2016mosi}. Cross-modal attention is established in multimodal sequence modeling~\citep{tsai2019multimodal}; text-anchored residual fusion has also been studied for sentiment intensity prediction~\citep{tang2026ucmr}. We do not claim a new fusion architecture. The narrow difference is to evaluate how a fixed marginal availability budget can be reassigned across clips, then compare a matched random-training control with a robust objective.
+\paragraph{Multimodal sentiment and text-anchored fusion.}
+CMU-MOSI and CMU-MOSEI provide opinion-level sentiment labels with aligned language, acoustic and visual features~\citep{zadeh2016mosi,zadeh2018mosei}. Cross-modal attention for unaligned sequences was introduced by the Multimodal Transformer~\citep{tsai2019multimodal}, and text-anchored residual fusion has been studied for sentiment intensity prediction~\citep{tang2026ucmr}. We use a standard text-anchored design as a controlled testbed, not as a new architecture.
 
-\paragraph{Robust optimization and selective correction.}
-Group DRO minimizes worst-group risk over a specified uncertainty set~\citep{sagawa2020dro}. MissModal aligns complete and incomplete representations for sentiment analysis~\citep{lin2023missmodal}. GUARD instead estimates and calibrates corrections for frozen deployed models~\citep{guard2026risk}. Our selected model uses no learned benefit controller; the separate benefit-aware variant is reported only as an additional ablation. We treat the quota assignment as a finite empirical stress test and make no claim of a new DRO principle or deployable policy.
+\paragraph{Robust optimization and adversarial evaluation.}
+Group DRO minimizes worst-group risk over fixed groups~\citep{sagawa2020dro}. Our uncertainty set is instead the set of quota-feasible assignments of a whole split. GUARD calibrates risk-controlled corrections for frozen multimodal models with missing inputs~\citep{guard2026risk}. Our label-free adversaries are a form of white-box adversarial evaluation in which the attacker controls availability rather than input values.
 
-\section{Methodology}
-\label{sec:methodology}
-\subsection{Frozen text reference and optional fusion}
-We first establish a text-only reference whose parameters remain fixed during fusion training. Optional audio and video are encoded into residual context vectors and gated corrections, so unavailable inputs recover the text anchor exactly. The selected encoder and attention choices were determined on validation data. This subsection defines that representation; the next specifies fixed-quota masks and the offline worst-loss assignment, followed by the training objective and evaluation metrics.
-For clip $i$, let $x_i^t$ be the processed text sequence and $x_i^a,x_i^v$ the aligned audio and video sequences. The text sequence is masked at invalid steps and mean-pooled to $\bar{x}_i^t$. The frozen anchor is defined by the following mapping from pooled text features to logits and cross-entropy:
-\begin{align}
- h_i^t &= \operatorname{ReLU}(W_e\bar{x}_i^t+b_e), &
- z_i^0 &= W_o h_i^t+b_o,\\
- p_i^0 &= \operatorname{softmax}(z_i^0), &
- \ell_i^0 &= -\log p_i^0[y_i].
-\end{align}
-The anchor is trained first on the fit partition and then frozen. For an optional sequence $x_i^k$, $k\in\{a,v\}$, a learned linear projection and GELU are applied at valid time steps, producing projected tokens $u_{ij}^k\in\mathbb{R}^d$ with $d=32$. The selected mean encoder also forms a masked-mean summary. The validation search considered this mean encoder, a bidirectional GRU, temporal attention, and a Transformer.
+\section{The Allocation Stress Test}
+\label{sec:stress}
+\paragraph{Fixed quotas.}
+Each example $i$ of a test split of size $n$ receives an availability code $m_i\in\{0,1,2,3\}$ (bit 0 audio, bit 1 video). For rates $(\rho_a,\rho_v)$ the quotas are $q_a=\lfloor n\rho_a\rfloor$ and $q_v=\lfloor n\rho_v\rfloor$, and $\mathcal{M}(q_a,q_v)$ is the set of assignments in which exactly $q_a$ examples have audio and $q_v$ have video; overlap is free. Since each example's loss depends only on its own code, a fitted model reduces to an $n\times4$ table $\ell_i(s)$ of per-example cross-entropy (CE). We use $\rho_a=\rho_v=0.5$ throughout and report a sweep over rates in the appendix.
 
-The selected interaction conditions attention on the text representation. For each optional modality $k$,
+\paragraph{Allocation policies.}
+\emph{Random} allocation samples audio and video recipients uniformly without replacement; we report its exact expected CE. \emph{Heuristics} rank examples by length or by the anchor's uncertainty and give audio to one end and video to the other, in both directions; they use neither labels nor the model. A \emph{label-free adversary} knows the model's logits $z_i(s)$ for every code but not the labels. It replaces the label by a belief $\pi_i$ and maximizes the expected loss
+\begin{equation}
+ \max_{m\in\mathcal{M}(q_a,q_v)}\frac{1}{n}\sum_{i=1}^n\sum_{y}\pi_i(y)\,\mathrm{CE}\big(z_i(m_i),y\big).
+ \label{eq:adv}
+\end{equation}
+Adversary A1 uses the model's own frozen text anchor as $\pi$. Adversary A2, the primary one, uses an independent predictor: the zero-shot RoBERTa sentiment classifier of \citet{loureiro2022timelms} for MOSI and MOSEI ($P(\text{pos})/(P(\text{pos})+P(\text{neg}))$), and a logistic regression on all three MHEALTH sensors fitted on training data. The chosen assignment is then scored with the true labels. The \emph{oracle} solves Eq.~\ref{eq:adv} with the true labels, $\pi_i=\mathbf{1}[y=y_i]$, which gives the worst feasible CE. It is an offline, label-aware stress test, not a serving policy.
+
+\paragraph{Exact solution and exploitability.}
+Eq.~\ref{eq:adv} is a binary program with one-hot constraints per example and two linear quota constraints. HiGHS solves it to proven optimality in seconds at the sizes used here, and every per-seed adversary and oracle solve is certified optimal (\bootCertMoseiB\% of MOSEI bootstrap solves, which use a 10\,s limit). The \emph{allocation gap} is oracle minus random CE, and the \emph{A2 share} is (A2 $-$ random)/(oracle $-$ random): the fraction of the gap a label-free adversary realises.
+
+\paragraph{Uncertainty.}
+Seed-level contrasts use paired percentile bootstraps and exact two-sided sign-flip tests over 10 test seeds (smallest attainable $p=2/2^{10}\approx0.002$). Seed intervals ignore test-set sampling, so we also resample source videos (MOSI, MOSEI) or participants (MHEALTH) 1000 times (300 for MOSEI). On every resample we average per-example losses over seeds, set quotas $\lfloor0.5n'\rfloor$ and re-solve every assignment. This estimates how an allocation fixed before the seed is drawn would fare on new videos or people.
+
+\section{Models and Training Methods}
+\label{sec:methods}
+\paragraph{Frozen-anchor gated fusion (MOSAIC-Net).}
+For example $i$, the anchor maps a pooled text (or chest-sensor) representation $\bar{x}_i^t$ to logits $z_i^0=W_o\operatorname{ReLU}(W_e\bar{x}_i^t+b_e)+b_o$. It is trained on the fit split and frozen. Optional audio and video sequences are projected per step with GELU, pooled by text-conditioned attention into $c_i^a,c_i^v$, and a shared MLP over $[h_i^t,r_i^ac_i^a,r_i^vc_i^v,r_i^a,r_i^v]$ outputs a logit correction $\Delta_i$ and a scalar gate $g_i$:
 \[
- q_i=W_q h_i^t,\qquad
- \alpha_{ij}^k=\operatorname{softmax}_{j\in\mathrm{valid}(k)}
- \left((u_{ij}^k)^\top q_i/\sqrt{d}\right),\qquad
- c_i^k=\sum_j\alpha_{ij}^k u_{ij}^k.
+ z_i(r_i^a,r_i^v)=z_i^0+g_i\Delta_i \text{ if } r_i^a+r_i^v>0,\qquad z_i(0,0)=z_i^0 .
 \]
-The implementation uses the same text-derived query map for audio and video, with separate valid-step masks. Let $r_i^a,r_i^v\in\{0,1\}$ indicate modality availability. The shared fusion MLP receives $[h_i^t,r_i^a c_i^a,r_i^v c_i^v,r_i^a,r_i^v]$ and outputs a residual logit correction $\Delta_i$. A scalar gate $g_i=\sigma(w_g^\top\operatorname{GELU}(W_f[\cdot]+b_f)+b_g)$ scales that correction:
-\[
- z_i(r_i^a,r_i^v)=
- \begin{cases}
- z_i^0+g_i \Delta_i,&r_i^a+r_i^v>0,\\
- z_i^0,&r_i^a+r_i^v=0.
- \end{cases}
-\]
-Thus missing optional inputs return the frozen anchor exactly. The selected mean encoder projects each valid step and mean-pools its representation; cross-modal attention then uses the projected token sequence, not the mean summary, to calculate its context. Validation selected this encoder with text-conditioned attention, a shared scalar residual gate, no text adapter, and no learned benefit controller. The full benefit-aware architecture is separate: it uses temporal attention, a text adapter, cross-modal attention, separate audio/video/joint residual heads, and a trained regression-based controller with rejection. It is not the selected architecture.
+Without optional inputs the model returns the anchor exactly. A validation screen in each setting chooses the optional encoder, interaction, adapter, residual heads and an optional benefit controller (Appendix~\ref{app:hyperparameters}).
 
-\subsection{Availability masks and quota stress test}
-We represent each clip by a four-state audio/video availability mask and preserve the requested marginal counts exactly. Training uses a fixed low-overlap histogram, while the evaluation optimizer is free to choose any overlap pattern consistent with those counts. Because that evaluation uses labels to maximize loss, it is an offline stress test only.
-We encode each clip's availability by $m_i\in\{0,1,2,3\}$, with bit zero for audio and bit one for video. A requested rate pair $(\rho_a,\rho_v)$ yields integer budgets $q_a=\lfloor n\rho_a\rfloor$ and $q_v=\lfloor n\rho_v\rfloor$. A random assignment samples exactly $q_a$ audio recipients and $q_v$ video recipients without replacement; overlap is allowed. The selected robust-training setup also fixes the four-mask histogram within each minibatch to the feasible minimum-overlap histogram. For rate pair $(0.5,0.5)$, this has no clips with both optional modalities when the batch size is even.
-
-For evaluation, let $\mathcal{M}(q_a,q_v)$ be all assignments with exactly one availability code per clip and the required two marginal counts. For a fitted model, the offline worst-case CE is the maximum over the admissible mask assignments:
-\[
- L_{\mathrm{worst}}(\theta;q_a,q_v)=
- \max_{m\in\mathcal{M}(q_a,q_v)}\frac{1}{n}\sum_{i=1}^n
- \operatorname{CE}(z_i(m_i;\theta),y_i).
-\]
-We solve the equivalent binary integer program with assignment variables $x_{is}$, constraints $\sum_{s=0}^{3}x_{is}=1$ for each clip, and exact audio/video marginal sums. The evaluation stress test does not constrain overlap; the training objective uses its separate low-overlap joint histogram. Since the objective contains labels, this is a label-aware offline stress test and cannot be used as a serving-time assignment rule. The reported split-level worst assignments were certified optimal for each of the \NumSeeds\ selected-model and matched-control seeds.
-
-\subsection{Training objectives}
-The matched random and robust objectives share the same warm start, architecture, and minibatch protocol. The robust objective interpolates between the expected loss over random quota masks and the highest loss over the feasible low-overlap masks in the current minibatch. A saved schedule controls that interpolation, and validation selects the checkpoint.
-The modality-dropout baseline is an early-fusion model with per-modality dropout probability 0.5, implemented as an exact availability quota per minibatch; it averages two independently sampled exact-quota masks per minibatch. Matched random and robust training use the validation-selected architecture, the same nominal warm start, no-controller choice, minibatch protocol, finetuning budget, and paired seeds. The random control minimizes the average loss over two random minimum-overlap quota masks. Robust training mixes that random-mask loss with the maximum loss over $\mathcal{M}_{\mathrm{batch}}$, the set of assignments with the exact low-overlap four-mask histogram for that minibatch:
-\[
- \mathcal{L}_{e}(\theta)=
- (1-\lambda_e)\,\mathbb{E}_{m\sim\mathrm{RandomQuota}}[\ell_i(m_i)]
- +\lambda_e\,\max_{m\in\mathcal{M}_{\mathrm{batch}}}\frac{1}{B}\sum_i\ell_i(m_i),
- \qquad 0\leq\lambda_e\leq0.5.
-\]
-The saved linear schedule for epoch $e$ of $E$ robust finetuning epochs is $\lambda_e=0.5\min(1,e/\lceil0.65E\rceil)$; with $E=3$, weights are $0.25,0.5,0.5$. Each minibatch gets an exact-count feasible assignment. The solver uses detached loss values to choose the mask assignment, while gradients flow through the selected losses. AdamW updates the trainable fusion parameters~\citep{loshchilov2019adamw}; gradient norms are clipped. Validation selects robust checkpoints by the saved combined score $0.75L_{\mathrm{ordinary}}+0.25L_{\mathrm{worst,upper}}$ and nominal checkpoints by ordinary loss.
+\paragraph{Matched random and robust training.}
+Both objectives start from the same nominal warm start and share architecture, minibatch protocol, budget and seeds. The \emph{matched random} control averages the loss of two random quota-preserving minibatch assignments. \emph{Robust} training mixes this with the exact minibatch worst case, $\mathcal{L}_e=(1-\lambda_e)\,\mathbb{E}_{m}\big[\tfrac1B\sum_i\ell_i(m_i)\big]+\lambda_e\max_{m\in\mathcal{M}_{\mathrm{batch}}}\tfrac1B\sum_i\ell_i(m_i)$. The inner maximum is solved exactly on detached losses, and gradients flow through the selected per-example losses (Algorithm~\ref{alg:robust}). Validation chooses the uncertainty set (marginal quotas or a minimum-overlap histogram) and the schedule of $\lambda_e$; robust checkpoints are selected by $0.75L_{\mathrm{ordinary}}+0.25L_{\mathrm{worst}}$ on validation.
 
 \begin{algorithm}[t]
-\caption{Matched random and robust training, followed by the offline quota stress test}
+\caption{Robust training with an exact minibatch worst case}
 \label{alg:robust}
 \begin{algorithmic}[1]
-\Require Fit data $D_{\mathrm{fit}}$, validation data $D_{\mathrm{val}}$, held-out data $D_{\mathrm{test}}$, paired seed $\sigma$
-\State Fit the text anchor on $D_{\mathrm{fit}}$; freeze it and cache its logits
-\State Select architecture and controller using $D_{\mathrm{val}}$ only
-\State Fit the selected nominal model from the anchor; save its checkpoint
-\For{each robust finetuning epoch $e=1,\ldots,E$}
-  \For{each minibatch of size $B$}
-    \State Compute four-mask per-example losses $\ell_i(0),\ldots,\ell_i(3)$
-    \State Draw two random assignments with exact marginal counts and the minimum-overlap histogram
-    \State Solve for the maximum-loss assignment over $\mathcal{M}_{\mathrm{batch}}$ using detached losses
-    \State Update trainable parameters using $\mathcal{L}_{e}$; retain gradients through selected losses
-  \EndFor
-  \State Evaluate the saved combined score on $D_{\mathrm{val}}$ and retain the best checkpoint
+\Require Frozen anchor, nominal warm start, fit and validation splits, seed
+\For{each epoch $e=1,\ldots,E$ and each minibatch of size $B$}
+  \State Compute per-example losses $\ell_i(0),\ldots,\ell_i(3)$ for all four codes
+  \State Draw random quota-preserving assignments; solve the maximum-loss assignment exactly
+  \State Update the fusion parameters with $\mathcal{L}_e$ (random part only for the matched control)
 \EndFor
-\State For each held-out clip, compute its four losses using $D_{\mathrm{test}}$ labels
-\State Maximize mean loss subject to exact audio/video marginal counts; certify the solver result
-\State Report the exploratory score and paired seed uncertainty
+\State Keep the epoch with the best validation score $0.75L_{\mathrm{ordinary}}+0.25L_{\mathrm{worst}}$
 \end{algorithmic}
 \end{algorithm}
 
-\subsection{Metrics and uncertainty}
-Ordinary CE averages random quota-preserving assignments. Worst-case CE is the maximum-loss assignment under the same marginal budgets. Nominal gain is anchor CE minus model CE. Conservative worst-loss reduction is matched-random worst-loss lower bound minus robust worst-loss upper bound; positive values favor robust training. Seed intervals resample paired seed-level contrasts with replacement for a percentile \ConfLevel\% interval. Source-video intervals first average paired per-clip seed contrasts, then resample recipient source videos. The audio probe instead averages seed and fixed-shuffle losses before resampling its recipient videos. MHEALTH participant intervals resample the held-out participants. These intervals quantify saved-run uncertainty, not independent benchmark replication.
+\paragraph{Baselines.}
+\emph{Modality dropout} is an early-fusion model trained with per-modality dropout 0.5. Three further methods are each tuned over the same 27 configurations, a $3\times3\times3$ grid over backbone (early fusion of width 32 or 64, or the selected anchored backbone), learning rate ($2.5$, $5$ or $10\times10^{-4}$) and the method's own weight. Every configuration is fitted with five development seeds and scored on validation by the robust model's criterion, which also picks checkpoint epochs. \emph{MissModal-style alignment}~\citep{lin2023missmodal} adds contrastive and kernel alignment between complete and randomly masked representations, with weight $\beta\in\{0.03,0.1,0.3\}$. \emph{Group DRO}~\citep{sagawa2020dro} minimizes an exponentiated-gradient weighted loss over the eight groups (availability code $\times$ class), using all four codes of every example, with step size $\eta\in\{0.01,0.1,1\}$. \emph{MMIN-style imputation}~\citep{zhao2021mmin} predicts each missing pooled modality from text and the other modality with a small network trained by mean-squared error (weight $\lambda\in\{0.1,0.3,1\}$, targets detached) and fuses the imputed summary. The MOSAIC-Net screen also covers 27 configurations, so all tuned methods have the same validation budget.
 
 \section{Experimental Setup}
 \label{sec:setup}
-\paragraph{Research questions and data.}
-RQ1 is the matched baseline comparison at \RobustRatePct\% audio and video availability. RQ2 is the validation-only architecture/controller/robust-schedule screen plus the separate full benefit-aware variant. RQ3 comprises the audio/shuffled-audio diagnostic and the cross-task MHEALTH check. CMU-MOSI uses processed MultiBench features with official CMU MultimodalSDK source-video folds~\citep{zadeh2016mosi,liang2021multibench,cmu_mosi_folds}. After non-neutral and feature-eligibility filters, the exported partitions contain \MOSIFitN{} fit clips, \MOSICalN{} calibration clips, \MOSIValidN{} validation clips, and \MOSITestN{} test clips. Fit and calibration are source-video-disjoint subsets of the official \MOSITrainVideos{}-video training fold; validation contains \MOSIValidN{} clips from \MOSIValidVideos{} videos and test contains \MOSITestN{} clips from \MOSITestVideos{} videos. The export does not retain the fit/calibration video counts separately. Normalization is fit on the classifier-fit partition. MOSI test results are exploratory because its test fold was inspected during development. Architecture and schedule selection used validation only.
+\paragraph{Settings.}
+\emph{MOSI--GloVe} uses processed MultiBench features~\citep{liang2021multibench} with official source-video folds~\citep{cmu_mosi_folds}: mean-pooled GloVe text, COVAREP audio and Facet video, binary sentiment with neutral clips removed (\MOSIFitN{} fit, \MOSIValidN{} validation and \nMosiG{} test clips). \emph{MOSI--RoBERTa} replaces the anchor input by the mean last-layer embedding of a frozen RoBERTa sentiment model~\citep{liu2019roberta,loureiro2022timelms} applied to the transcripts, which we matched to all 2183 feature-file clips by video, segment and label. \emph{MOSEI--BERT} uses the aligned CMU-MOSEI release of M-SENA~\citep{mao2022msena}, with its official folds (\nMoseiB{} test clips from \clustersMoseiB{} videos), and the mean of its frozen BERT-base features as anchor input; A2 uses the RoBERTa classifier on the MOSEI transcripts. \emph{MHEALTH} casts activity recognition as static versus locomotion, with the chest accelerometer as anchor and the ankle and arm sensors as the two optional modalities. Five folds each hold out two participants (validation on the next pair), so every participant is tested once (\nMhealth{} windows).
 
-The audio probe is validation-only: it scores \AudioValidN{} clips from \AudioVideoN{} recipient videos, with \NumSeeds\ development seeds and fixed audio permutations. The predeclared advance criterion in the saved probe configuration requires both full-availability gains and both lower confidence limits to be positive; it was not met, so the locked CMU-MOSEI experiment was not run~\citep{zadeh2018mosei}. MHEALTH is a processed CC BY 4.0 derivative of Banos et al.'s UCI dataset~\citep{banos2014mhealth}. The task is static activity versus locomotion; the chest accelerometer is the reference, left ankle and right lower arm are optional, ECG is omitted, and non-overlapping windows are formed within activity intervals. Participant-disjoint folds contain \MHealthTrainN{}, \MHealthValidN{}, and \MHealthTestN{} windows from \MHealthTrainPeople{}, \MHealthValidPeople{}, and \MHealthTestPeople{} participant groups, respectively. Preparation changes are listed in \texttt{scripts/prepare\_mhealth\_v2.py} and \texttt{data/mhealth\_v2.json}.
+\paragraph{Protocol and preregistration.}
+Every choice uses validation only, with development seeds 11--55; testing uses 10 other seeds. In each MOSI and MOSEI setting the full MOSAIC-Net screen is rerun; MHEALTH reuses the MOSI--GloVe architecture, as in our earlier cross-task check, but tunes the three baselines per fold. The MOSI test fold was examined while the original model was developed, so both MOSI settings are \emph{exploratory}. Before any MOSEI or new MHEALTH run, we fixed the methods, grids, adversaries, endpoints and tests in a written analysis plan, whose SHA-256 every run records. Its primary endpoints are on MOSEI: (E1) A2 raises CE above random allocation for the matched control and for the robust model, and (E2) robust training lowers oracle CE relative to the matched control. There are six tests with Holm correction, using cluster-bootstrap $p$-values. Three deviations were logged before the affected data were used, and two more after we stopped the runs early: the planned MOSEI--RoBERTa run was stopped after six of its ten test seeds and is not analysed, and the MOSEI bootstrap uses 300 resamples (Appendix~\ref{app:prereg}). Participants 9 and 10 were the test pair of our earlier MHEALTH check, so MHEALTH is analysed as one pooled secondary result.
 
-\paragraph{Baselines, fairness, and metrics.}
-The primary comparison is between the validation-selected robust model and its matched random-training control. The remaining architectures and objectives are additional exploratory baselines, not a claim that the selected model is the strongest robust variant. The complete search budget was not identical for every baseline: validation screening searched the selected architecture, controller, and robust schedule, whereas the additional test-fold variants were fit under fixed pilot settings. We make no equal-tuning-budget claim. The matched random and robust pair shares the selected architecture, nominal warm start, no-controller choice, finetuning budget, and \NumSeeds\ paired final seeds. The V1-style robust variant uses the V1 marginal-quota worst-loss objective: it fixes the audio and video counts separately, but does not fix their overlap histogram during training.
+\paragraph{Compute.}
+All models, solvers and bootstraps ran on one 16-core CPU without a GPU. Code, configurations, the analysis plan, saved logits and one command per setting are available at \CodeURL.
 
-We report ordinary and worst-case cross-entropy as primary metrics. The joint target is confirmed only if ordinary utility improves and worst-case CE improves under the exported paired criterion. The audio diagnostic compares text, matched audio, and shuffled audio; the latter controls for the presence of an audio stream without its clip correspondence. The MHEALTH check is an activity-recognition check, not confirmation of the MOSI sentiment result.
-
-\paragraph{Implementation and compute.}
-The saved configuration uses PyTorch, AdamW~\citep{loshchilov2019adamw}, learning rate \LearningRate{}, weight decay \WeightDecay{}, batch size \BatchSize{}, and up to \TrainEpochs{} epochs per fit. The anchor uses width \AnchorWidth{} and its saved anchor-training schedule; selected optional fusion uses width \FeatureWidth{}. Robust finetuning uses at most \FinetuneEpochs{} epochs and maximum robust weight \RobustWeight{}. Training assignments use a \FitSolverLimit{}-second MILP limit; the split-level test solver limit is \EvalSolverLimit{} seconds. The recorded runtime is CPU with one configured CPU thread and no GPU. Logged fitting times sum to \MOSITrainSeconds{} seconds for MOSI rows and \MHealthTrainSeconds{} seconds for MHEALTH rows; the audio-probe export has no per-fit timing log, so these are not total project wall-clock times. Reproduction commands and saved configuration are included in the project package.\par\smallskip\noindent\textbf{Code.} The source code, configurations, saved results, and reproduction instructions are available at \url{https://github.com/YoussefElshity/MOSAIC-Net-Research}. The repository does not include the processed MOSI feature file; exact commands and environment details are listed in the project README.
-
-\section{Results and Analysis}
+\section{Results}
 \label{sec:results}
-\subsection{Main results (RQ1)}
-Table~\ref{tab:main} gives mean $\pm$ standard deviation across \NumSeeds\ paired seeds. At the fixed \RobustRatePct\% evaluation budget, worst-case CE falls from \MatchedWorstCE{} under matched random training to \RobustWorstCE{} under validation-selected robust training. The conservative paired reduction is \WorstReductionMean{} CE, with a seed-bootstrap 95\% interval [\WorstReductionLow{}, \WorstReductionHigh{}], $p=\WorstSignFlipP{}$ by a two-sided paired sign-flip test, and \PositiveWorstSeeds{} of \NumSeeds\ paired contrasts positive. With \NumSeeds{} paired seeds, \WorstSignFlipP{} is the smallest possible two-sided sign-flip $p$-value. The seed interval describes seed variation and does not cover test-set sampling variance. Ordinary CE is \MatchedOrdCE{} for the matched control and \RobustOrdCE{} for robust training, compared with \TextAnchorOrdCE{} for the text anchor. The paired nominal gain is \NominalGainMean{} (seed-bootstrap 95\% CI [\NominalGainLow{}, \NominalGainHigh{}]; source-video bootstrap 95\% CI [\NominalClusterLow{}, \NominalClusterHigh{}]); neither interval establishes a utility gain. Accordingly, the combined goal is unconfirmed. Figure~\ref{fig:tradeoff} shows all audited variants and a zoom of the clustered points.
+\input{generated_benchmark_table.tex}
 
-\input{generated_table1.tex}
+\subsection{The gap is exploitable without labels when the adversary knows more than the anchor}
+Table~\ref{tab:bench} reports every method relative to its text or chest anchor, and Table~\ref{tab:exploit} the gaps of the two matched training regimes. Every fusion method has a positive oracle gap in every setting. How much of it a label-free adversary realises depends on what the adversary knows. With GloVe text on MOSI, the A2 adversary realises \fracMosiGMatched\% of the matched control's gap (cluster $p$ \expMosiGMatchedP) and about \fracAvgMosiG\% on average over fusion methods. On MHEALTH, where a logistic regression on all sensors nearly identifies the activity, the share is \fracAvgMhealth\%. With RoBERTa text on MOSI, where the model's anchor uses the adversary's own encoder, the share drops to \fracAvgMosiR\% on average. MOSEI with BERT text lies in between: A2 realises \fracMoseiBMatched\% of the matched control's gap (cluster $p$ \expMoseiBMatchedP) and \fracAvgMoseiB\% on average. The weaker adversaries confirm the pattern: A1, which uses only the model's own anchor, realises \fracAoneMosiGMatched\% of the matched control's gap on MOSI--GloVe, and the best model-free heuristic \heurMosiGMatched\%. The gap is therefore not an artifact of label access. It is a measure of how much a better-informed allocator can hurt the model.
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=0.98\linewidth]{fusion_tradeoff.png}
-  \caption{Exploratory CMU-MOSI test results at \RobustRatePct\% audio/video availability. The right panel enlarges the clustered models. Labels match the method names in Tables~\ref{tab:main} and~\ref{tab:exploratory-variants}.}
-  \label{fig:tradeoff}
-\end{figure}
+\input{generated_exploit_table.tex}
 
-\subsection{Ablations and selection (RQ2)}
-Validation selected mean optional features: their average nominal gain was \ValidationMeanEncoderGain{}, only \ValidationMeanBigruMargin{} above the BiGRU candidate (\ValidationBigruGain{}); the Transformer candidate was \ValidationTransformerGain{}. Text-conditioned attention reached a validation gain of \ValidationAttentionGain{} and was retained. The optional text adapter was not selected (validation gain \ValidationAdapterGain{}), nor were separate residual heads (validation gain \ValidationSeparateGateGain{}). Among controllers, validation selected no learned benefit controller: its mean gain was \ValidationNoneControllerGain{}, above the confidence gate's \ValidationConfidenceGain{}. The robustness screen selected a joint low-overlap quota with a linear schedule. This validation-selected model is not the best robust variant on the exploratory test fold: confidence gating reached worst-case CE \BestExploratoryWorstCE{}, compared with \RobustWorstCE{} for selected robust training (Appendix~\ref{app:exploratory}). The validation set contains \MOSIValidN{} clips from \MOSIValidVideos{} source videos, and the mean-vs-BiGRU selection margin is only \ValidationMeanBigruMargin{}. These test scores were not used to change the headline selection.
+\subsection{Average loss does not predict the gap}
+On MHEALTH, the methods that lower average CE most are the most exploitable: imputation, Group DRO and MissModal cut random-allocation CE by \dMhealthImputeRand, \dMhealthGroupdroRand{} and \dMhealthMissmodalRand{} ($\times10^{-2}$), roughly twice the matched control's reduction, but their oracle CE is the highest of the anchored models. The robust model has the smallest MHEALTH gap and the best oracle CE among fusion methods. On MOSI--GloVe the trade-off is the same in miniature: Group DRO is the only method whose random-allocation CE falls below the anchor's (\dMosiGGroupdroRand), and it still loses to the anchor under A2 and the oracle. MOSEI--BERT shows the opposite ordering: the matched control, Group DRO and modality dropout are both worse on average and more exposed, while robust training, MissModal and imputation match the anchor under random allocation (\dMoseiBRobustRand, \dMoseiBMissmodalRand{} and \dMoseiBImputeRand) and have the smallest oracle CE. The gap therefore has to be measured; it cannot be read off average loss.
 
-The full benefit-aware model is a separately reported, non-selected variant (Table~\ref{tab:benefitaware}). It has lower worst CE than its matched full-architecture random control, with paired reduction \BenefitAwareWorstMean{} (\ConfLevel\% seed interval [\BenefitAwareWorstLow{}, \BenefitAwareWorstHigh{}]), but its ordinary gain relative to text is negative (\BenefitAwareNominalMean{}; \ConfLevel\% CI [\BenefitAwareNominalLow{}, \BenefitAwareNominalHigh{}]). It does not change which architecture was selected.
+\subsection{Robust training narrows the gap but does not close it}
+Robust training lowers oracle CE relative to the matched control in every setting: by \etwoMosiGOrc{} on MOSI--GloVe (\closedMosiG\% of the gap; cluster CI [\etwoMosiGOrcLow, \etwoMosiGOrcHigh]), \etwoMosiROrc{} on MOSI--RoBERTa (\closedMosiR\%), \etwoMoseiBOrc{} on MOSEI--BERT (\closedMoseiB\%), and \etwoMhealthOrc{} on MHEALTH (\closedMhealth\%). The effect is largest when the anchor is strong. Under A2 the reduction is smaller, and with RoBERTa text on MOSI it is indistinguishable from zero (\etwoMosiRAdv, $p=\etwoMosiRAdvP$), because A2 barely exploits either model there. The tuned baselines have smaller gaps than the matched control on MOSI--GloVe and MOSEI--BERT but not on MHEALTH, and no method dominates across settings.
 
-\subsection{Analysis and failure cases (RQ3)}
-The small effect is consistent with text carrying most of the usable MOSI sentiment signal. In the validation-only audio probe, full-availability CE was \AudioFullAvailabilityTextOnly{} for text, \AudioFullAvailabilityMatchedAudio{} for matched audio, and \AudioFullAvailabilityShuffledAudio{} for shuffled audio (Table~\ref{tab:audio}). Shuffled audio was worse than text-only. Matched audio beat shuffled audio by \AudioFullGainOverShuffledMean{} (source-video bootstrap 95\% CI [\AudioFullGainOverShuffledLow{}, \AudioFullGainOverShuffledHigh{}]), but its gain over text was \AudioFullGainOverTextMean{} (95\% CI [\AudioFullGainOverTextLow{}, \AudioFullGainOverTextHigh{}]). At about half availability, text/matched/shuffled CE was \AudioHalfAvailabilityTextOnly{}/\AudioHalfAvailabilityMatchedAudio{}/\AudioHalfAvailabilityShuffledAudio{}; both paired intervals include zero. Only \AudioVideoN{} recipient videos contribute to these source-video intervals. The evidence supports the limited claim that audio adds essentially no usable signal over text in this probe; it does not establish why every fusion ablation behaves as it does.
+\input{generated_confirm_table.tex}
 
-\input{generated_audio.tex}
+\subsection{Confirmatory endpoints on MOSEI}
+Table~\ref{tab:confirm} lists the preregistered tests that were run. On the never-examined MOSEI test fold, the label-free adversary raises CE above random allocation for the matched control (\expMoseiBMatched, 95\% CI [\expMoseiBMatchedLow, \expMoseiBMatchedHigh]) and for the robust model (\expMoseiBRobust, [\expMoseiBRobustLow, \expMoseiBRobustHigh]), and robust training lowers oracle CE relative to the matched control by \etwoMoseiBOrc{} ([\etwoMoseiBOrcLow, \etwoMoseiBOrcHigh]; lower in all ten seeds, sign-flip $p=\etwoMoseiBOrcSignP$). All three tests reject after Holm correction over the six planned tests (adjusted $p=\holmMoseiBEtwo$). Even so, the robust model's oracle CE remains \dMoseiBRobustOrc{}$\times10^{-2}$ above the anchor's.
 
-The frozen anchor plus residual correction returns anchor logits when both optional streams are absent and keeps ordinary CE near the anchor when a stream is present. This limits both possible gain and possible harm. The gate is shared across the optional inputs rather than separately learning an acceptance controller; validation did not select a learned benefit estimator. These are code-supported design facts and a plausible explanation for the small effect, not proof of a general causal mechanism.
-
-\subsection{Exploratory variant audit}
-Table~\ref{tab:exploratory-variants} reports the saved variant comparison. It is retrospective and exploratory: the additional variants were not selected by validation, and none of these test-fold results changed the validation-selected headline model. The selected configuration is not the best saved variant on this previously examined test fold.
-\input{generated_variants.tex}
-
-MHEALTH provides a separate task check (Table~\ref{tab:mhealth}). Chest-only CE was \MHealthAnchorOrdCE{} and selected-robust CE was \MHealthRobustOrdCE{}. The selected MOSI model closed \RobustGapClosed{} CE, or \RobustGapClosedPct\%, of the matched-control ordinary-to-worst-case gap. This 0.001356 difference of aggregate means is not the 0.001335 conservative paired reduction: the former subtracts two ordinary-to-worst point-mean gaps, whereas the latter averages paired seed-level control-minus-robust worst-loss contrasts with conservative bounds. On MHEALTH, the nominal gain was \MHealthNominalMean{} with a seed-bootstrap 95\% CI [\MHealthNominalSeedLow{}, \MHealthNominalSeedHigh{}] and two-sided sign-flip $p=\MHealthNominalP{}$; its participant-bootstrap interval was [\MHealthParticipantLow{}, \MHealthParticipantHigh{}] and includes zero. The paired worst-loss reduction over matched random training was \MHealthWorstReduction{} with a seed-bootstrap 95\% CI [\MHealthWorstLow{}, \MHealthWorstHigh{}] and two-sided sign-flip $p=\MHealthWorstP{}$. A participant-cluster interval for this split-wide worst-case contrast is not available in the saved exports. The nominal cluster interval uses only \MHealthTestPeople{} held-out participants, so this result is not confirmation.
-
-\input{generated_mhealth.tex}
+\subsection{Does fusion pay off?}
+Under random allocation, fusion beats the anchor clearly on MHEALTH and slightly on MOSI--RoBERTa (matched control \dMosiRMatchedRand{}). On MOSEI--BERT the best fusion methods only match the anchor, and with GloVe text on MOSI fusion does not help at all, where visual features are at chance (validation AUROC \ProbeVisionAUROC) and audio is weak (\ProbeAudioAUROC; Appendix~\ref{app:mosi}). Under the oracle allocation, no fusion method beats its anchor in any setting, and under A2 only the MOSI--RoBERTa models stay within noise of it. A fixed-quota deployment should therefore compare fusion with its anchor under an informed allocator, not only under random masking.
 
 \section{Conclusion}
-Under a fixed audio/video availability budget, validation-selected robust training achieved a small conservative worst-loss reduction over its matched random control, while ordinary utility did not improve. Several additional variants had lower worst-case CE on the previously examined test fold; this retrospective comparison does not establish that they generalize better and did not change the headline selection. The audio probe found no usable marginal gain over text, and MHEALTH was inconclusive for worst-case robustness. The evidence supports an exploratory fixed-quota stress-test comparison only.
+Fixing how many examples receive each optional modality, and letting someone else choose which, exposes an allocation gap that random-masking evaluations miss. Across four settings and three text encoders, the share of that gap a label-free allocator can realise grows with how much its predictor knows beyond the model's anchor. Average loss does not predict the gap, and exact minibatch robust training narrows it without closing it. Allocation stress tests with label-free adversaries should accompany missing-modality evaluations, especially where an independent predictor is available to whoever controls availability.
 
 \section*{Limitations}
-The main MOSI test fold was examined during development, so all MOSI test results, including the variant audit, are exploratory. The selected model was chosen on validation data, not the test fold, but its configuration is not the best robust variant in the retrospective test table. Validation contains only \MOSIValidN{} clips from \MOSIValidVideos{} source videos, and the mean-vs-BiGRU score margin is \ValidationMeanBigruMargin{}. The observed selected-model effect is very small and comes from \NumSeeds{} seeds on one main multimodal dataset. Seed intervals do not cover test-set sampling variance. The stress test is label-aware and offline; it is not a serving policy. The audio probe uses validation data and only \AudioVideoN{} source videos; its source-video interval is consequently limited. The criterion to start locked CMU-MOSEI was not met, and MOSEI was not run. MHEALTH has only \MHealthTestPeople{} held-out participant groups; the participant interval is too imprecise to confirm a cross-task result. Both datasets use processed features rather than raw multimodal streams. The selected architecture has no learned benefit controller; the separately reported controller variant is not selected. The baseline search budgets were not fully matched. The saved exports do not include the audio-probe runtime, and the processed MultiBench feature license has not been independently confirmed.
+\begin{itemize}\setlength{\itemsep}{0pt}
+  \item \textbf{Exploratory MOSI.} Both MOSI settings use a test fold examined during development, and the earlier five-to-ten-seed extension was made after five-seed results had been seen. Confirmatory claims rest on MOSEI.
+  \item \textbf{Adversary strength.} A2's strength depends on its predictor. For RoBERTa-text models it shares its encoder with the anchor, which understates what a different, stronger predictor could do. The oracle remains an offline, label-aware bound.
+  \item \textbf{Incomplete plan.} The preregistered MOSEI--RoBERTa setting was stopped after six of ten test seeds and is not reported, and the MOSEI cluster bootstrap uses 300 resamples with a 10\,s solver limit instead of 1000 resamples with 60\,s. Its $p$-values are therefore floored at 0.007, and a few resampled assignments are best-found rather than certified.
+  \item \textbf{Features and scale.} All settings use processed features with frozen text encoders; we did not fine-tune end-to-end. MHEALTH has ten participants.
+  \item \textbf{Baselines.} The three tuned baselines are binary adaptations implemented in our framework, not the original code, and MHEALTH reuses the MOSI architecture choice.
+  \item \textbf{Licences.} The licence of the processed MultiBench MOSI file has not been independently confirmed; the M-SENA MOSEI mirror is distributed under Apache-2.0.
+\end{itemize}
 
 \ifanonymous\else
 \section*{Author Contributions}
-Individual CRediT roles are not attributed to the student authors because the supplied project history does not support author-by-author attribution.\\
-Dr. Essam Abdellatef: Supervision, Writing - review \& editing.
+\todo{Replace with each member's CRediT roles and one line on what they built or wrote; the course requires this and Q\&A questions are based on it.}
+\begin{itemize}\setlength{\itemsep}{0pt}
+  \item Youssef Mohamed Moustafa: \todo{roles}
+  \item Rana Ehab Mahmoud: \todo{roles}
+  \item Walid Ahmed Abdelmeguid: \todo{roles}
+  \item Maryam Gomaa Ahmed: \todo{roles}
+  \item Salah Mohamed Salah: \todo{roles}
+  \item Mohamed Maged Medhat: \todo{roles}
+  \item Dr.\ Essam Abdellatef: Supervision, Writing -- review \& editing.
+\end{itemize}
 \fi
 
 \section*{LLM-Use Statement}
-An AI assistant assisted with drafting and editing manuscript text, generating LaTeX tables from saved results, checking the source, and verifying references. The AI assistant is not an author.
+AI assistants were used to help write experiment and analysis code, draft and edit manuscript text, generate LaTeX tables from saved result files and verify references. The authors are responsible for every word, number and citation in the paper. No AI system is an author.
 
 \ifanonymous\else
 \section*{Acknowledgments}
-The authors thank Dr. Essam Abdellatef for course supervision.
+The authors thank Dr.\ Essam Abdellatef for course supervision.
 \fi
+
+{\small
+\setlength{\bibsep}{0pt}
+\bibliographystyle{apalike}
+\bibliography{references}
+}
 
 \appendix
 \section{Reproducibility Checklist}
 \begin{enumerate}
-  \item \textbf{Claims: Yes.} Abstract and Introduction claims are tied to Table~\ref{tab:main}, Figure~\ref{fig:tradeoff}, Table~\ref{tab:audio}, or Table~\ref{tab:mhealth} (Sections~\ref{sec:results} and~\ref{sec:setup}).
-  \item \textbf{Limitations: Yes.} The label-aware stress test, exploratory MOSI fold, sample limits, unrun MOSEI experiment, missing runtime/license confirmation, and absent learned controller are stated in Limitations.
-  \item \textbf{Theory: NA.} The paper makes no proposition or theorem claim; Appendix C contains additional empirical results. The assignment is specified operationally in Section~\ref{sec:methodology}.
-  \item \textbf{Experimental details: Yes.} Splits, preprocessing, selection, objective, optimizer, and search settings appear in Sections~\ref{sec:methodology}--\ref{sec:setup} and Appendix~\ref{app:hyperparameters}.
-  \item \textbf{Statistical reporting: Yes.} Tables report means and standard deviations across \NumSeeds\ seeds; Sections~\ref{sec:methodology} and~\ref{sec:results} define paired bootstrap intervals.
-  \item \textbf{Compute: No.} CPU/no-GPU metadata and logged MOSI/MHEALTH fit seconds are reported in Section~\ref{sec:setup}, but the audio probe has no runtime log, so total project compute is incomplete.
-  \item \textbf{Code and data: No.} Source code, configurations, saved results, and reproduction instructions are publicly available at \url{https://github.com/YoussefElshity/MOSAIC-Net-Research}; the processed MOSI feature file is not included, so the full data package is not available in the repository. See Section~\ref{sec:setup} and Limitations.
-  \item \textbf{Licences: No.} CMU-MOSI, MultiBench, the SDK folds, and MHEALTH are credited, and MHEALTH is identified as CC BY 4.0; the license for the processed MultiBench feature file remains unconfirmed (Section~\ref{sec:setup}, Limitations).
-  \begin{samepage}
-  \item \textbf{Broader impact: Yes.} The model is not presented for deployment; the label-aware assignment is explicitly non-deployable, and the sentiment setting's limits are discussed in Limitations.
-  \item \textbf{LLM use: Yes.} The disclosure appears before the appendices and states the assistant's role and the authors' verification responsibility.
-\end{samepage}
+  \item \textbf{Claims: Yes.} Each claim in the Abstract and Introduction maps to Tables~\ref{tab:bench}--\ref{tab:confirm} or Appendix~\ref{app:mosi}.
+  \item \textbf{Limitations: Yes.} See Limitations.
+  \item \textbf{Theory: NA.} No theorems are claimed. The integer program is specified in Section~\ref{sec:stress}.
+  \item \textbf{Experimental details: Yes.} Sections~\ref{sec:methods}--\ref{sec:setup} and Appendix~\ref{app:hyperparameters}.
+  \item \textbf{Error bars and significance: Yes.} Paired seed bootstraps, exact sign-flip tests and cluster bootstraps with re-solved assignments; Holm correction for the confirmatory family.
+  \item \textbf{Preregistration: Yes.} The analysis plan, its hash and deviations are in the repository (Appendix~\ref{app:prereg}).
+  \item \textbf{Compute: Yes.} One 16-core CPU, no GPU; per-fit times are saved with every checkpoint.
+  \item \textbf{Code and data: Partial.} Code, configurations, selections, test logits and analyses are public. Third-party feature files are not redistributed; their sources and SHA-256 hashes are recorded.
+  \item \textbf{Licences: Partial.} MHEALTH is CC BY 4.0, the RoBERTa sentiment model CC BY 4.0, and the M-SENA MOSEI mirror Apache-2.0; the processed MultiBench MOSI file's licence is unconfirmed.
+  \item \textbf{Broader impact: Yes.} The label-free adversary shows how a party that controls availability could degrade a model. We release it as an evaluation tool. Sentiment models can misread speakers from under-represented groups, and we make no fairness claim.
+  \item \textbf{LLM use: Yes.} See the LLM-Use Statement.
 \end{enumerate}
 
-\section{Hyperparameters}
+\section{Analysis plan and deviations}
+\label{app:prereg}
+The plan (\texttt{prereg/analysis\_plan.md}) was written and hashed before any MOSEI file was opened and before any new MHEALTH or RoBERTa run. Every run folder stores the hash of the plan it ran under. Three deviations were logged before the affected data were used. (i) The MultiBench Google Drive copy of MOSEI downloaded at tens of kB/s, so we used the M-SENA release of the same aligned features from a Hugging Face mirror; its SHA-256 matches the mirror's published hash. (ii) That release stores frozen BERT-base text features rather than GloVe, so the planned ``MOSEI--GloVe'' setting became MOSEI--BERT, with the BERT sentence mean as anchor input and a word-step indicator as the text sequence. (iii) Transcripts are lowercased before RoBERTa encoding, because MOSI transcripts are all upper case. Two further deviations were made on 2026-12-20, after the MOSEI--BERT test results had been computed but before its bootstrap had finished, to fit the time available. (iv) The MOSEI--RoBERTa run was stopped after six of its ten test seeds and is not analysed; its three confirmatory tests still count in the Holm family of six, which makes the correction conservative. (v) The MOSEI--BERT cluster bootstrap uses 300 resamples and a 10\,s solver limit per assignment, rather than 1000 resamples and 60\,s. A1 is not bootstrapped on MOSEI. The share of bootstrap solves certified optimal is \bootCertMoseiB\%; an uncertified A2 solve is still a feasible label-free allocation, so it can only understate A2's effect.
+
+\section{Hyperparameters and selections}
 \label{app:hyperparameters}
-Table~\ref{tab:hyperparameters} lists the searched candidates and the final validation choice. Fixed baseline settings are distinguished from the searched selection protocol.
+Table~\ref{tab:hyperparameters} lists the MOSAIC-Net search space. Each setting's selections, the 27-configuration grids of the tuned baselines and their validation scores are saved as \texttt{selection.json}, \texttt{baseline\_selection.json} and \texttt{*\_tuning.csv} in its run folder.
 \input{generated_hyperparameters.tex}
 
-\section{Additional results and exploratory audit}
-\label{app:exploratory}
-The saved availability sweep and separate benefit-aware variant appear in Tables~\ref{tab:rates} and~\ref{tab:benefitaware}; the exploratory CMU-MOSI test-fold audit remains descriptive. Input SHA-256 digests are preserved in the repository's \texttt{START\_HERE.txt}.
+\section{CMU-MOSI--GloVe: development study}
+\label{app:mosi}
+This appendix summarises the original development study, whose test fold was examined during development. On validation, logistic probes on pooled features reach AUROC \ProbeTextAUROC{} for text, \ProbeAudioAUROC{} for audio and \ProbeVisionAUROC{} for video. In an isolated audio probe (Table~\ref{tab:audio}), matched audio beats shuffled audio by \AudioFullGainOverShuffledMean{} CE at full availability, but its gain over text alone is \AudioFullGainOverTextMean{} (CI [\AudioFullGainOverTextLow{}, \AudioFullGainOverTextHigh{}]). Under random allocation about a third of examples that receive an optional input are harmed relative to the anchor (\MatchedOrdHarm\% for the matched control), rising to \MatchedWorstHarm\% under the oracle. A label-aware oracle that picks each example's best code would lower validation CE by \OracleHeadroom{}, but validation rejected every learned benefit controller. The conservative robust reduction is largest at intermediate availability (Table~\ref{tab:rates}). Table~\ref{tab:exploratory-variants} audits every saved variant on the examined test fold; Table~\ref{tab:benefitaware} reports the full benefit-aware architecture.
+\input{generated_audio.tex}
 \input{generated_rates.tex}
 \input{generated_benefitaware.tex}
-
-\small
-\setlength{\bibsep}{0pt}
-\bibliographystyle{apalike}
-\bibliography{references}
+\input{generated_variants.tex}
 \end{document}
