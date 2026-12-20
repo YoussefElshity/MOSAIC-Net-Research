@@ -31,7 +31,8 @@ def esc(value):
 
 
 def fmt(value, digits=4):
-    return f"{float(value):.{digits}f}"
+    out = f"{float(value):.{digits}f}"
+    return out[1:] if out.startswith("-") and float(out) == 0 else out
 
 
 class Evidence:
@@ -239,13 +240,13 @@ class Evidence:
         for label, key, rate in (("Full", "full_availability", 1.0), ("About half", "half_availability", 0.5)):
             means = audio[key]["mean_cross_entropy"]
             for col in ("text_only", "matched_audio", "shuffled_audio"):
-                audio_macro_specs.append((f"Audio{key.title().replace('_','')}{col.title().replace('_','')}", means[col], f"{key}.mean_cross_entropy.{col}", audio_path, f"{key}.mean_cross_entropy.{col}", 6))
+                audio_macro_specs.append((f"Audio{key.title().replace('_','')}{col.title().replace('_','')}", means[col], f"{key}.mean_cross_entropy.{col}", audio_path, f"{key}.mean_cross_entropy.{col}", 4))
             self.record(f"Table audio {label} availability", rate, audio_path, "availability_design")
-            audio_tex.append(f"{label} & {fmt(means['text_only'],6)} & {fmt(means['matched_audio'],6)} & {fmt(means['shuffled_audio'],6)} " + r"\\")
+            audio_tex.append(f"{label} & {fmt(means['text_only'])} & {fmt(means['matched_audio'])} & {fmt(means['shuffled_audio'])} " + r"\\")
         for name, value, loc, file, col, digits in audio_macro_specs:
             macros.append(self.macro(name, value, loc, file, col, digits))
         audio_tex.extend((r"\bottomrule", r"\end{tabular}",
-                          r"\caption{Validation-only audio probe. Entries are mean CE across \NumSeeds\ seeds; source-video bootstrap intervals for paired gains are reported in the text.}",
+                          r"\caption{Validation-only audio probe. Entries are mean CE across the \NumDevSeeds\ development seeds; source-video bootstrap intervals for paired gains are reported in the text.}",
                           r"\label{tab:audio}", r"\end{table}"))
 
         audio_stats = audio["full_availability"]["comparisons"]
@@ -254,14 +255,14 @@ class Evidence:
             for name, val, column in (("mean", comp["mean"], "mean"), ("low", comp["ci95_source_video"][0], "ci95_source_video[0]"),
                                       ("high", comp["ci95_source_video"][1], "ci95_source_video[1]")):
                 macros.append(self.macro("AudioFull" + key.title().replace("_", "") + name.title(), val,
-                                         f"audio full {key} {column}", audio_path, f"full_availability.comparisons.{key}.{column}", 6))
+                                         f"audio full {key} {column}", audio_path, f"full_availability.comparisons.{key}.{column}", 4))
         half_stats = audio["half_availability"]["comparisons"]
         for key in ("gain_over_shuffled", "gain_over_text"):
             comp = half_stats[key]
             for name, val, column in (("mean", comp["mean"], "mean"), ("low", comp["ci95_source_video"][0], "ci95_source_video[0]"),
                                       ("high", comp["ci95_source_video"][1], "ci95_source_video[1]")):
                 macros.append(self.macro("AudioHalf" + key.title().replace("_", "") + name.title(), val,
-                                         f"audio half {key} {column}", audio_path, f"half_availability.comparisons.{key}.{column}", 6))
+                                         f"audio half {key} {column}", audio_path, f"half_availability.comparisons.{key}.{column}", 4))
 
         pair = goal["statistics"]
         for name, value, col in (("WorstReductionMean", pair["robust"]["mean"], "robust.mean"),
@@ -341,7 +342,7 @@ class Evidence:
         add_hp("Batch / early stop", f"{cfg['train']['batch']} / patience {cfg['train']['patience']}", "fixed", pilot_config_path, "config.train.batch / patience")
         add_hp("Availability", ", ".join(str(x) for x in cfg["rates"]), "50% for selected robust training", pilot_config_path, "config.rates / selection.train_protocol.settings.rates")
         hp.extend((r"\bottomrule", r"\end{tabular}",
-                   r"\caption{Search choices and fixed settings read from the run configuration and validation selection. Baselines did not all receive the same search sweep; see Section~\ref{sec:setup}.}",
+                   r"\caption{MOSAIC-Net search choices and fixed settings, read from the run configuration and validation selection. The tuned baselines' 27-configuration grids are described in Section~\ref{sec:methods}.}",
                    r"\label{tab:hyperparameters}", r"\end{table}"))
 
         benefit_rows = [("Benefit-aware matched random", "full_benefit_aware_random"),
