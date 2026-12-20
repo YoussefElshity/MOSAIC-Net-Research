@@ -1,24 +1,38 @@
-\begin{table*}[t]
+\begin{table}[t]
 \centering
-\scriptsize
-\setlength{\tabcolsep}{2.2pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lrrrrrrrrrrrrrrr}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrr}
 \toprule
- & \multicolumn{3}{c}{MOSI--GloVe} & \multicolumn{3}{c}{MOSI--RoBERTa} & \multicolumn{3}{c}{MOSEI--BERT} & \multicolumn{3}{c}{MOSEI--RoBERTa} & \multicolumn{3}{c}{MHEALTH}\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}\cmidrule(lr){14-16}
-Method & Rand & A2 & Orac & Rand & A2 & Orac & Rand & A2 & Orac & Rand & A2 & Orac & Rand & A2 & Orac\\
+Method & MOSI--GloVe & MOSI--RoBERTa & MOSEI--BERT & MOSEI--RoBERTa & MHEALTH\\
 \midrule
-Anchor CE & \multicolumn{3}{c}{0.5433} & \multicolumn{3}{c}{0.3328} & \multicolumn{3}{c}{0.3729} & \multicolumn{3}{c}{0.3212} & \multicolumn{3}{c}{0.5103}\\
+Anchor CE & 0.5433 & 0.3328 & 0.3729 & 0.3212 & 0.5103\\
 \midrule
-Modality dropout & $+4.44^{\ast}$ & $+7.67^{\ast}$ & $+9.18^{\ast}$ & $+2.88^{\ast}$ & $+3.63^{\ast}$ & $+5.18^{\ast}$ & $+1.20^{\ast}$ & $+2.41^{\ast}$ & $+5.39^{\ast}$ & $+0.06$ & $+0.19$ & $+3.59^{\ast}$ & $+1.44$ & $+7.54^{\ast}$ & $+7.59^{\ast}$\\
-Matched random & $+0.05$ & $+1.09^{\ast}$ & $+1.61^{\ast}$ & $-0.25^{\ast}$ & $-0.05$ & $+0.85^{\ast}$ & $+0.41^{\ast}$ & $+1.72^{\ast}$ & $+4.84^{\ast}$ & $-0.04$ & $+0.27$ & $+5.39^{\ast}$ & $-4.29^{\ast}$ & $+2.86$ & $+2.92$\\
-Robust training & $+0.06$ & $+1.01^{\ast}$ & $+1.48^{\ast}$ & $-0.07$ & $+0.00$ & $+0.36^{\ast}$ & $-0.04$ & $+0.21^{\ast}$ & $+0.88^{\ast}$ & $-0.03^{\ast}$ & $-0.04^{\ast}$ & $+0.28^{\ast}$ & $-4.09^{\ast}$ & $+2.36$ & $+2.40$\\
-MissModal & $+0.04$ & $+0.65^{\ast}$ & $+0.99^{\ast}$ & $-0.19$ & $-0.10$ & $+0.83^{\ast}$ & $-0.06$ & $+0.30^{\ast}$ & $+1.24^{\ast}$ & $-0.08^{\ast}$ & $-0.07^{\ast}$ & $+0.82^{\ast}$ & $-8.20^{\ast}$ & $+3.99$ & $+4.11$\\
-Group DRO & $-0.13$ & $+0.69^{\ast}$ & $+1.12^{\ast}$ & $-0.25$ & $-0.13$ & $+0.97^{\ast}$ & $+2.30^{\ast}$ & $+2.91^{\ast}$ & $+4.40^{\ast}$ & $+2.01^{\ast}$ & $+2.04^{\ast}$ & $+5.14^{\ast}$ & $-8.72^{\ast}$ & $+6.08^{\ast}$ & $+6.21^{\ast}$\\
-Imputation & $+0.09^{\ast}$ & $+0.78^{\ast}$ & $+1.15^{\ast}$ & $-0.16$ & $-0.08$ & $+0.84^{\ast}$ & $-0.03$ & $+0.40^{\ast}$ & $+1.56^{\ast}$ & $-0.11^{\ast}$ & $-0.11^{\ast}$ & $+1.06^{\ast}$ & $-9.64^{\ast}$ & $+4.87$ & $+5.16^{\ast}$\\
+\multicolumn{6}{l}{\emph{Random allocation}}\\
+\quad Modality dropout & $+4.44^{\ast}$ & $+2.88^{\ast}$ & $+1.20^{\ast}$ & $+0.06$ & $+1.44$\\
+\quad Matched random & $+0.05$ & $-0.25^{\ast}$ & $+0.41^{\ast}$ & $-0.04$ & $-4.29^{\ast}$\\
+\quad Robust training & $+0.06$ & $-0.07$ & $-0.04$ & $-0.03^{\ast}$ & $-4.09^{\ast}$\\
+\quad MissModal & $+0.04$ & $-0.19$ & $-0.06$ & $-0.08^{\ast}$ & $-8.20^{\ast}$\\
+\quad Group DRO & $-0.13$ & $-0.25$ & $+2.30^{\ast}$ & $+2.01^{\ast}$ & $-8.72^{\ast}$\\
+\quad Imputation & $+0.09^{\ast}$ & $-0.16$ & $-0.03$ & $-0.11^{\ast}$ & $-9.64^{\ast}$\\
+\midrule
+\multicolumn{6}{l}{\emph{White-box proxy adversary (WB)}}\\
+\quad Modality dropout & $+7.67^{\ast}$ & $+3.63^{\ast}$ & $+2.41^{\ast}$ & $+0.19$ & $+7.54^{\ast}$\\
+\quad Matched random & $+1.09^{\ast}$ & $-0.05$ & $+1.72^{\ast}$ & $+0.27$ & $+2.86$\\
+\quad Robust training & $+1.01^{\ast}$ & $+0.00$ & $+0.21^{\ast}$ & $-0.04^{\ast}$ & $+2.36$\\
+\quad MissModal & $+0.65^{\ast}$ & $-0.10$ & $+0.30^{\ast}$ & $-0.07^{\ast}$ & $+3.99$\\
+\quad Group DRO & $+0.69^{\ast}$ & $-0.13$ & $+2.91^{\ast}$ & $+2.04^{\ast}$ & $+6.08^{\ast}$\\
+\quad Imputation & $+0.78^{\ast}$ & $-0.08$ & $+0.40^{\ast}$ & $-0.11^{\ast}$ & $+4.87$\\
+\midrule
+\multicolumn{6}{l}{\emph{Label-aware oracle}}\\
+\quad Modality dropout & $+9.18^{\ast}$ & $+5.18^{\ast}$ & $+5.39^{\ast}$ & $+3.59^{\ast}$ & $+7.59^{\ast}$\\
+\quad Matched random & $+1.61^{\ast}$ & $+0.85^{\ast}$ & $+4.84^{\ast}$ & $+5.39^{\ast}$ & $+2.92$\\
+\quad Robust training & $+1.48^{\ast}$ & $+0.36^{\ast}$ & $+0.88^{\ast}$ & $+0.28^{\ast}$ & $+2.40$\\
+\quad MissModal & $+0.99^{\ast}$ & $+0.83^{\ast}$ & $+1.24^{\ast}$ & $+0.82^{\ast}$ & $+4.11$\\
+\quad Group DRO & $+1.12^{\ast}$ & $+0.97^{\ast}$ & $+4.40^{\ast}$ & $+5.14^{\ast}$ & $+6.21^{\ast}$\\
+\quad Imputation & $+1.15^{\ast}$ & $+0.84^{\ast}$ & $+1.56^{\ast}$ & $+1.06^{\ast}$ & $+5.16^{\ast}$\\
 \bottomrule
-\end{tabular}}
-\caption{Change in test cross-entropy relative to each setting's anchor ($\times10^{-2}$; negative is better) at 50\% audio and video availability, under random allocation (Rand), the label-free independent-proxy adversary (A2) and the label-aware oracle (Orac). Means over 10 paired seeds; $^{\ast}$: video- or participant-cluster bootstrap $p<0.05$. MOSI test folds were examined during development (exploratory); MOSEI is confirmatory; MHEALTH pools five participant folds.}
+\end{tabular}
+\caption{Change in test cross-entropy relative to each setting's anchor ($\times10^{-2}$; negative is better) at 50\% audio and video availability. Means over 10 paired test seeds; $^{\ast}$: source-video or participant cluster bootstrap $p<0.05$. MOSI is exploratory, MOSEI confirmatory, and MHEALTH pools five participant folds.}
 \label{tab:bench}
-\end{table*}
+\end{table}

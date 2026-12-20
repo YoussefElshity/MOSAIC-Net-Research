@@ -78,3 +78,28 @@ def test_allocation_extensions_helpers():
     features = rng.random((n, 3))
     predicted = E.cross_fit_tables(features, table, groups)
     assert predicted.shape == table.shape and np.all(predicted[:, 0] == 0)
+
+
+def test_heldout_adversary_helpers():
+    from scripts import heldout_adversaries as H
+    from scripts import heldout_sweep as S
+
+    rng = np.random.default_rng(1)
+    n_test, n_held = 300, 300
+    y, y_held = rng.integers(0, 2, n_test), rng.integers(0, 2, n_held)
+    fold, fold_held = np.zeros(n_test, int), np.zeros(n_held, int)
+
+    def anchor(labels):
+        return np.clip(0.5 + 0.2 * (2 * labels - 1) + 0.2 * rng.standard_normal(len(labels)), 0.05, 0.95)
+
+    a_test, a_held = anchor(y), anchor(y_held)
+    # The anchor itself carries no information beyond the anchor; a noisy label signal carries more
+    # as its strength grows, and the noise keeps weak signals from revealing the label exactly.
+    assert abs(H.info_beyond_anchor(a_held, a_test, a_held, a_test, y_held, y, fold, fold_held)) < 0.01
+    e_test, e_held = rng.standard_normal(n_test), rng.standard_normal(n_held)
+    info = [H.info_beyond_anchor(a_held, a_test, S.synthetic(a_held, y_held, k, e_held),
+                                 S.synthetic(a_test, y, k, e_test), y_held, y, fold, fold_held)
+            for k in (0.25, 1.0, 4.0)]
+    assert info[0] < 0.1 < info[1] < info[2]
+    predicted = H.fit_predict(rng.random((n_held, 3)), rng.random((n_held, 4)), rng.random((n_test, 3)))
+    assert predicted.shape == (n_test, 4) and np.all(predicted[:, 0] == 0)

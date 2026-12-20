@@ -133,40 +133,37 @@ def main():
         gap_r = means.loc["v2_robust", "oracle"] - means.loc["v2_robust", "random"]
         macros[f"closed{code}"] = f"{100 * (1 - gap_r / gap_m):.0f}"
 
-    # Main table: change in CE versus the text anchor (x 100) under random, A2 and oracle allocation.
+    # Main table: change in CE versus the anchor (x 100), one panel per allocation policy.
     codes = [c for c in LABELS if c in settings]
-    head = " & ".join(rf"\multicolumn{{3}}{{c}}{{{SHORT[c]}}}" for c in codes)
-    rules = "".join(rf"\cmidrule(lr){{{2 + 3 * i}-{4 + 3 * i}}}" for i in range(len(codes)))
-    lines = [r"\begin{table*}[t]", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{2.2pt}",
-             r"\resizebox{\textwidth}{!}{%", r"\begin{tabular}{l" + "rrr" * len(codes) + "}", r"\toprule",
-             rf" & {head}\\", rules,
-             "Method & " + " & ".join(["Rand", "A2", "Orac"] * len(codes)) + r"\\", r"\midrule"]
-    lines.append("Anchor CE & " + " & ".join(
-        rf"\multicolumn{{3}}{{c}}{{{fmt(data[c][1].groupby('model')['random'].mean()['text_anchor'])}}}" for c in codes) + r"\\")
-    lines.append(r"\midrule")
-    for model, short, label in METHODS[1:]:
-        cells = []
-        for c in codes:
-            analysis = data[c][0]
-            for policy, tag in POLICIES:
+    lines = [r"\begin{table}[t]", r"\centering", r"\small", r"\setlength{\tabcolsep}{5pt}",
+             r"\begin{tabular}{l" + "r" * len(codes) + "}", r"\toprule",
+             "Method & " + " & ".join(SHORT[c] for c in codes) + r"\\", r"\midrule",
+             "Anchor CE & " + " & ".join(fmt(data[c][1].groupby("model")["random"].mean()["text_anchor"]) for c in codes)
+             + r"\\"]
+    panels = (("random", "Rand", "Random allocation"), ("A2", "Adv", "White-box proxy adversary (WB)"),
+              ("oracle", "Orc", "Label-aware oracle"))
+    for policy, tag, title in panels:
+        lines += [r"\midrule", rf"\multicolumn{{{1 + len(codes)}}}{{l}}{{\emph{{{title}}}}}\\"]
+        for model, short, label in METHODS[1:]:
+            cells = []
+            for c in codes:
                 value = macros[f"d{c}{short}{tag}"]
-                stat = analysis["cluster"][f"{model}|{policy}_minus_anchor"]
+                stat = data[c][0]["cluster"][f"{model}|{policy}_minus_anchor"]
                 mark = r"^{\ast}" if stat["p_two_sided"] < 0.05 else ""
                 cells.append(f"${value.replace('$', '')}{mark}$")
-        lines.append(f"{label} & " + " & ".join(cells) + r"\\")
-    lines += [r"\bottomrule", r"\end{tabular}}",
-              r"\caption{Change in test cross-entropy relative to each setting's anchor ($\times10^{-2}$; negative is "
-              r"better) at 50\% audio and video availability, under random allocation (Rand), the label-free "
-              r"independent-proxy adversary (A2) and the label-aware oracle (Orac). Means over 10 paired "
-              r"seeds; $^{\ast}$: video- or participant-cluster bootstrap $p<0.05$. MOSI test folds were examined "
-              r"during development (exploratory); MOSEI is confirmatory; MHEALTH pools five participant folds.}",
-              r"\label{tab:bench}", r"\end{table*}"]
+            lines.append(f"\\quad {label} & " + " & ".join(cells) + r"\\")
+    lines += [r"\bottomrule", r"\end{tabular}",
+              r"\caption{Change in test cross-entropy relative to each setting's anchor ($\times10^{-2}$; negative "
+              r"is better) at 50\% audio and video availability. Means over 10 paired test seeds; $^{\ast}$: source-"
+              r"video or participant cluster bootstrap $p<0.05$. MOSI is exploratory, MOSEI confirmatory, and "
+              r"MHEALTH pools five participant folds.}",
+              r"\label{tab:bench}", r"\end{table}"]
     main_table = "\n".join(lines)
 
     # Exploitability table.
     rows = [r"\begin{table}[t]", r"\centering", r"\small", r"\setlength{\tabcolsep}{4pt}",
             r"\begin{tabular}{llrrrr}", r"\toprule",
-            r"Setting & Model & Oracle gap & A2 gap & A2 share & cluster $p$\\", r"\midrule"]
+            r"Setting & Model & Oracle gap & WB gap & WB share & cluster $p$\\", r"\midrule"]
     for c in codes:
         analysis, per_seed = data[c]
         for model, short, label in ((METHODS[2]), (METHODS[3])):
@@ -175,9 +172,9 @@ def main():
             rows.append(f"{first} & {name} & {macros[f'gap{c}{short}']} & {macros[f'exp{c}{short}']} & "
                         f"{macros[f'frac{c}{short}']}\\% & {macros[f'exp{c}{short}P']}\\\\")
     rows += [r"\bottomrule", r"\end{tabular}",
-             r"\caption{How much of the label-aware allocation gap a label-free adversary realises. Oracle gap: "
-             r"oracle minus random CE (seed means). A2 gap: A2 minus random CE on seed-averaged losses, with its "
-             r"two-sided cluster-bootstrap $p$ (1000 resamples, assignments re-solved). A2 share: A2 gap as a "
+             r"\caption{How much of the label-aware allocation gap the white-box proxy adversary realises. Oracle gap: "
+             r"oracle minus random CE (seed means). WB gap: WB minus random CE on seed-averaged losses, with its "
+             r"two-sided cluster-bootstrap $p$ (1000 resamples, assignments re-solved). WB share: WB gap as a "
              r"percentage of the oracle gap.}", r"\label{tab:exploit}", r"\end{table}"]
     exploit_table = "\n".join(rows)
 
@@ -187,7 +184,7 @@ def main():
         if c not in data:
             continue
         analysis = data[c][0]
-        for model, label in (("random_control", "E1: A2 $>$ random, matched"), ("v2_robust", "E1: A2 $>$ random, robust")):
+        for model, label in (("random_control", "E1: WB $>$ random, matched"), ("v2_robust", "E1: WB $>$ random, robust")):
             tests.append((c, label, analysis["cluster"][f"{model}|A2_minus_random"]))
         tests.append((c, "E2: robust $<$ matched, oracle", analysis["cluster"]["E2|oracle"]))
     confirm = ""

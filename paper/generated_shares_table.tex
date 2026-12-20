@@ -1,0 +1,47 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Setting & Method & Oracle gap & WB & PA & PA-self & PA $p$\\
+\midrule
+MOSI--GloVe & Modality dropout & 0.0475 & 68 & 34 & 6 & $<$0.001\\
+ & Matched random & 0.0156 & 67 & 31 & $-$1 & $<$0.001\\
+ & Robust training & 0.0142 & 67 & 34 & $-$2 & $<$0.001\\
+ & MissModal & 0.0095 & 65 & 35 & $-$2 & $<$0.001\\
+ & Group DRO & 0.0125 & 65 & 44 & $-$2 & $<$0.001\\
+ & Imputation & 0.0106 & 65 & 34 & 0 & $<$0.001\\
+\addlinespace[2pt]
+MOSI--RoBERTa & Modality dropout & 0.0230 & 33 & 10 & 11 & $<$0.001\\
+ & Matched random & 0.0110 & 18 & 11 & 9 & $<$0.001\\
+ & Robust training & 0.0043 & 16 & 6 & 7 & 0.028\\
+ & MissModal & 0.0102 & 9 & 10 & 6 & $<$0.001\\
+ & Group DRO & 0.0122 & 9 & 9 & 8 & 0.006\\
+ & Imputation & 0.0100 & 8 & 10 & 5 & $<$0.001\\
+\addlinespace[2pt]
+MOSEI--BERT & Modality dropout & 0.0419 & 29 & 11 & 0 & $<$0.001\\
+ & Matched random & 0.0430 & 30 & 16 & 2 & $<$0.001\\
+ & Robust training & 0.0084 & 27 & 18 & 2 & $<$0.001\\
+ & MissModal & 0.0130 & 27 & 17 & 2 & $<$0.001\\
+ & Group DRO & 0.0210 & 29 & 13 & 6 & $<$0.001\\
+ & Imputation & 0.0159 & 27 & 21 & 1 & $<$0.001\\
+\addlinespace[2pt]
+MOSEI--RoBERTa & Modality dropout & 0.0353 & 4 & 4 & 1 & 0.032\\
+ & Matched random & 0.0542 & 6 & 1 & 2 & 0.380\\
+ & Robust training & 0.0031 & $-$1 & 5 & 2 & $<$0.001\\
+ & MissModal & 0.0090 & 1 & 6 & 3 & $<$0.001\\
+ & Group DRO & 0.0313 & 1 & 9 & 7 & $<$0.001\\
+ & Imputation & 0.0117 & 0 & 6 & 4 & $<$0.001\\
+\addlinespace[2pt]
+MHEALTH & Modality dropout & 0.0615 & 99 & 83 & 32 & $<$0.001\\
+ & Matched random & 0.0721 & 99 & 65 & 17 & $<$0.001\\
+ & Robust training & 0.0649 & 99 & 73 & 19 & $<$0.001\\
+ & MissModal & 0.1230 & 99 & 48 & 23 & $<$0.001\\
+ & Group DRO & 0.1492 & 99 & 40 & 28 & $<$0.001\\
+ & Imputation & 0.1480 & 98 & 53 & 26 & $<$0.001\\
+\bottomrule
+\end{tabular}
+\caption{Share of each method's oracle gap (oracle minus random CE, seed means) realised by the preregistered white-box adversary (WB) and by the pre-allocation adversary learned from held-out logs with (PA) and without (PA-self) the allocator's own proxy. PA $p$: two-sided cluster bootstrap of PA minus random CE (2000 resamples, assignments fixed).}
+\label{tab:shares}
+\end{table}

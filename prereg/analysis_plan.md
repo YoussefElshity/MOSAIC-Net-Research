@@ -133,3 +133,12 @@ endpoints and the correction family above.
 - 2026-12-20, exploratory additions (not confirmatory, run after all preregistered analyses):
   a pre-allocation adversary A3 that never sees optional inputs (scripts/allocation_extensions.py),
   a synthetic proxy-strength sweep, and accuracy / macro-F1 under each allocation.
+- 2026-12-20, exploratory revision (not confirmatory, after all preregistered analyses): the
+  pre-allocation adversary (renamed PA) now learns from held-out logs, the model's outputs on the
+  calibration and validation splits (scripts/export_heldout.py, scripts/heldout_adversaries.py),
+  instead of cross-fitting within the test split. The export reloads the saved models without
+  refitting, and checks that they reproduce the saved test logits. Added: a family of real proxies
+  (logistic regressions on each text representation or sensor subset, fitted on the fit split, and
+  the zero-shot classifier), error-maximising adversaries, and a synthetic sweep with per-clip
+  Gaussian noise (scripts/heldout_sweep.py). Information beyond the anchor is now measured on the
+  test labels with logistic regressions fitted on the held-out logs. A2 is called WB in the paper.
