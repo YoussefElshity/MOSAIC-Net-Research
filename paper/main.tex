@@ -34,6 +34,13 @@
 \fi
 \date{}
 
+% Start floats that fill a page of their own at the top, not centred.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt plus 2fil}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
 \begin{document}
 \maketitle
 \input{generated_evidence.tex}
