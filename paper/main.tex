@@ -157,7 +157,7 @@ The adversaries above maximise cross-entropy, so Table~\ref{tab:accuracy} (Appen
 \end{figure*}
 
 \subsection{Average loss does not predict the gap; robust training narrows it}
-Figure~\ref{fig:tradeoff} plots each method's average-case change against its worst-case change. On MHEALTH the methods that lower average CE most are the most exploitable: imputation, Group DRO and MissModal cut random-allocation CE by \dMhealthImputeRand, \dMhealthGroupdroRand{} and \dMhealthMissmodalRand{} ($\times10^{-2}$), about twice the matched control's reduction, yet have the highest oracle CE among anchored models. The gap has to be measured; it cannot be read off average loss. Robust training lowers oracle CE relative to the matched control in every setting, by \etwoMosiGOrc{} on MOSI--GloVe (\closedMosiG\% of the gap), \etwoMosiROrc{} on MOSI--RoBERTa (\closedMosiR\%), \etwoMoseiBOrc{} and \etwoMoseiROrc{} on MOSEI with BERT and RoBERTa text (\closedMoseiB\% and \closedMoseiR\%), and \etwoMhealthOrc{} on MHEALTH (\closedMhealth\%). Each reduction has a cluster-bootstrap $p<0.002$ and holds in all ten seeds. It does not make the remaining gap harder to find, however: PA realises a similar or larger share of the robust model's smaller gap (Table~\ref{tab:shares}, Appendix~\ref{app:hyperparameters}).
+Figure~\ref{fig:tradeoff} plots each method's average-case change against its worst-case change. On MHEALTH the methods that lower average CE most are the most exploitable: imputation, Group DRO and MissModal cut random-allocation CE by \dMhealthImputeRand, \dMhealthGroupdroRand{} and \dMhealthMissmodalRand{} ($\times10^{-2}$), about twice the matched control's reduction, yet have the highest oracle CE among anchored models. The gap has to be measured; it cannot be read off average loss. Robust training lowers oracle CE relative to the matched control in every setting, by \etwoMosiGOrc{} on MOSI--GloVe (\closedMosiG\% of the gap), \etwoMosiROrc{} on MOSI--RoBERTa (\closedMosiR\%), \etwoMoseiBOrc{} and \etwoMoseiROrc{} on MOSEI with BERT and RoBERTa text (\closedMoseiB\% and \closedMoseiR\%), and \etwoMhealthOrc{} on MHEALTH (\closedMhealth\%). Each reduction has a cluster-bootstrap $p<0.002$ and holds in all ten seeds. It does not make the remaining gap harder to find, however: PA realises a similar or larger share of the robust model's smaller gap (Table~\ref{tab:shares} in the appendix).
 
 \input{generated_confirm_table.tex}
 
@@ -185,6 +185,10 @@ The authors thank Dr.\ Essam Abdellatef for course supervision.
 }
 
 \appendix
+% Let appendix pages hold several tables and figures alongside text, so no page is left mostly empty.
+\setcounter{topnumber}{4}\setcounter{bottomnumber}{3}\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.8}
 \section{Reproducibility Checklist}
 \begin{enumerate}
   \item \textbf{Claims: Yes.} Each claim in the Abstract and Introduction maps to Figure~\ref{fig:exploit}, Tables~\ref{tab:bench}--\ref{tab:confirm} and~\ref{tab:shares}, or Appendix~\ref{app:mosi}.
@@ -203,7 +207,7 @@ The authors thank Dr.\ Essam Abdellatef for course supervision.
 \label{app:prereg}
 The plan (\texttt{prereg/analysis\_plan.md}) was written and hashed before any MOSEI file was opened and before any new MHEALTH or RoBERTa run. Every run folder stores the hash of the plan it ran under. Deviations (i)--(iii) were logged before the affected data were used; (iv) and (v) came later and are dated. (i) The MultiBench Google Drive copy of MOSEI downloaded at tens of kB/s, so we used the M-SENA release of the same aligned features from a Hugging Face mirror; its SHA-256 matches the mirror's published hash. (ii) That release stores frozen BERT-base text features rather than GloVe, so the planned ``MOSEI--GloVe'' setting became MOSEI--BERT, with the BERT sentence mean as anchor input and a word-step indicator as the text sequence. (iii) Transcripts are lowercased before RoBERTa encoding, because MOSI transcripts are all upper case. (iv) On 2026-12-20, to fit the available time, MOSEI bootstrap resamples were given a 10\,s solver limit per assignment instead of 60\,s, and the plan's self-proxy adversary A1, which this paper does not report, is not bootstrapped on MOSEI; per-seed solves keep the 60\,s limit and are all certified. \bootCertMoseiB\% and \bootCertMoseiR\% of MOSEI bootstrap solves are certified optimal; an uncertified WB solve is still a feasible label-free allocation, so it can only understate WB's effect. The MOSEI--RoBERTa run was interrupted once and resumed from its deterministic checkpoints; all ten test seeds are complete. (v) The exploratory analyses (PA, the proxy family, the synthetic sweep and the error-maximising adversaries) were added afterwards and are recorded as a dated amendment. They reload the saved models without refitting; the reloaded models reproduce every saved test logit exactly. An earlier draft emulated PA's logs by cross-fitting within the test split; the held-out logs replace that design.
 
-\section{Hyperparameters, training algorithm, per-method shares and accuracy}
+\section{Hyperparameters, training algorithm and accuracy}
 \label{app:hyperparameters}
 Table~\ref{tab:hyperparameters} lists the MOSAIC-Net search space. Each setting's selections, the 27-configuration grids of the tuned baselines and their validation scores are saved as \texttt{selection.json}, \texttt{baseline\_selection.json} and \texttt{*\_tuning.csv} in its run folder.
 \input{generated_hyperparameters.tex}
@@ -220,13 +224,12 @@ Table~\ref{tab:hyperparameters} lists the MOSAIC-Net search space. Each setting'
 \State Keep the epoch with the best validation score $0.75L_{\mathrm{ordinary}}+0.25L_{\mathrm{worst}}$
 \end{algorithmic}
 \end{algorithm}
-\input{generated_shares_table.tex}
 \input{generated_accuracy_table.tex}
 
 \section{CMU-MOSI--GloVe: development study}
 \label{app:mosi}
 This appendix summarises the original development study, whose test fold was examined during development. On validation, logistic probes on pooled features reach AUROC \ProbeTextAUROC{} for text, \ProbeAudioAUROC{} for audio and \ProbeVisionAUROC{} for video. In an isolated audio probe (Table~\ref{tab:audio}), matched audio beats shuffled audio by \AudioFullGainOverShuffledMean{} CE at full availability, but its gain over text alone is \AudioFullGainOverTextMean{} (CI [\AudioFullGainOverTextLow{}, \AudioFullGainOverTextHigh{}]). Under random allocation about a third of examples that receive an optional input are harmed relative to the anchor (\MatchedOrdHarm\% for the matched control), rising to \MatchedWorstHarm\% under the oracle. A label-aware oracle that picks each example's best code would lower validation CE by \OracleHeadroom{}, but validation rejected every learned benefit controller. The robust model's worst-case reduction is largest at intermediate availability (Table~\ref{tab:rates}). Figure~\ref{fig:devtradeoff} compares every development variant we audited; their definitions, the variant audit and the full benefit-aware ablation are in the repository.
-\begin{figure}[h]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{fusion_tradeoff.png}
 \caption{Development study on the exploratory CMU-MOSI--GloVe test fold at 50\% audio and video availability: ordinary CE reduction relative to the text anchor against worst-case (oracle) CE for every audited development variant. The right panel enlarges the clustered models. Variant names follow the development log in the repository, which defines each one.}
@@ -234,4 +237,5 @@ This appendix summarises the original development study, whose test fold was exa
 \end{figure}
 \input{generated_audio.tex}
 \input{generated_rates.tex}
+\input{generated_shares_table.tex}
 \end{document}
