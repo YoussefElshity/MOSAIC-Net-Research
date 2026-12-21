@@ -155,7 +155,7 @@ def main():
     lines += [r"\bottomrule", r"\end{tabular}",
               r"\caption{Change in test cross-entropy relative to each setting's anchor ($\times10^{-2}$; negative "
               r"is better) at 50\% audio and video availability. Means over 10 paired test seeds; $^{\ast}$: source-"
-              r"video or participant cluster bootstrap $p<0.05$. MOSI is exploratory, MOSEI confirmatory, and "
+              r"video or participant cluster bootstrap $p<0.05$ for the difference from the anchor. MOSI is exploratory, MOSEI confirmatory, and "
               r"MHEALTH pools five participant folds.}",
               r"\label{tab:bench}", r"\end{table}"]
     main_table = "\n".join(lines)

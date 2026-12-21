@@ -4,16 +4,16 @@
 \small
 \begin{tabular}{rrr}
 \toprule
-Availability per optional modality & Nominal gain & Conservative worst-loss reduction \\
+Availability per optional modality & Average gain & Worst-case reduction \\
 \midrule
-0.10 & -0.00031 & 0.00086 \\
-0.25 & -0.00179 & 0.00126 \\
-0.50 & -0.00032 & 0.00129 \\
-0.75 & -0.00078 & 0.00108 \\
-0.90 & -0.00044 & 0.00064 \\
-1.00 & -0.00049 & -0.00016 \\
+0.10 & -0.0003 & 0.0009 \\
+0.25 & -0.0018 & 0.0013 \\
+0.50 & -0.0003 & 0.0013 \\
+0.75 & -0.0008 & 0.0011 \\
+0.90 & -0.0004 & 0.0006 \\
+1.00 & -0.0005 & -0.0002 \\
 \bottomrule
 \end{tabular}
-\caption{Exported paired gains by requested availability rate (means over \NumSeeds\ test seeds). Positive values mean lower CE relative to the text anchor (nominal) or matched random control (robust).}
+\caption{Development study on CMU-MOSI--GloVe: CE gains of the robust model by availability rate (means over \NumSeeds\ test seeds; positive is better). Average gain: text-anchor CE minus the robust model's CE under random allocation. Worst-case reduction: the matched control's worst-case CE minus the robust model's, taking a lower bound for the control and an upper bound for the robust model, so it is conservative.}
 \label{tab:rates}
 \end{table}

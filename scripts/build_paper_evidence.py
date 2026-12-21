@@ -224,14 +224,14 @@ class Evidence:
         rate_path = PILOT / "rate_goal_checks.csv"
         rates = read_csv(rate_path)
         rate_tex = [r"\begin{table}[t]", r"\centering", r"\small", r"\begin{tabular}{rrr}",
-                    r"\toprule", r"Availability per optional modality & Nominal gain & Conservative worst-loss reduction \\", r"\midrule"]
+                    r"\toprule", r"Availability per optional modality & Average gain & Worst-case reduction \\", r"\midrule"]
         for row in rates:
             self.record("Appendix D rate sweep requested_rate", row["requested_rate"], rate_path, "requested_rate")
             self.record("Appendix D rate sweep nominal_gain", row["nominal_gain"], rate_path, "nominal_gain")
             self.record("Appendix D rate sweep robust_gain", row["robust_gain"], rate_path, "robust_gain")
-            rate_tex.append(f"{float(row['requested_rate']):.2f} & {float(row['nominal_gain']):.5f} & {float(row['robust_gain']):.5f} " + r"\\")
+            rate_tex.append(f"{float(row['requested_rate']):.2f} & {fmt(row['nominal_gain'])} & {fmt(row['robust_gain'])} " + r"\\")
         rate_tex.extend((r"\bottomrule", r"\end{tabular}",
-                         r"\caption{Exported paired gains by requested availability rate. Positive values mean lower CE relative to the text anchor (nominal) or matched random control (robust).}",
+                         r"\caption{Development study on CMU-MOSI--GloVe: CE gains of the robust model by availability rate (means over \NumSeeds\ test seeds; positive is better). Average gain: text-anchor CE minus the robust model's CE under random allocation. Worst-case reduction: the matched control's worst-case CE minus the robust model's, taking a lower bound for the control and an upper bound for the robust model, so it is conservative.}",
                          r"\label{tab:rates}", r"\end{table}"))
 
         audio_tex = [r"\begin{table}[t]", r"\centering", r"\small", r"\begin{tabular}{lrrr}",
